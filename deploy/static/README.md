@@ -16,4 +16,4 @@ proof-based explanations, certificates, semantic search and the pattern rule com
 browser with Pyodide; nothing is sent to a server.
 
 Source, the full FastAPI / PostgreSQL / LLM service and the evaluation report:
-https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project
+https://github.com/Lexanderous/schemesetu-llm

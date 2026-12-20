@@ -2,9 +2,9 @@
 
 **A neuro-symbolic LLM assistant for verifiable welfare-scheme eligibility.**
 
-[![CI](https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Lexanderous/schemesetu-neuro-symbolic-llm-project)](https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project/releases/latest) [![Hugging Face Space](https://img.shields.io/badge/demo-Hugging%20Face%20Space-blue)](https://lexanderous-schemesetu.hf.space) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
+[![CI](https://github.com/Lexanderous/schemesetu-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/Lexanderous/schemesetu-llm/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Lexanderous/schemesetu-llm)](https://github.com/Lexanderous/schemesetu-llm/releases/latest) [![Hugging Face Space](https://img.shields.io/badge/demo-Hugging%20Face%20Space-blue)](https://lexanderous-schemesetu.hf.space) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 
-**Live demo:** https://lexanderous-schemesetu.hf.space (Hugging Face Space) and https://lexanderous.github.io/schemesetu-neuro-symbolic-llm-project/ (GitHub Pages). Both run the engine entirely in your browser; the first load takes 10 to 20 seconds. **Releases:** [latest](https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project/releases/latest)
+**Live demo:** https://lexanderous-schemesetu.hf.space (Hugging Face Space) and https://lexanderous.github.io/schemesetu-llm/ (GitHub Pages). Both run the engine entirely in your browser; the first load takes 10 to 20 seconds. **Releases:** [latest](https://github.com/Lexanderous/schemesetu-llm/releases/latest)
 
 SchemeSetu turns the eligibility guidelines of 18 Indian welfare schemes (PM-KISAN, Ayushman Bharat PM-JAY, PMAY-G/U, Ujjwala, Atal Pension, NSAP pensions, Stand-Up India, MGNREGA and more) into typed, source-cited rules. A deterministic engine evaluates those rules and returns **eligible**, **not eligible** or **needs more information**. Every verdict comes with a proof tree whose leaves quote the guideline clause they rest on, and with a certificate that anyone can re-verify.
 
@@ -198,15 +198,15 @@ The workflow creates the Space if it is missing, uploads the build and waits unt
 
 **GitHub Pages.** The `Deploy demo to GitHub Pages` workflow publishes the same in-browser demo on every push to `main` once Pages is enabled (Settings, Pages, Source: GitHub Actions). Until then it skips itself.
 
-**GitHub Container Registry.** The `Publish Docker image` workflow builds the image on every push to `main` and on version tags, and publishes it as `ghcr.io/lexanderous/schemesetu-neuro-symbolic-llm-project:latest` (plus `sha-<commit>` and `vX.Y.Z` tags). Run it anywhere:
+**GitHub Container Registry.** The `Publish Docker image` workflow builds the image on every push to `main` and on version tags, and publishes it as `ghcr.io/lexanderous/schemesetu-llm:latest` (plus `sha-<commit>` and `vX.Y.Z` tags). Run it anywhere:
 
 ```bash
-docker run -p 7860:7860 ghcr.io/lexanderous/schemesetu-neuro-symbolic-llm-project:latest
+docker run -p 7860:7860 ghcr.io/lexanderous/schemesetu-llm:latest
 ```
 
 **Docker / compose.** Multi-stage image, non-root user, healthcheck, SQLite by default and PostgreSQL via `DATABASE_URL`. `docker compose up --build` runs the API with PostgreSQL + pgvector.
 
-**Releases.** To publish a release, bump `version` in `pyproject.toml`, add notes at `docs/releases/v<version>.md` and push to `main`. The `Release` workflow runs the tests and a fresh evaluation, creates the tag and GitHub Release (source bundle and evaluation report attached) and publishes `ghcr.io/lexanderous/schemesetu-neuro-symbolic-llm-project:v<version>`.
+**Releases.** To publish a release, bump `version` in `pyproject.toml`, add notes at `docs/releases/v<version>.md` and push to `main`. The `Release` workflow runs the tests and a fresh evaluation, creates the tag and GitHub Release (source bundle and evaluation report attached) and publishes `ghcr.io/lexanderous/schemesetu-llm:v<version>`.
 
 **CI.** Lint, tests on SQLite and on PostgreSQL + pgvector, gold-rule reproducibility, a full evaluation run uploaded as an artifact, and a Docker build with smoke test.
 

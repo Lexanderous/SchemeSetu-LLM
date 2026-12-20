@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "schemesetu" / "api" / "static"
-REPO_URL = "https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project"
+REPO_URL = "https://github.com/Lexanderous/schemesetu-llm"
 
 BOOT_OVERLAY = """
 <div id="boot" class="boot"><div class="boot-card">
