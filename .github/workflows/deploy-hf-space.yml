@@ -1,0 +1,31 @@
+name: Deploy to Hugging Face Spaces
+
+# Requires repository secret HF_TOKEN (write access) and variable HF_SPACE (e.g. username/schemesetu).
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ vars.HF_SPACE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble Space
+        run: |
+          mkdir space
+          cp -r Dockerfile pyproject.toml schemesetu data space/
+          cp README.md space/PROJECT_README.md
+          cp deploy/huggingface/README.md space/README.md
+      - name: Push to Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          cd space
+          git init -q -b main
+          git config user.name "${GITHUB_ACTOR}"
+          git config user.email "${GITHUB_ACTOR}@users.noreply.github.com"
+          git add -A && git commit -qm "Deploy ${GITHUB_SHA::7}"
+          git push --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" main
