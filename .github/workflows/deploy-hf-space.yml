@@ -10,6 +10,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: hf-space-deploy
   cancel-in-progress: true
@@ -35,17 +38,34 @@ jobs:
         if: steps.cfg.outputs.enabled == 'true'
         with:
           python-version: "3.12"
-      - name: Assemble Space
-        if: steps.cfg.outputs.enabled == 'true'
-        run: |
-          mkdir space
-          cp -r Dockerfile .dockerignore pyproject.toml LICENSE schemesetu data space/
-          cp deploy/huggingface/README.md space/README.md
-      - name: Create Space and upload
+      - name: Assemble, create Space and upload
+        id: deploy
         if: steps.cfg.outputs.enabled == 'true'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_SPACE: ${{ vars.HF_SPACE }}
         run: |
-          pip install -q "huggingface_hub>=0.24"
-          python scripts/deploy_hf_space.py --folder space --commit "Deploy ${GITHUB_SHA::7}"
+          set -o pipefail
+          {
+            mkdir space
+            cp -r Dockerfile .dockerignore pyproject.toml LICENSE schemesetu data space/
+            cp deploy/huggingface/README.md space/README.md
+            pip install -q "huggingface_hub>=0.24"
+            python -c "import huggingface_hub; print('huggingface_hub', huggingface_hub.__version__)"
+            python scripts/deploy_hf_space.py --folder space --commit "Deploy ${GITHUB_SHA::7}"
+          } 2>&1 | tee deploy.log
+      # Publish the deploy log (never contains the token) to the deploy-status branch for troubleshooting.
+      - name: Publish deploy log
+        if: always() && steps.cfg.outputs.enabled == 'true'
+        run: |
+          [ -f deploy.log ] || echo "deploy step did not produce a log" > deploy.log
+          { echo "commit: ${GITHUB_SHA}"; echo "run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}";
+            echo "outcome: ${{ steps.deploy.outcome }}"; echo; cat deploy.log; } > /tmp/deploy-status.txt
+          git config user.name "${GITHUB_ACTOR}"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          git checkout --orphan deploy-status
+          git rm -rq --cached .
+          cp /tmp/deploy-status.txt deploy-status.txt
+          git add deploy-status.txt
+          git commit -qm "Deploy status for ${GITHUB_SHA::7}"
+          git push -f origin deploy-status
