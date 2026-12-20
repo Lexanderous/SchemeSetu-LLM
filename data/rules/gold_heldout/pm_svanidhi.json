@@ -1,0 +1,15 @@
+{
+  "scheme_id": "pm_svanidhi",
+  "rule": {
+    "type": "condition",
+    "field": "occupation",
+    "op": "eq",
+    "value": "street_vendor",
+    "citation": {
+      "section": "2.1",
+      "quote": "Vendors who sell goods or services on streets, footpaths or in public spaces"
+    }
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

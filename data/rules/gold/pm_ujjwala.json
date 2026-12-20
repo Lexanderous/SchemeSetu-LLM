@@ -1,0 +1,71 @@
+{
+  "scheme_id": "pm_ujjwala",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "citation": {
+          "section": "3.1",
+          "quote": "The applicant must be a woman"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "3.2",
+          "quote": "The applicant must be 18 years of age or above"
+        }
+      },
+      {
+        "type": "any",
+        "children": [
+          {
+            "type": "condition",
+            "field": "is_bpl",
+            "op": "eq",
+            "value": true,
+            "citation": {
+              "section": "3.3",
+              "quote": "must belong to a Below Poverty Line (BPL) family"
+            }
+          },
+          {
+            "type": "condition",
+            "field": "social_category",
+            "op": "in",
+            "value": [
+              "sc",
+              "st"
+            ],
+            "citation": {
+              "section": "3.3",
+              "quote": "must belong to a Scheduled Caste or Scheduled Tribe"
+            }
+          }
+        ]
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "has_lpg_connection",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.1",
+            "quote": "There should be no existing LPG connection in the same household"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

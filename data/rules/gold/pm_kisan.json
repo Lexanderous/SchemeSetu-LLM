@@ -1,0 +1,56 @@
+{
+  "scheme_id": "pm_kisan",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "occupation",
+        "op": "eq",
+        "value": "farmer",
+        "citation": {
+          "section": "3.1",
+          "quote": "must be a farmer engaged in cultivation"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "land_holding_hectares",
+        "op": "gt",
+        "value": 0.0,
+        "citation": {
+          "section": "3.2",
+          "quote": "must own cultivable land"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_income_taxpayer",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.1",
+            "quote": "any member paid income tax in the last assessment year are not eligible"
+          }
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_govt_employee",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.2",
+            "quote": "Serving or retired government employees"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

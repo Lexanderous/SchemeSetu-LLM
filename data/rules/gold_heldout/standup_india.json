@@ -1,0 +1,58 @@
+{
+  "scheme_id": "standup_india",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "2.1",
+          "quote": "at least 18 years old"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_starting_new_enterprise",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "2.2",
+          "quote": "Finance is given only for first-time ventures, meaning greenfield projects"
+        }
+      },
+      {
+        "type": "any",
+        "children": [
+          {
+            "type": "condition",
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "citation": {
+              "section": "2.3",
+              "quote": "either a woman entrepreneur or an SC/ST entrepreneur"
+            }
+          },
+          {
+            "type": "condition",
+            "field": "social_category",
+            "op": "in",
+            "value": [
+              "sc",
+              "st"
+            ],
+            "citation": {
+              "section": "2.3",
+              "quote": "either a woman entrepreneur or an SC/ST entrepreneur"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

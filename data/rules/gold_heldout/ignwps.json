@@ -1,0 +1,60 @@
+{
+  "scheme_id": "ignwps",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "citation": {
+          "section": "2.1",
+          "quote": "Women whose husband has died are covered"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "marital_status",
+        "op": "eq",
+        "value": "widowed",
+        "citation": {
+          "section": "2.1",
+          "quote": "Women whose husband has died are covered"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 40,
+        "citation": {
+          "section": "2.2",
+          "quote": "Age should be from 40 years up to 79 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 79,
+        "citation": {
+          "section": "2.2",
+          "quote": "Age should be from 40 years up to 79 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "2.3",
+          "quote": "Only members of BPL households are covered"
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

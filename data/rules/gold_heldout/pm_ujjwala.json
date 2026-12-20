@@ -1,0 +1,71 @@
+{
+  "scheme_id": "pm_ujjwala",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "citation": {
+          "section": "2.1",
+          "quote": "in the name of an adult female member"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "2.1",
+          "quote": "who should have completed 18 years"
+        }
+      },
+      {
+        "type": "any",
+        "children": [
+          {
+            "type": "condition",
+            "field": "is_bpl",
+            "op": "eq",
+            "value": true,
+            "citation": {
+              "section": "2.2",
+              "quote": "from a poor household on the BPL list"
+            }
+          },
+          {
+            "type": "condition",
+            "field": "social_category",
+            "op": "in",
+            "value": [
+              "sc",
+              "st"
+            ],
+            "citation": {
+              "section": "2.2",
+              "quote": "applicants from SC or ST communities qualify without the BPL requirement"
+            }
+          }
+        ]
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "has_lpg_connection",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "3.1",
+            "quote": "Households that already hold any LPG connection cannot get another"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

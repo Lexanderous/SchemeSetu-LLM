@@ -1,0 +1,53 @@
+{
+  "scheme_id": "atal_pension",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "2.1",
+          "quote": "Minimum joining age is 18 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 40,
+        "citation": {
+          "section": "2.1",
+          "quote": "maximum joining age is 40 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "has_bank_account",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "2.2",
+          "quote": "A savings account with a bank or post office is required"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_income_taxpayer",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "3.1",
+            "quote": "persons who are or were liable to pay income tax cannot enrol"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

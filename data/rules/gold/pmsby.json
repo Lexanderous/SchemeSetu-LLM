@@ -1,0 +1,40 @@
+{
+  "scheme_id": "pmsby",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "3.1",
+          "quote": "in the age group of 18 to 70 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 70,
+        "citation": {
+          "section": "3.1",
+          "quote": "in the age group of 18 to 70 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "has_bank_account",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "3.2",
+          "quote": "must have a savings bank account or a post office account"
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

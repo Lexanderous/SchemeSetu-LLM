@@ -1,0 +1,63 @@
+{
+  "scheme_id": "pmmvy",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "citation": {
+          "section": "2.1",
+          "quote": "Expectant mothers are covered"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_pregnant",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "2.1",
+          "quote": "Expectant mothers are covered"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 19,
+        "citation": {
+          "section": "2.2",
+          "quote": "Minimum age at registration is 19 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "num_children",
+        "op": "eq",
+        "value": 0,
+        "citation": {
+          "section": "2.3",
+          "quote": "women who already have a living child do not qualify"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_govt_employee",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "3.1",
+            "quote": "Women holding regular jobs in Central or State government or public sector undertakings are excluded"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

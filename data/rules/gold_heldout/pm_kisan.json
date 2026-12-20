@@ -1,0 +1,56 @@
+{
+  "scheme_id": "pm_kisan",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "occupation",
+        "op": "eq",
+        "value": "farmer",
+        "citation": {
+          "section": "2.1",
+          "quote": "Cultivators who till the land as their primary livelihood"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "land_holding_hectares",
+        "op": "gt",
+        "value": 0.0,
+        "citation": {
+          "section": "2.2",
+          "quote": "Only families holding agricultural land recorded in their name"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_income_taxpayer",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "3.1",
+            "quote": "filed an income tax return as a taxpayer in the previous assessment year"
+          }
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_govt_employee",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "3.2",
+            "quote": "serving in, or have retired from, a Central or State government job are not covered"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

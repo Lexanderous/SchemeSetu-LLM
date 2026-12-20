@@ -1,0 +1,30 @@
+{
+  "scheme_id": "pm_jay",
+  "rule": {
+    "type": "any",
+    "children": [
+      {
+        "type": "condition",
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "2.2",
+          "quote": "the household appears in the poverty (BPL) deprivation list"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 70,
+        "citation": {
+          "section": "2.3",
+          "quote": "any person who has completed 70 years, whatever the family income"
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

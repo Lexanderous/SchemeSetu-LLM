@@ -1,0 +1,56 @@
+{
+  "scheme_id": "pmay_g",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "residence",
+        "op": "eq",
+        "value": "rural",
+        "citation": {
+          "section": "2.1",
+          "quote": "Applicant households must be village residents"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "2.2",
+          "quote": "should figure in the BPL list"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "has_pucca_house",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "3.1",
+            "quote": "already has a permanent pucca dwelling cannot be assisted"
+          }
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_income_taxpayer",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "3.2",
+            "quote": "A household in which someone pays income tax cannot be assisted"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

@@ -1,0 +1,40 @@
+{
+  "scheme_id": "post_matric_sc",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "social_category",
+        "op": "eq",
+        "value": "sc",
+        "citation": {
+          "section": "2.1",
+          "quote": "Open to students from Scheduled Caste communities only"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "education_level",
+        "op": "eq",
+        "value": "post_matric",
+        "citation": {
+          "section": "2.2",
+          "quote": "enrolled in Class 11 or above"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "annual_income",
+        "op": "lte",
+        "value": 250000,
+        "citation": {
+          "section": "2.3",
+          "quote": "Family income should be up to Rs 2.5 lakh per annum"
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

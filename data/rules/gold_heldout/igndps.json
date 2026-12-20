@@ -1,0 +1,50 @@
+{
+  "scheme_id": "igndps",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "disability_percent",
+        "op": "gte",
+        "value": 80,
+        "citation": {
+          "section": "2.1",
+          "quote": "a disability level of at least 80 percent"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "2.2",
+          "quote": "Age should be from 18 years up to 79 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 79,
+        "citation": {
+          "section": "2.2",
+          "quote": "Age should be from 18 years up to 79 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "2.3",
+          "quote": "Only members of BPL households are covered"
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

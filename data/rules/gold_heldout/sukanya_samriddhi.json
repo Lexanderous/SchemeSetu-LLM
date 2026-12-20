@@ -1,0 +1,15 @@
+{
+  "scheme_id": "sukanya_samriddhi",
+  "rule": {
+    "type": "condition",
+    "field": "has_girl_child_under_10",
+    "op": "eq",
+    "value": true,
+    "citation": {
+      "section": "2.1",
+      "quote": "in the name of a daughter who has not yet turned 10"
+    }
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

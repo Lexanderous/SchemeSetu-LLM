@@ -1,0 +1,40 @@
+{
+  "scheme_id": "pmsby",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "2.1",
+          "quote": "Minimum age 18 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 70,
+        "citation": {
+          "section": "2.1",
+          "quote": "maximum age 70 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "has_bank_account",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "2.2",
+          "quote": "Subscribers need a savings account in a bank or post office"
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

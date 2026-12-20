@@ -1,0 +1,40 @@
+{
+  "scheme_id": "pmjjby",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "2.1",
+          "quote": "Enrolment is open from 18 years up to 50 years of age"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 50,
+        "citation": {
+          "section": "2.1",
+          "quote": "Enrolment is open from 18 years up to 50 years of age"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "has_bank_account",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "2.2",
+          "quote": "Subscribers need a savings account in a bank or post office"
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

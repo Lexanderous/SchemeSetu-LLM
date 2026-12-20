@@ -1,0 +1,30 @@
+{
+  "scheme_id": "mgnrega",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "residence",
+        "op": "eq",
+        "value": "rural",
+        "citation": {
+          "section": "2.1",
+          "quote": "a household residing in a village"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "2.1",
+          "quote": "Any adult member (aged 18 or more)"
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

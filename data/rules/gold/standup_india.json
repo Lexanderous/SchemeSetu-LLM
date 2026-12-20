@@ -1,0 +1,58 @@
+{
+  "scheme_id": "standup_india",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "3.1",
+          "quote": "The entrepreneur must be 18 years of age or above"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_starting_new_enterprise",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "3.2",
+          "quote": "Loans are available only for a greenfield enterprise"
+        }
+      },
+      {
+        "type": "any",
+        "children": [
+          {
+            "type": "condition",
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "citation": {
+              "section": "3.3",
+              "quote": "The entrepreneur must be a woman"
+            }
+          },
+          {
+            "type": "condition",
+            "field": "social_category",
+            "op": "in",
+            "value": [
+              "sc",
+              "st"
+            ],
+            "citation": {
+              "section": "3.3",
+              "quote": "must belong to a Scheduled Caste or Scheduled Tribe"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

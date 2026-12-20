@@ -1,0 +1,63 @@
+{
+  "scheme_id": "pmmvy",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "citation": {
+          "section": "3.1",
+          "quote": "The beneficiary must be a pregnant woman"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_pregnant",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "3.1",
+          "quote": "The beneficiary must be a pregnant woman"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 19,
+        "citation": {
+          "section": "3.2",
+          "quote": "The beneficiary must be 19 years of age or older"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "num_children",
+        "op": "eq",
+        "value": 0,
+        "citation": {
+          "section": "3.3",
+          "quote": "the woman must have no living children"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_govt_employee",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.1",
+            "quote": "in regular employment with the Central or State Government or a PSU are excluded"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

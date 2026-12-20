@@ -1,0 +1,30 @@
+{
+  "scheme_id": "ignoaps",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 60,
+        "citation": {
+          "section": "2.1",
+          "quote": "Senior citizens who have completed 60 years qualify"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "2.2",
+          "quote": "Only members of BPL households are covered"
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

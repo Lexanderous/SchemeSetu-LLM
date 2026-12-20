@@ -1,0 +1,40 @@
+{
+  "scheme_id": "post_matric_sc",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "social_category",
+        "op": "eq",
+        "value": "sc",
+        "citation": {
+          "section": "3.1",
+          "quote": "The student must belong to a Scheduled Caste"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "education_level",
+        "op": "eq",
+        "value": "post_matric",
+        "citation": {
+          "section": "3.2",
+          "quote": "must be studying in a post-matric course"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "annual_income",
+        "op": "lte",
+        "value": 250000,
+        "citation": {
+          "section": "3.3",
+          "quote": "must not exceed Rs 2,50,000"
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

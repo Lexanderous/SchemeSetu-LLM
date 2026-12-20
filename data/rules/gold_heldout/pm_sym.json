@@ -1,0 +1,76 @@
+{
+  "scheme_id": "pm_sym",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "occupation",
+        "op": "eq",
+        "value": "unorganised_worker",
+        "citation": {
+          "section": "2.1",
+          "quote": "Meant for workers in the unorganised sector"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "2.2",
+          "quote": "Joining age: 18 to 40 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 40,
+        "citation": {
+          "section": "2.2",
+          "quote": "Joining age: 18 to 40 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "monthly_income",
+        "op": "lte",
+        "value": 15000,
+        "citation": {
+          "section": "2.3",
+          "quote": "Earnings should be Rs 15,000 per month or below"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_epfo_member",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "3.1",
+            "quote": "Members of EPFO, ESIC or NPS are excluded"
+          }
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_income_taxpayer",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "3.2",
+            "quote": "Income tax payers are excluded"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

@@ -1,0 +1,43 @@
+{
+  "scheme_id": "pmay_u",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "residence",
+        "op": "eq",
+        "value": "urban",
+        "citation": {
+          "section": "2.1",
+          "quote": "Applicants must be residents of a city or town"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "annual_income",
+        "op": "lte",
+        "value": 900000,
+        "citation": {
+          "section": "2.2",
+          "quote": "Household earnings from all sources should be no more than Rs 9 lakh in a year"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "has_pucca_house",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "3.1",
+            "quote": "Families that own a pucca dwelling anywhere in the country are not eligible"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}

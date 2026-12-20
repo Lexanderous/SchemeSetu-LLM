@@ -1,0 +1,43 @@
+{
+  "scheme_id": "pmay_u",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "residence",
+        "op": "eq",
+        "value": "urban",
+        "citation": {
+          "section": "3.1",
+          "quote": "The family must live in an urban area"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "annual_income",
+        "op": "lte",
+        "value": 900000,
+        "citation": {
+          "section": "3.2",
+          "quote": "The annual household income must not exceed Rs 9,00,000"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "has_pucca_house",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.1",
+            "quote": "Families who own a pucca house anywhere in India are not eligible"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "gold",
+  "notes": null
+}
