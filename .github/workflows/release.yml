@@ -1,0 +1,37 @@
+name: Release
+
+# Pushing a version tag (e.g. git tag -a v1.0.0 -m "..." && git push origin v1.0.0) creates a GitHub
+# Release with notes from docs/releases/<tag>.md and attaches a fresh evaluation report.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Evaluation report
+        run: schemesetu evaluate --out release-report
+      - name: Source and report bundles
+        run: |
+          git archive --format=tar.gz --prefix="schemesetu-${GITHUB_REF_NAME}/" -o "schemesetu-${GITHUB_REF_NAME}.tar.gz" "${GITHUB_REF_NAME}"
+          tar -czf "evaluation-report-${GITHUB_REF_NAME}.tar.gz" -C release-report EVALUATION.md evaluation.json
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NOTES="docs/releases/${GITHUB_REF_NAME}.md"
+          if [ -f "$NOTES" ]; then NOTE_ARGS=(--notes-file "$NOTES"); else NOTE_ARGS=(--generate-notes); fi
+          gh release create "$GITHUB_REF_NAME" --title "SchemeSetu ${GITHUB_REF_NAME}" "${NOTE_ARGS[@]}" \
+            "schemesetu-${GITHUB_REF_NAME}.tar.gz" "evaluation-report-${GITHUB_REF_NAME}.tar.gz" \
+            release-report/EVALUATION.md
