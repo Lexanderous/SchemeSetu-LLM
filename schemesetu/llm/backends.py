@@ -22,8 +22,6 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-import httpx
-
 Message = dict[str, str]
 
 
@@ -111,6 +109,9 @@ class OpenAICompatibleBackend:
         self.guided_json = guided_json
         self.max_retries = max_retries
         self.name = f"openai:{model}"
+        import httpx  # imported lazily so the package also loads where httpx is absent (e.g. Pyodide)
+
+        self._httpx = httpx
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self._client = httpx.Client(timeout=timeout, headers=headers)
 
@@ -164,7 +165,7 @@ class OpenAICompatibleBackend:
                     prompt_tokens=usage.get("prompt_tokens"),
                     completion_tokens=usage.get("completion_tokens"),
                 )
-            except (httpx.HTTPError, KeyError) as exc:
+            except (self._httpx.HTTPError, KeyError) as exc:
                 last_exc = exc
                 time.sleep(min(2**attempt, 8))
         raise RuntimeError(f"LLM request failed after {self.max_retries} attempts: {last_exc}")

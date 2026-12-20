@@ -2,9 +2,11 @@ name: Deploy to Hugging Face Spaces
 
 # One-time setup in the GitHub repository (Settings > Secrets and variables > Actions):
 #   secret   HF_TOKEN  - Hugging Face access token with write permission
-#   variable HF_SPACE  - optional Space id, e.g. your-hf-username/schemesetu
-#                        (defaults to <owner of the token>/schemesetu)
-# The Space is created automatically (Docker SDK) if it does not exist yet.
+#   variable HF_SPACE      - optional Space id, e.g. your-hf-username/schemesetu
+#                            (defaults to <owner of the token>/schemesetu)
+#   variable HF_SPACE_SDK  - optional: "static" (default, free; the app runs in the browser with Pyodide)
+#                            or "docker" (full FastAPI server; needs Hugging Face PRO for cpu-basic)
+# The Space is created automatically if it does not exist yet.
 on:
   push:
     branches: [main]
@@ -44,15 +46,21 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_SPACE: ${{ vars.HF_SPACE }}
+          HF_SPACE_SDK: ${{ vars.HF_SPACE_SDK || 'static' }}
         run: |
           set -o pipefail
           {
-            mkdir space
-            cp -r Dockerfile .dockerignore pyproject.toml LICENSE schemesetu data space/
-            cp deploy/huggingface/README.md space/README.md
+            echo "space sdk: ${HF_SPACE_SDK}"
+            if [ "$HF_SPACE_SDK" = "docker" ]; then
+              mkdir space
+              cp -r Dockerfile .dockerignore pyproject.toml LICENSE schemesetu data space/
+              cp deploy/huggingface/README.md space/README.md
+            else
+              python scripts/build_static_demo.py --out space
+            fi
             pip install -q "huggingface_hub>=0.24"
             python -c "import huggingface_hub; print('huggingface_hub', huggingface_hub.__version__)"
-            python scripts/deploy_hf_space.py --folder space --commit "Deploy ${GITHUB_SHA::7}"
+            python scripts/deploy_hf_space.py --folder space --sdk "$HF_SPACE_SDK" --commit "Deploy ${GITHUB_SHA::7}"
           } 2>&1 | tee deploy.log
       # Publish the deploy log (never contains the token) to the deploy-status branch for troubleshooting.
       - name: Publish deploy log

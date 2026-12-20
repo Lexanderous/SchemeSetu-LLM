@@ -10,6 +10,12 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const pretty = (s) => String(s).replace(/_/g, " ");
 
 async function api(path, opts = {}) {
+  if (window.SchemeSetuLocal) {
+    // Static demo: the Python backend runs in the browser (Pyodide); see scripts/build_static_demo.py.
+    const out = await window.SchemeSetuLocal(opts.method || "GET", path, opts.body || null);
+    if (out.status >= 400) throw new Error(out.body.detail || `error ${out.status}`);
+    return out.body;
+  }
   const res = await fetch(API + path, { headers: { "Content-Type": "application/json", ...(opts.headers || {}) }, ...opts });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.detail || res.statusText);
@@ -177,6 +183,7 @@ async function loadReview() {
 }
 
 async function init() {
+  if (window.SchemeSetuReady) await window.SchemeSetuReady;
   const schemes = await api("/schemes");
   $("#extract-scheme").innerHTML = schemes.map((s) => `<option value="${esc(s.scheme_id)}">${esc(s.short_name)}</option>`).join("");
   await startInterview();

@@ -36,6 +36,7 @@ def main() -> None:
     parser.add_argument("--folder", required=True)
     parser.add_argument("--space", default=os.environ.get("HF_SPACE") or None)
     parser.add_argument("--commit", default="Deploy SchemeSetu")
+    parser.add_argument("--sdk", choices=["static", "docker"], default="static")
     parser.add_argument("--private", action="store_true")
     parser.add_argument("--wait", type=int, default=900, help="seconds to wait for the Space to start (0 = no wait)")
     args = parser.parse_args()
@@ -57,11 +58,12 @@ def main() -> None:
     space = args.space or f"{who['name']}/schemesetu"
 
     try:
-        api.create_repo(space, repo_type="space", space_sdk="docker", private=args.private, exist_ok=True)
+        api.create_repo(space, repo_type="space", space_sdk=args.sdk, private=args.private, exist_ok=True)
     except HfHubHTTPError as exc:
         fail(
-            f"could not create Space `{space}` ({exc}). With a fine-grained token, enable write access to "
-            "repositories in your namespace, or use a token of type WRITE."
+            f"could not create Space `{space}` ({exc}). A 402 error means this SDK needs Hugging Face PRO; "
+            "use HF_SPACE_SDK=static (free). With a fine-grained token, enable write access to repositories "
+            "in your namespace, or use a token of type WRITE."
         )
     try:
         api.upload_folder(
@@ -73,7 +75,7 @@ def main() -> None:
     owner, name = space.split("/")
     app_url = f"https://{owner.lower()}-{name.lower().replace('_', '-')}.hf.space"
     report(f"Space: https://huggingface.co/spaces/{space}")
-    report(f"App: {app_url} (the first build takes about 5 minutes)")
+    report(f"App: {app_url} (a Docker build takes about 5 minutes; a static Space is ready in seconds)")
 
     deadline = time.time() + args.wait
     stage = None

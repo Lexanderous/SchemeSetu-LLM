@@ -183,19 +183,14 @@ data/
 
 ## Deployment
 
-**Hugging Face Spaces (live demo).** The `Deploy to Hugging Face Spaces` workflow runs on every push to `main`. One-time setup in GitHub (Settings, Secrets and variables, Actions):
+**Hugging Face Spaces (live demo).** The `Deploy to Hugging Face Spaces` workflow runs on every push to `main`. By default it publishes a free **static Space** in which the whole app runs in the visitor's browser with [Pyodide](https://pyodide.org): the rule engine, adaptive interview, explanations, certificates, semantic search and the pattern compiler, with no server and no data leaving the page. Build it locally with `python scripts/build_static_demo.py --out dist/static-demo`, then serve that folder with any static file server.
+
+One-time setup in GitHub (Settings, Secrets and variables, Actions):
 
 1. Add the secret `HF_TOKEN`: a Hugging Face access token with write permission.
-2. Optional: add the variable `HF_SPACE` (for example `your-hf-username/schemesetu`). By default the workflow uses `<token owner>/schemesetu`.
-3. Run the workflow (Actions, Deploy to Hugging Face Spaces, Run workflow) or push to `main`.
+2. Optional variables: `HF_SPACE` (default `<token owner>/schemesetu`) and `HF_SPACE_SDK`. Set `HF_SPACE_SDK=docker` to deploy the full FastAPI server instead; Hugging Face requires a PRO subscription for Docker Spaces on cpu-basic.
 
-The workflow creates the Docker Space if it does not exist, uploads the app, and waits until it is running. The app is then served at `https://<user>-schemesetu.hf.space`. You can also deploy from any machine:
-
-```bash
-HF_TOKEN=hf_xxx python scripts/deploy_hf_space.py --folder <assembled-space-folder>
-```
-
-Optional Space settings (admin token, LLM backend, external PostgreSQL) are listed in [`deploy/huggingface/README.md`](deploy/huggingface/README.md).
+The workflow creates the Space if it is missing, uploads the build and waits until it is running. Its log is also pushed to the `deploy-status` branch for troubleshooting. Optional Docker Space settings are listed in [`deploy/huggingface/README.md`](deploy/huggingface/README.md).
 
 **GitHub Container Registry.** The `Publish Docker image` workflow builds the image on every push to `main` and on version tags, and publishes it as `ghcr.io/lexanderous/schemesetu-neuro-symbolic-llm-project:latest` (plus `sha-<commit>` and `vX.Y.Z` tags). Run it anywhere:
 
