@@ -14,8 +14,23 @@ import sys
 import time
 
 
+def report(message: str) -> None:
+    """Print and add to the GitHub Actions job summary (shown at the top of the run page)."""
+    print(message, flush=True)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a") as fh:
+            fh.write(message + "\n\n")
+
+
+def fail(message: str) -> None:
+    report(f"**Deployment failed:** {message}")
+    sys.exit(1)
+
+
 def main() -> None:
     from huggingface_hub import HfApi
+    from huggingface_hub.utils import HfHubHTTPError
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--folder", required=True)
@@ -54,10 +69,10 @@ def main() -> None:
         if stage == "RUNNING":
             return
         if stage in ("BUILD_ERROR", "RUNTIME_ERROR", "CONFIG_ERROR"):
-            sys.exit(f"Space failed with stage {stage}; see the build logs on the Space page")
+            fail(f"the Space reported {stage}; open the Space page and check its Logs tab.")
         time.sleep(20)
     if args.wait:
-        print(f"Space not running yet (last stage: {stage}); check the Space page")
+        report(f"Space not running yet (last stage: {stage}); it may still be building, check the Space page.")
 
 
 if __name__ == "__main__":
