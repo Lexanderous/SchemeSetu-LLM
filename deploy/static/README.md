@@ -6,7 +6,7 @@ sdk: static
 app_file: index.html
 pinned: false
 license: mit
-short_description: Verifiable welfare-scheme eligibility, running in the browser
+short_description: Verifiable welfare-scheme eligibility checks
 ---
 
 # SchemeSetu (static demo)

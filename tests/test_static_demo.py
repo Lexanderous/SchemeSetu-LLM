@@ -41,3 +41,11 @@ def test_static_build(tmp_path):
     assert "schemesetu/webdemo.py" in names
     assert "data/rules/gold/pm_kisan.json" in names
     assert "sdk: static" in (out / "README.md").read_text()
+
+
+def test_space_metadata_within_hugging_face_limits():
+    for readme in (ROOT / "deploy" / "static" / "README.md", ROOT / "deploy" / "huggingface" / "README.md"):
+        meta = readme.read_text().split("---")[1]
+        fields = dict(line.split(": ", 1) for line in meta.strip().splitlines())
+        assert len(fields["short_description"]) <= 60, readme
+        assert fields["sdk"] in ("static", "docker")

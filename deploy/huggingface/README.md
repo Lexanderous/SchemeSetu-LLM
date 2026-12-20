@@ -6,7 +6,7 @@ sdk: docker
 app_port: 7860
 pinned: false
 license: mit
-short_description: Verifiable welfare-scheme eligibility with a neuro-symbolic engine
+short_description: Verifiable welfare-scheme eligibility checks
 ---
 
 # SchemeSetu on Hugging Face Spaces

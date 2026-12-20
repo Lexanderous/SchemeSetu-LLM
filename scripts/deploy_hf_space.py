@@ -69,7 +69,7 @@ def main() -> None:
         api.upload_folder(
             folder_path=args.folder, repo_id=space, repo_type="space", commit_message=args.commit, delete_patterns=["*"]
         )
-    except HfHubHTTPError as exc:
+    except (HfHubHTTPError, ValueError) as exc:
         fail(f"upload to `{space}` failed ({exc}).")
 
     owner, name = space.split("/")
