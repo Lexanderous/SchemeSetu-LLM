@@ -205,7 +205,7 @@ docker run -p 7860:7860 ghcr.io/lexanderous/schemesetu-neuro-symbolic-llm-projec
 
 **Docker / compose.** Multi-stage image, non-root user, healthcheck, SQLite by default and PostgreSQL via `DATABASE_URL`. `docker compose up --build` runs the API with PostgreSQL + pgvector.
 
-**Releases.** Pushing a version tag (`git tag -a v1.1.0 -m "..."`, then `git push origin v1.1.0`) runs the `Release` workflow: tests, a fresh evaluation, and a GitHub Release with notes from `docs/releases/<tag>.md`, a source bundle and the evaluation report attached.
+**Releases.** To publish a release, bump `version` in `pyproject.toml`, add notes at `docs/releases/v<version>.md` and push to `main`. The `Release` workflow runs the tests and a fresh evaluation, creates the tag and GitHub Release (source bundle and evaluation report attached) and publishes `ghcr.io/lexanderous/schemesetu-neuro-symbolic-llm-project:v<version>`.
 
 **CI.** Lint, tests on SQLite and on PostgreSQL + pgvector, gold-rule reproducibility, a full evaluation run uploaded as an artifact, and a Docker build with smoke test.
 
