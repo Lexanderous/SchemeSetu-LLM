@@ -1,31 +1,51 @@
 name: Deploy to Hugging Face Spaces
 
-# Requires repository secret HF_TOKEN (write access) and variable HF_SPACE (e.g. username/schemesetu).
+# One-time setup in the GitHub repository (Settings > Secrets and variables > Actions):
+#   secret   HF_TOKEN  - Hugging Face access token with write permission
+#   variable HF_SPACE  - optional Space id, e.g. your-hf-username/schemesetu
+#                        (defaults to <owner of the token>/schemesetu)
+# The Space is created automatically (Docker SDK) if it does not exist yet.
 on:
-  workflow_dispatch:
   push:
-    tags: ["v*"]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: hf-space-deploy
+  cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: ${{ vars.HF_SPACE != '' }}
     steps:
+      - name: Check configuration
+        id: cfg
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "HF_TOKEN secret not set; skipping deployment." >> "$GITHUB_STEP_SUMMARY"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.cfg.outputs.enabled == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.cfg.outputs.enabled == 'true'
+        with:
+          python-version: "3.12"
       - name: Assemble Space
+        if: steps.cfg.outputs.enabled == 'true'
         run: |
           mkdir space
-          cp -r Dockerfile pyproject.toml schemesetu data space/
-          cp README.md space/PROJECT_README.md
+          cp -r Dockerfile .dockerignore pyproject.toml LICENSE schemesetu data space/
           cp deploy/huggingface/README.md space/README.md
-      - name: Push to Space
+      - name: Create Space and upload
+        if: steps.cfg.outputs.enabled == 'true'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_SPACE: ${{ vars.HF_SPACE }}
         run: |
-          cd space
-          git init -q -b main
-          git config user.name "${GITHUB_ACTOR}"
-          git config user.email "${GITHUB_ACTOR}@users.noreply.github.com"
-          git add -A && git commit -qm "Deploy ${GITHUB_SHA::7}"
-          git push --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" main
+          pip install -q "huggingface_hub>=0.24"
+          python scripts/deploy_hf_space.py --folder space --commit "Deploy ${GITHUB_SHA::7}"

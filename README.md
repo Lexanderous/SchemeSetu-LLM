@@ -183,9 +183,29 @@ data/
 
 ## Deployment
 
-- **Docker**: multi-stage image, non-root user, healthcheck, SQLite by default and PostgreSQL via `DATABASE_URL`.
-- **Hugging Face Spaces**: the same image runs as a Docker Space on port 7860. The `Deploy to Hugging Face Spaces` workflow pushes it on a version tag or on manual dispatch (needs the `HF_TOKEN` secret and the `HF_SPACE` variable). Space settings are in [`deploy/huggingface/README.md`](deploy/huggingface/README.md).
-- **CI**: lint, tests on SQLite and on PostgreSQL + pgvector, gold-rule reproducibility, a full evaluation run uploaded as an artifact, and a Docker build with smoke test.
+**Hugging Face Spaces (live demo).** The `Deploy to Hugging Face Spaces` workflow runs on every push to `main`. One-time setup in GitHub (Settings, Secrets and variables, Actions):
+
+1. Add the secret `HF_TOKEN`: a Hugging Face access token with write permission.
+2. Optional: add the variable `HF_SPACE` (for example `your-hf-username/schemesetu`). By default the workflow uses `<token owner>/schemesetu`.
+3. Run the workflow (Actions, Deploy to Hugging Face Spaces, Run workflow) or push to `main`.
+
+The workflow creates the Docker Space if it does not exist, uploads the app, and waits until it is running. The app is then served at `https://<user>-schemesetu.hf.space`. You can also deploy from any machine:
+
+```bash
+HF_TOKEN=hf_xxx python scripts/deploy_hf_space.py --folder <assembled-space-folder>
+```
+
+Optional Space settings (admin token, LLM backend, external PostgreSQL) are listed in [`deploy/huggingface/README.md`](deploy/huggingface/README.md).
+
+**GitHub Container Registry.** The `Publish Docker image` workflow builds the image on every push to `main` and on version tags, and publishes it as `ghcr.io/lexanderous/schemesetu-neuro-symbolic-llm-project:latest` (plus `sha-<commit>` and `vX.Y.Z` tags). Run it anywhere:
+
+```bash
+docker run -p 7860:7860 ghcr.io/lexanderous/schemesetu-neuro-symbolic-llm-project:latest
+```
+
+**Docker / compose.** Multi-stage image, non-root user, healthcheck, SQLite by default and PostgreSQL via `DATABASE_URL`. `docker compose up --build` runs the API with PostgreSQL + pgvector.
+
+**CI.** Lint, tests on SQLite and on PostgreSQL + pgvector, gold-rule reproducibility, a full evaluation run uploaded as an artifact, and a Docker build with smoke test.
 
 ## Limitations
 
