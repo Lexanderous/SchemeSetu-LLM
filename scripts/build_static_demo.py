@@ -65,12 +65,16 @@ def build(out: Path) -> None:
     shutil.copy(STATIC / "app.js", out / "app.js")
     shutil.copy(ROOT / "deploy" / "static" / "boot.js", out / "boot.js")
 
+    files = sorted((ROOT / "schemesetu").rglob("*.py"))
+    for sub in ("guidelines", "guidelines_heldout", "rules/gold", "rules/gold_heldout"):
+        files += sorted((ROOT / "data" / sub).glob("*"))
+    # Deterministic archive (fixed timestamps and permissions) so a deployed build can be verified by hash.
     with zipfile.ZipFile(out / "schemesetu-bundle.zip", "w", zipfile.ZIP_DEFLATED) as zf:
-        for path in sorted((ROOT / "schemesetu").rglob("*.py")):
-            zf.write(path, path.relative_to(ROOT))
-        for sub in ("guidelines", "guidelines_heldout", "rules/gold", "rules/gold_heldout"):
-            for path in sorted((ROOT / "data" / sub).glob("*")):
-                zf.write(path, path.relative_to(ROOT))
+        for path in files:
+            info = zipfile.ZipInfo(str(path.relative_to(ROOT)), date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            zf.writestr(info, path.read_bytes())
     shutil.copy(ROOT / "deploy" / "static" / "README.md", out / "README.md")
     size = sum(p.stat().st_size for p in out.iterdir())
     print(f"static demo written to {out} ({size / 1024:.0f} KiB)")
