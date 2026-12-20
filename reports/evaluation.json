@@ -1,0 +1,434 @@
+{
+  "config": {
+    "n_profiles": 300,
+    "seed": 2026,
+    "n_schemes": 18,
+    "n_decisions": 5400,
+    "llm_backend": null
+  },
+  "label_distribution": {
+    "eligible": 1124,
+    "not_eligible": 4114,
+    "needs_more_info": 162
+  },
+  "confidence_threshold": 0.599,
+  "extraction": [
+    {
+      "extractor": "pattern",
+      "corpus": "dev",
+      "rule_extraction": {
+        "precision": 0.9385,
+        "recall": 1.0,
+        "f1": 0.9683,
+        "tp": 61,
+        "fp": 4,
+        "fn": 0
+      },
+      "per_scheme": {
+        "atal_pension": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "igndps": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "ignoaps": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "ignwps": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "mgnrega": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "pm_jay": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "pm_kisan": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "pm_svanidhi": {
+          "f1": 0.667,
+          "status": "auto_approved"
+        },
+        "pm_sym": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "pm_ujjwala": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "pmay_g": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "pmay_u": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "pmjjby": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "pmmvy": {
+          "f1": 0.833,
+          "status": "needs_review"
+        },
+        "pmsby": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "post_matric_sc": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "standup_india": {
+          "f1": 1.0,
+          "status": "auto_approved"
+        },
+        "sukanya_samriddhi": {
+          "f1": 0.667,
+          "status": "auto_approved"
+        }
+      },
+      "triage": {
+        "auto_approved": 17,
+        "needs_review": 1,
+        "failed": 0,
+        "auto_approved_exact": 15,
+        "auto_approved_precision": 0.8824
+      },
+      "verdicts_raw": {
+        "n": 5400,
+        "accuracy": 0.9898,
+        "false_eligible_rate": 0.0,
+        "false_ineligible_rate": 0.0338,
+        "confusion": {
+          "eligible->eligible": 1084,
+          "eligible->needs_more_info": 2,
+          "eligible->not_eligible": 38,
+          "needs_more_info->needs_more_info": 147,
+          "needs_more_info->not_eligible": 15,
+          "not_eligible->not_eligible": 4114
+        },
+        "profile_exact_match": 0.82
+      },
+      "verdicts_with_review": {
+        "n": 5400,
+        "accuracy": 0.9898,
+        "false_eligible_rate": 0.0,
+        "false_ineligible_rate": 0.0338,
+        "confusion": {
+          "eligible->eligible": 1084,
+          "eligible->needs_more_info": 2,
+          "eligible->not_eligible": 38,
+          "needs_more_info->needs_more_info": 147,
+          "needs_more_info->not_eligible": 15,
+          "not_eligible->not_eligible": 4114
+        },
+        "profile_exact_match": 0.82
+      }
+    },
+    {
+      "extractor": "pattern",
+      "corpus": "heldout",
+      "rule_extraction": {
+        "precision": 0.9524,
+        "recall": 0.3279,
+        "f1": 0.4878,
+        "tp": 20,
+        "fp": 1,
+        "fn": 41
+      },
+      "per_scheme": {
+        "atal_pension": {
+          "f1": 0.4,
+          "status": "needs_review"
+        },
+        "igndps": {
+          "f1": 0.4,
+          "status": "needs_review"
+        },
+        "ignoaps": {
+          "f1": 0.667,
+          "status": "needs_review"
+        },
+        "ignwps": {
+          "f1": 0.571,
+          "status": "needs_review"
+        },
+        "mgnrega": {
+          "f1": 0.0,
+          "status": "failed"
+        },
+        "pm_jay": {
+          "f1": 0.667,
+          "status": "needs_review"
+        },
+        "pm_kisan": {
+          "f1": 0.4,
+          "status": "needs_review"
+        },
+        "pm_svanidhi": {
+          "f1": 0.0,
+          "status": "failed"
+        },
+        "pm_sym": {
+          "f1": 0.5,
+          "status": "needs_review"
+        },
+        "pm_ujjwala": {
+          "f1": 0.571,
+          "status": "needs_review"
+        },
+        "pmay_g": {
+          "f1": 0.667,
+          "status": "needs_review"
+        },
+        "pmay_u": {
+          "f1": 0.5,
+          "status": "needs_review"
+        },
+        "pmjjby": {
+          "f1": 0.0,
+          "status": "failed"
+        },
+        "pmmvy": {
+          "f1": 0.5,
+          "status": "needs_review"
+        },
+        "pmsby": {
+          "f1": 0.0,
+          "status": "failed"
+        },
+        "post_matric_sc": {
+          "f1": 0.8,
+          "status": "needs_review"
+        },
+        "standup_india": {
+          "f1": 0.667,
+          "status": "needs_review"
+        },
+        "sukanya_samriddhi": {
+          "f1": 0.0,
+          "status": "failed"
+        }
+      },
+      "triage": {
+        "auto_approved": 0,
+        "needs_review": 13,
+        "failed": 5,
+        "auto_approved_exact": 0,
+        "auto_approved_precision": null
+      },
+      "verdicts_raw": {
+        "n": 5400,
+        "accuracy": 0.527,
+        "false_eligible_rate": 0.2311,
+        "false_ineligible_rate": 0.0258,
+        "confusion": {
+          "eligible->eligible": 453,
+          "eligible->needs_more_info": 642,
+          "eligible->not_eligible": 29,
+          "needs_more_info->eligible": 42,
+          "needs_more_info->needs_more_info": 102,
+          "needs_more_info->not_eligible": 18,
+          "not_eligible->eligible": 946,
+          "not_eligible->needs_more_info": 877,
+          "not_eligible->not_eligible": 2291
+        },
+        "profile_exact_match": 0.0
+      },
+      "verdicts_with_review": {
+        "n": 5400,
+        "accuracy": 1.0,
+        "false_eligible_rate": 0.0,
+        "false_ineligible_rate": 0.0,
+        "confusion": {
+          "eligible->eligible": 1124,
+          "needs_more_info->needs_more_info": 162,
+          "not_eligible->not_eligible": 4114
+        },
+        "profile_exact_match": 1.0
+      }
+    }
+  ],
+  "gold_rules_upper_bound": {
+    "n": 5400,
+    "accuracy": 1.0,
+    "false_eligible_rate": 0.0,
+    "false_ineligible_rate": 0.0,
+    "confusion": {
+      "eligible->eligible": 1124,
+      "needs_more_info->needs_more_info": 162,
+      "not_eligible->not_eligible": 4114
+    }
+  },
+  "confidence_model": {
+    "synthetic_error_injection": {
+      "n": 896,
+      "positives": 128,
+      "auroc": 0.9833,
+      "threshold": 0.599,
+      "review_rate": 0.8605,
+      "auto_accept_precision": 0.952,
+      "incorrect_caught": 0.9922,
+      "by_kind": {
+        "distractor_number": {
+          "n": 48,
+          "flagged_for_review": 1.0
+        },
+        "fabricated_quote": {
+          "n": 122,
+          "flagged_for_review": 1.0
+        },
+        "field_swap": {
+          "n": 120,
+          "flagged_for_review": 0.975
+        },
+        "gold": {
+          "n": 122,
+          "flagged_for_review": 0.049
+        },
+        "operator_flip": {
+          "n": 122,
+          "flagged_for_review": 0.975
+        },
+        "polarity_flip": {
+          "n": 122,
+          "flagged_for_review": 1.0
+        },
+        "threshold_shift": {
+          "n": 48,
+          "flagged_for_review": 0.979
+        },
+        "value_swap": {
+          "n": 70,
+          "flagged_for_review": 0.986
+        },
+        "wrong_section": {
+          "n": 122,
+          "flagged_for_review": 0.992
+        }
+      }
+    },
+    "injection_plus_extractor_output": {
+      "n": 984,
+      "positives": 211,
+      "auroc": 0.9789,
+      "threshold": 0.852,
+      "review_rate": 0.7856,
+      "auto_accept_precision": 0.9526,
+      "incorrect_caught": 0.9871,
+      "by_kind": {
+        "distractor_number": {
+          "n": 48,
+          "flagged_for_review": 1.0
+        },
+        "extracted": {
+          "n": 88,
+          "flagged_for_review": 0.011
+        },
+        "fabricated_quote": {
+          "n": 122,
+          "flagged_for_review": 1.0
+        },
+        "field_swap": {
+          "n": 120,
+          "flagged_for_review": 0.975
+        },
+        "gold": {
+          "n": 122,
+          "flagged_for_review": 0.049
+        },
+        "operator_flip": {
+          "n": 122,
+          "flagged_for_review": 0.984
+        },
+        "polarity_flip": {
+          "n": 122,
+          "flagged_for_review": 1.0
+        },
+        "threshold_shift": {
+          "n": 48,
+          "flagged_for_review": 0.979
+        },
+        "value_swap": {
+          "n": 70,
+          "flagged_for_review": 0.986
+        },
+        "wrong_section": {
+          "n": 122,
+          "flagged_for_review": 0.992
+        }
+      }
+    },
+    "coefficients": {
+      "quote_in_section": 2.696,
+      "quote_in_document": 2.696,
+      "section_is_rule_section": 1.272,
+      "section_is_benefit": -0.402,
+      "polarity_consistent": 4.356,
+      "numeric_grounded": 0.974,
+      "field_cue_in_quote": 3.866,
+      "value_cue_in_quote": 2.468,
+      "op_cue_consistent": 4.309,
+      "canonical_polarity_consistent": 4.118,
+      "quote_length_ok": -0.003,
+      "sample_agreement": -0.001,
+      "llm_verifier": -0.001
+    }
+  },
+  "interview": {
+    "static_form_questions": 21,
+    "fixed": {
+      "mean": 12.53,
+      "median": 12.0,
+      "p90": 16.0,
+      "max": 18,
+      "verdicts_match_full_profile": true
+    },
+    "random": {
+      "mean": 15.535,
+      "median": 16.0,
+      "p90": 18.0,
+      "max": 21,
+      "verdicts_match_full_profile": true
+    },
+    "entropy": {
+      "mean": 13.26,
+      "median": 13.0,
+      "p90": 16.0,
+      "max": 18,
+      "verdicts_match_full_profile": true
+    },
+    "info_gain": {
+      "mean": 11.995,
+      "median": 12.0,
+      "p90": 15.0,
+      "max": 17,
+      "verdicts_match_full_profile": true
+    },
+    "oracle_greedy": {
+      "mean": 11.475,
+      "median": 11.0,
+      "p90": 15.0,
+      "max": 16
+    },
+    "reduction_vs_fixed_order": 0.0427,
+    "reduction_vs_static_form": 0.4288
+  },
+  "explanations": {
+    "template_faithfulness": 1.0,
+    "n": 5400
+  },
+  "baselines": "skipped: set SCHEMESETU_LLM_BACKEND to run the plain-RAG and long-context baselines",
+  "runtime_s": 60.2
+}
