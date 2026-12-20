@@ -38,8 +38,13 @@ def main() -> None:
         folder_path=args.folder, repo_id=space, repo_type="space", commit_message=args.commit, delete_patterns=["*"]
     )
     owner, name = space.split("/")
+    app_url = f"https://{owner.lower()}-{name.lower().replace('_', '-')}.hf.space"
     print(f"Space:   https://huggingface.co/spaces/{space}")
-    print(f"App URL: https://{owner.lower()}-{name.lower().replace('_', '-')}.hf.space")
+    print(f"App URL: {app_url}")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a") as fh:
+            fh.write(f"Space: https://huggingface.co/spaces/{space}\n\nApp: {app_url}\n")
 
     deadline = time.time() + args.wait
     stage = None
