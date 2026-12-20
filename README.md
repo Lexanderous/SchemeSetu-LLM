@@ -2,7 +2,9 @@
 
 **A neuro-symbolic LLM assistant for verifiable welfare-scheme eligibility.**
 
-**Live demo:** https://lexanderous-schemesetu.hf.space (Hugging Face Space, runs entirely in your browser) | **Release:** [v1.0.0](https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project/releases/tag/v1.0.0)
+[![CI](https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Lexanderous/schemesetu-neuro-symbolic-llm-project)](https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project/releases/latest) [![Hugging Face Space](https://img.shields.io/badge/demo-Hugging%20Face%20Space-blue)](https://lexanderous-schemesetu.hf.space) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
+
+**Live demo:** https://lexanderous-schemesetu.hf.space (Hugging Face Space) and https://lexanderous.github.io/schemesetu-neuro-symbolic-llm-project/ (GitHub Pages). Both run the engine entirely in your browser; the first load takes 10 to 20 seconds. **Releases:** [latest](https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project/releases/latest)
 
 SchemeSetu turns the eligibility guidelines of 18 Indian welfare schemes (PM-KISAN, Ayushman Bharat PM-JAY, PMAY-G/U, Ujjwala, Atal Pension, NSAP pensions, Stand-Up India, MGNREGA and more) into typed, source-cited rules. A deterministic engine evaluates those rules and returns **eligible**, **not eligible** or **needs more information**. Every verdict comes with a proof tree whose leaves quote the guideline clause they rest on, and with a certificate that anyone can re-verify.
 
@@ -193,6 +195,8 @@ One-time setup in GitHub (Settings, Secrets and variables, Actions):
 2. Optional variables: `HF_SPACE` (default `<token owner>/schemesetu`) and `HF_SPACE_SDK`. Set `HF_SPACE_SDK=docker` to deploy the full FastAPI server instead; Hugging Face requires a PRO subscription for Docker Spaces on cpu-basic.
 
 The workflow creates the Space if it is missing, uploads the build and waits until it is running. Its log is also pushed to the `deploy-status` branch for troubleshooting. Optional Docker Space settings are listed in [`deploy/huggingface/README.md`](deploy/huggingface/README.md).
+
+**GitHub Pages.** The `Deploy demo to GitHub Pages` workflow publishes the same in-browser demo on every push to `main` once Pages is enabled (Settings, Pages, Source: GitHub Actions). Until then it skips itself.
 
 **GitHub Container Registry.** The `Publish Docker image` workflow builds the image on every push to `main` and on version tags, and publishes it as `ghcr.io/lexanderous/schemesetu-neuro-symbolic-llm-project:latest` (plus `sha-<commit>` and `vX.Y.Z` tags). Run it anywhere:
 
