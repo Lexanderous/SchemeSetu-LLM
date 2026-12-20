@@ -2,6 +2,8 @@
 
 **A neuro-symbolic LLM assistant for verifiable welfare-scheme eligibility.**
 
+**Live demo:** https://lexanderous-schemesetu.hf.space (Hugging Face Space, runs entirely in your browser) | **Release:** [v1.0.0](https://github.com/Lexanderous/schemesetu-neuro-symbolic-llm-project/releases/tag/v1.0.0)
+
 SchemeSetu turns the eligibility guidelines of 18 Indian welfare schemes (PM-KISAN, Ayushman Bharat PM-JAY, PMAY-G/U, Ujjwala, Atal Pension, NSAP pensions, Stand-Up India, MGNREGA and more) into typed, source-cited rules. A deterministic engine evaluates those rules and returns **eligible**, **not eligible** or **needs more information**. Every verdict comes with a proof tree whose leaves quote the guideline clause they rest on, and with a certificate that anyone can re-verify.
 
 The LLM never decides eligibility. It compiles text into rules, and every rule it writes is checked symbolically, scored by a confidence model and, when in doubt, sent to a human reviewer before it can affect a verdict.
