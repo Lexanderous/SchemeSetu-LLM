@@ -1,0 +1,63 @@
+{
+  "scheme_id": "standup_india",
+  "name": "Stand-Up India",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Finance (Department of Financial Services)",
+  "categories": [
+    "enterprise",
+    "women",
+    "financial"
+  ],
+  "summary": "Bank loans of Rs 10 lakh to Rs 1 crore for women, SC and ST entrepreneurs starting a new business.",
+  "benefits": [
+    "Loans above Rs 10 lakh and up to Rs 1 crore, covering up to 85% of the project cost, with a credit guarantee."
+  ],
+  "eligibility": [
+    "The entrepreneur must be 18 years of age or above.",
+    "The loan is only for a new (greenfield) enterprise in manufacturing, services, trading or activities allied to agriculture.",
+    "The entrepreneur must be a woman, or must belong to a Scheduled Caste or Scheduled Tribe."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "In a company or partnership, at least 51% must be held by an eligible entrepreneur.",
+    "The bank decides on the loan and the applicant must not be in default."
+  ],
+  "documents": [
+    "aadhaar",
+    "caste_certificate",
+    "address_proof",
+    "project_report",
+    "bank_statement"
+  ],
+  "steps": [
+    "Prepare a project report with the cost and funding.",
+    "Apply at a scheduled commercial bank branch.",
+    "The bank assesses the proposal and decides."
+  ],
+  "portal": null,
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "Cabinet approves continuation of Stand-Up India Scheme",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-11-11",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "Stand-Up India",
+    "Standup India",
+    "Stand Up India",
+    "स्टैंड अप इंडिया",
+    "স্ট্যান্ড আপ ইন্ডিয়া"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "scheme_id": "atal_pension",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "3.1",
+          "quote": "between 18 and 40 years of age"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 40,
+        "citation": {
+          "section": "3.1",
+          "quote": "between 18 and 40 years of age"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "has_bank_account",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "3.2",
+          "quote": "must have a savings account with a bank or post office"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_income_taxpayer",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.1",
+            "quote": "is or has been an income tax payer cannot join"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

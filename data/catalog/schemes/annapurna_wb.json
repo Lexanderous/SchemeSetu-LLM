@@ -1,0 +1,72 @@
+{
+  "scheme_id": "annapurna_wb",
+  "name": "Annapurna Yojana (West Bengal)",
+  "level": "state",
+  "state": "west_bengal",
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": "2026-06-01",
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": true,
+  "department": "Women and Child Development and Social Welfare Department, Government of West Bengal",
+  "categories": [
+    "women",
+    "financial"
+  ],
+  "summary": "Rs 3,000 a month for women aged 25 to 60 in West Bengal. It replaced Lakshmir Bhandar in June 2026.",
+  "benefits": [
+    "Rs 3,000 per month, paid directly into the woman's own Aadhaar-linked bank account."
+  ],
+  "eligibility": [
+    "The applicant must be a woman.",
+    "The applicant must be a resident of West Bengal.",
+    "The applicant must be aged between 25 and 60 years."
+  ],
+  "exclusions": [
+    "Women who pay income tax are not eligible.",
+    "Women in permanent government employment, or drawing a regular salary or pension from a government or government-aided body, are not eligible."
+  ],
+  "cautions": [
+    "Reports differ on whether new applications are open at the moment. Check the State portal or your BDO office before relying on this.",
+    "Lakshmir Bhandar beneficiaries were moved to this scheme automatically, except names removed in the 2026 electoral roll revision.",
+    "A press report from December 2026 mentions a limit of two women per family. We could not confirm it from an official source."
+  ],
+  "documents": [
+    "voter_id",
+    "aadhaar",
+    "bank_passbook",
+    "mobile_number"
+  ],
+  "steps": [
+    "Fill in the Family Level Data Collection form.",
+    "Submit it at the BDO or SDO office, at a Kolkata Municipal Corporation ward office, or online on the State social registry portal.",
+    "Payment is made by direct benefit transfer after verification."
+  ],
+  "portal": "https://wb.gov.in/government-schemes-details-annaapurna-yojana.aspx",
+  "apply_url": "https://socialsecurity.wb.gov.in/",
+  "sources": [
+    {
+      "title": "Annapurna Yojana",
+      "url": "https://wb.gov.in/government-schemes-details-annaapurna-yojana.aspx",
+      "publisher": "Government of West Bengal",
+      "published_on": null,
+      "checked": "extract"
+    },
+    {
+      "title": "West Bengal government to roll out Annapurna scheme with monthly aid of 3,000 rupees for women from June 1",
+      "url": "https://newsonair.gov.in/west-bengal-government-to-roll-out-annapurna-scheme-with-monthly-aid-of-3000-rupees-for-women-from-june-1/",
+      "publisher": "All India Radio News (Prasar Bharati)",
+      "published_on": "2026-05-19",
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "Annapurna",
+    "Annapurna Yojana",
+    "Annapurna Bhandar",
+    "অন্নপূর্ণা",
+    "अन्नपूर्णा"
+  ]
+}

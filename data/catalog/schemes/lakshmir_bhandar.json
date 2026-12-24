@@ -1,0 +1,48 @@
+{
+  "scheme_id": "lakshmir_bhandar",
+  "name": "Lakshmir Bhandar (West Bengal)",
+  "level": "state",
+  "state": "west_bengal",
+  "status": "superseded",
+  "superseded_by": "annapurna_wb",
+  "status_note": "Replaced by Annapurna Yojana from June 2026. Existing beneficiaries were moved automatically.",
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": true,
+  "department": "Women and Child Development and Social Welfare Department, Government of West Bengal",
+  "categories": [
+    "women",
+    "financial"
+  ],
+  "summary": "The earlier monthly support for women in West Bengal.",
+  "benefits": [
+    "No longer open. See Annapurna Yojana."
+  ],
+  "eligibility": [],
+  "exclusions": [],
+  "cautions": [],
+  "documents": [],
+  "steps": [
+    "Existing beneficiaries do not need to apply again."
+  ],
+  "portal": null,
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "West Bengal government to roll out Annapurna scheme with monthly aid of 3,000 rupees for women from June 1",
+      "url": "https://newsonair.gov.in/west-bengal-government-to-roll-out-annapurna-scheme-with-monthly-aid-of-3000-rupees-for-women-from-june-1/",
+      "publisher": "All India Radio News (Prasar Bharati)",
+      "published_on": "2026-05-19",
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "Lakshmir Bhandar",
+    "Laxmir Bhandar",
+    "Lakshmi Bhandar",
+    "লক্ষ্মীর ভাণ্ডার",
+    "লক্ষ্মীর ভান্ডার",
+    "लक्ष्मी भंडार"
+  ]
+}

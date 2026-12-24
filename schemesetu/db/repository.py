@@ -6,17 +6,17 @@ import logging
 from datetime import UTC, datetime
 from typing import Any
 
-import numpy as np
 from sqlalchemy import create_engine, event, func, select, text
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from schemesetu.config import Settings
-from schemesetu.corpus import chunk_guideline, load_all_guidelines, load_gold_rules
+from schemesetu.corpus import load_gold_rules
 from schemesetu.db.migrate import upgrade
-from schemesetu.db.models import AuditRecord, GuidelineChunk, InterviewSession, RuleVersion
+from schemesetu.db.models import AuditRecord, InterviewSession, RuleVersion
 from schemesetu.dsl import SchemeRules
-from schemesetu.retrieval import SearchHit, get_embedder
+from schemesetu.knowledge.retrieval import Filters, RetrievalConfig
+from schemesetu.retrieval import SearchHit
 
 log = logging.getLogger(__name__)
 
@@ -41,7 +41,7 @@ class Repository:
                 cur.close()
 
         self.Session = sessionmaker(self.engine, expire_on_commit=False)
-        self.embedder = get_embedder()
+        self.search_backend: Any = None  # set by the service once the knowledge base exists
 
     # ---- lifecycle -------------------------------------------------------------------------
     def init(self) -> None:
@@ -50,6 +50,8 @@ class Repository:
 
     def seed(self) -> None:
         corpus = self.settings.seed_corpus
+        if corpus == "catalog":
+            return  # the catalogue service seeds entries and rules together
         with self.Session.begin() as s:
             if not s.scalar(select(func.count()).select_from(RuleVersion)):
                 for sid, rules in load_gold_rules(corpus).items():
@@ -65,21 +67,6 @@ class Repository:
                         )
                     )
                 log.info("seeded gold rules")
-            if not s.scalar(select(func.count()).select_from(GuidelineChunk)):
-                chunks = [c for doc in load_all_guidelines(corpus).values() for c in chunk_guideline(doc)]
-                vecs = self.embedder.embed([c.text for c in chunks])
-                for c, v in zip(chunks, vecs, strict=True):
-                    s.add(
-                        GuidelineChunk(
-                            chunk_id=c.chunk_id,
-                            scheme_id=c.scheme_id,
-                            section=c.section,
-                            heading=c.heading,
-                            text=c.text,
-                            embedding=v.tolist(),
-                        )
-                    )
-                log.info("indexed %d guideline chunks", len(chunks))
 
     def ping(self) -> bool:
         with self.engine.connect() as conn:
@@ -140,33 +127,11 @@ class Repository:
 
     # ---- retrieval -------------------------------------------------------------------------
     def search(self, query: str, k: int = 5, scheme_id: str | None = None) -> list[SearchHit]:
-        q = self.embedder.embed([query])[0]
-        with self.Session() as s:
-            if self.engine.dialect.name == "postgresql":
-                sql = (
-                    "SELECT chunk_id, scheme_id, section, heading, text, 1 - (embedding <=> CAST(:q AS vector)) AS score "
-                    "FROM guideline_chunks {where} ORDER BY embedding <=> CAST(:q AS vector) LIMIT :k"
-                )
-                params: dict[str, Any] = {"q": json.dumps([float(x) for x in q]), "k": k}
-                where = ""
-                if scheme_id:
-                    where, params["sid"] = "WHERE scheme_id = :sid", scheme_id
-                rows = s.execute(text(sql.format(where=where)), params).all()
-                return [SearchHit(r.chunk_id, r.scheme_id, r.section, r.heading, r.text, float(r.score)) for r in rows]
-            stmt = select(GuidelineChunk)
-            if scheme_id:
-                stmt = stmt.where(GuidelineChunk.scheme_id == scheme_id)
-            rows = list(s.scalars(stmt).all())
-        if not rows:
-            return []
-        M = np.array([r.embedding for r in rows])
-        scores = M @ q
-        order = np.argsort(-scores)[:k]
+        """v1 search contract, now answered by the hybrid retriever."""
+        result = self.search_backend.search(query, Filters(scheme_id=scheme_id), RetrievalConfig(k=k))
         return [
-            SearchHit(
-                rows[i].chunk_id, rows[i].scheme_id, rows[i].section, rows[i].heading, rows[i].text, float(scores[i])
-            )
-            for i in order
+            SearchHit(f"{h.scheme_id}:{h.section}", h.scheme_id or "", h.section, h.heading, h.text, h.score)
+            for h in result.hits
         ]
 
     # ---- interview sessions -----------------------------------------------------------------

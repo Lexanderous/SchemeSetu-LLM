@@ -1,0 +1,60 @@
+{
+  "scheme_id": "vbgramg",
+  "name": "VB-G RAM G: Viksit Bharat Guarantee for Rozgar and Ajeevika Mission (Gramin)",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": "2026-07-01",
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Rural Development",
+  "categories": [
+    "employment"
+  ],
+  "summary": "125 days of guaranteed wage work a year for rural households. It replaced MGNREGA on 1 July 2026.",
+  "benefits": [
+    "A legal guarantee of 125 days of wage employment per rural household in every financial year, with wages paid to a bank or post office account."
+  ],
+  "eligibility": [
+    "The household must live in a rural area.",
+    "Adult members, that is, persons 18 years of age or above, who volunteer for unskilled manual work can apply."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "MGNREGA job cards with e-KYC stay valid until the new Gramin Rozgar Guarantee Card is issued."
+  ],
+  "documents": [
+    "aadhaar",
+    "bank_passbook",
+    "job_card",
+    "photo"
+  ],
+  "steps": [
+    "Register the household at the Gram Panchayat, or keep using an e-KYC verified job card.",
+    "Ask for work, orally, in writing or digitally.",
+    "If work is not given within 15 days, an unemployment allowance is due."
+  ],
+  "portal": "https://vbgramg.dord.gov.in/",
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "Historic commencement of Viksit Bharat - Guarantee for Rozgar and Ajeevika Mission (Gramin)",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259703",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-05-11",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "VB-G RAM G",
+    "G RAM G",
+    "rural employment guarantee",
+    "Viksit Bharat Guarantee",
+    "job card",
+    "रोजगार गारंटी",
+    "কর্মসংস্থান নিশ্চয়তা"
+  ]
+}

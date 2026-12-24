@@ -18,7 +18,7 @@ import math
 import os
 import re
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from typing import Any, Protocol
 
@@ -102,12 +102,14 @@ class OpenAICompatibleBackend:
         timeout: float = 120.0,
         guided_json: bool = True,
         max_retries: int = 3,
+        logprobs: bool = False,
     ) -> None:
         self.model = model
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.guided_json = guided_json
         self.max_retries = max_retries
+        self.logprobs = logprobs  # off by default: some servers keep full-vocabulary logits for it
         self.name = f"openai:{model}"
         import httpx  # imported lazily so the package also loads where httpx is absent (e.g. Pyodide)
 
@@ -129,8 +131,9 @@ class OpenAICompatibleBackend:
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
-            "logprobs": True,
         }
+        if self.logprobs:
+            body["logprobs"] = True
         if seed is not None:
             body["seed"] = seed
         if json_schema is not None and self.guided_json:
@@ -169,6 +172,27 @@ class OpenAICompatibleBackend:
                 last_exc = exc
                 time.sleep(min(2**attempt, 8))
         raise RuntimeError(f"LLM request failed after {self.max_retries} attempts: {last_exc}")
+
+    def stream(self, messages: list[Message], *, temperature: float = 0.0, max_tokens: int = 700) -> Iterator[str]:
+        """Yield text as the server produces it."""
+        body = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "stream": True,
+        }
+        with self._client.stream("POST", f"{self.base_url}/chat/completions", json=body) as resp:
+            resp.raise_for_status()
+            for line in resp.iter_lines():
+                if not line.startswith("data:"):
+                    continue
+                data = line[5:].strip()
+                if data == "[DONE]":
+                    return
+                choices = json.loads(data).get("choices") or [{}]
+                if piece := (choices[0].get("delta") or {}).get("content"):
+                    yield piece
 
 
 class TransformersBackend:

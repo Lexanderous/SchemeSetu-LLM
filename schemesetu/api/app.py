@@ -4,16 +4,19 @@ from __future__ import annotations
 
 import logging
 import time
+import uuid
 from collections import Counter
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from schemesetu import __version__
+from schemesetu.api.deps import ReviewerUser, rate_limit
+from schemesetu.api.routes import ROUTERS
 from schemesetu.api.schemas import (
     AnswerIn,
     CertificateIn,
@@ -26,54 +29,103 @@ from schemesetu.api.schemas import (
 from schemesetu.api.service import SchemeSetuService
 from schemesetu.config import Settings
 from schemesetu.corpus import load_guideline, section_role
+from schemesetu.observability import configure_logging, request_id
 from schemesetu.ontology import FIELD_MAP, coerce_value, ontology_json
 
 STATIC = Path(__file__).parent / "static"
 log = logging.getLogger("schemesetu.api")
 
 
+CSP = (
+    "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
+    "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+)
+DOCS_CSP = (
+    CSP.replace("default-src 'self'", "default-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'")
+    .replace("style-src 'self'", "style-src 'self' https://cdn.jsdelivr.net")
+    .replace("img-src 'self'", "img-src 'self' https://fastapi.tiangolo.com")
+)
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings()
+    configure_logging(settings.log_json)
     service = SchemeSetuService(settings)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         service.start()
         yield
+        service.stop()
 
     app = FastAPI(
         title="SchemeSetu",
         version=__version__,
-        description="Neuro-symbolic, verifiable eligibility assistant for Indian welfare schemes.",
+        description=(
+            "Welfare scheme discovery, grounded answers and verifiable eligibility. Eligibility is always decided by "
+            "the rule engine. Sign in with POST /api/v1/auth/guest or /auth/login; state-changing calls made with "
+            "the session cookie need an `X-SchemeSetu: 1` header."
+        ),
         lifespan=lifespan,
     )
     app.state.service = service
-    app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"], allow_headers=["*"])
+    if settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.cors_origins,
+            allow_credentials="*" not in settings.cors_origins,
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
 
     @app.middleware("http")
-    async def timing(request: Request, call_next):
+    async def envelope(request: Request, call_next):
         t0 = time.perf_counter()
-        response = await call_next(request)
-        route = request.scope.get("route")
-        path = getattr(route, "path", "unmatched")
-        service.metrics.inc(f'http_requests_total|path="{path}",status="{response.status_code}"')
-        response.headers["X-Response-Time-ms"] = f"{1000 * (time.perf_counter() - t0):.1f}"
-        return response
+        rid = uuid.uuid4().hex[:16]
+        token = request_id.set(rid)
+        try:
+            try:
+                response = await call_next(request)
+            except Exception as exc:
+                log.exception("unhandled error on %s %s", request.method, request.url.path)
+                service.analytics.record_error(rid, getattr(request.scope.get("route"), "path", "unmatched"), exc)
+                response = JSONResponse(
+                    {"detail": "something went wrong on our side", "request_id": rid}, status_code=500
+                )
+            elapsed = 1000 * (time.perf_counter() - t0)
+            path = getattr(request.scope.get("route"), "path", "unmatched")
+            service.metrics.inc(f'http_requests_total|path="{path}",status="{response.status_code}"')
+            response.headers["X-Response-Time-ms"] = f"{elapsed:.1f}"
+            response.headers["X-Request-ID"] = rid
+            response.headers["X-Content-Type-Options"] = "nosniff"
+            response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+            response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+            response.headers["Content-Security-Policy"] = DOCS_CSP if request.url.path in ("/docs", "/redoc") else CSP
+            if request.url.path.startswith("/api/"):
+                response.headers.setdefault("Cache-Control", "no-store")
+                data = {"method": request.method, "path": path, "status": response.status_code, "ms": round(elapsed, 1)}
+                log.info("%s %s %s", request.method, path, response.status_code, extra={"data": data})
+            return response
+        finally:
+            request_id.reset(token)
 
-    def require_admin(x_api_key: str | None = Header(default=None)) -> None:
-        if settings.admin_token and x_api_key != settings.admin_token:
-            raise HTTPException(status_code=401, detail="admin token required (X-API-Key)")
+    for router in ROUTERS:
+        app.include_router(router)
 
     def summary(results) -> dict[str, int]:
         return dict(Counter(r.verdict for r in results))
 
     # ---- UI and ops -----------------------------------------------------------------------
-    if STATIC.exists():
-        app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    if (STATIC / "assets").exists():
+        app.mount("/assets", StaticFiles(directory=STATIC / "assets"), name="assets")
 
     @app.get("/", include_in_schema=False)
     def index():
-        return FileResponse(STATIC / "index.html")
+        if not (STATIC / "index.html").exists():
+            return PlainTextResponse(
+                "The API is running. Build the web interface with `make web`, or see /docs.", status_code=200
+            )
+        return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
 
     @app.get("/healthz", tags=["ops"])
     def healthz():
@@ -142,7 +194,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return [hit.__dict__ for hit in service.repo.search(q, k=min(k, 20), scheme_id=scheme_id)]
 
     # ---- eligibility ----------------------------------------------------------------------
-    @app.post("/api/v1/eligibility", response_model=EligibilityOut, tags=["eligibility"])
+    @app.post(
+        "/api/v1/eligibility",
+        response_model=EligibilityOut,
+        tags=["eligibility"],
+        dependencies=[Depends(rate_limit("eligibility", 120, 60))],
+    )
     def eligibility(body: ProfileIn):
         try:
             results = service.check(body.profile, body.schemes, llm_explain=body.explain_with_llm)
@@ -152,8 +209,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/api/v1/certificates/verify", tags=["eligibility"])
     def verify(body: CertificateIn):
-        ok, reason = service.verify(body.certificate)
-        return {"valid": ok, "reason": reason}
+        ok, reason, ours = service.verify(body.certificate)
+        return {"valid": ok, "reason": reason, "issued_by_this_server": ours}
 
     # ---- adaptive interview ---------------------------------------------------------------
     def state(session_id: str) -> InterviewState:
@@ -198,8 +255,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return state(session_id)
 
     # ---- rule compilation and review (admin) ----------------------------------------------
-    @app.post("/api/v1/extract", tags=["rules"], dependencies=[Depends(require_admin)])
-    def extract(body: ExtractIn):
+    @app.post("/api/v1/extract", tags=["rules"])
+    def extract(body: ExtractIn, _user: ReviewerUser):
         if body.text:
             sid = body.scheme_id or "custom_scheme"
             doc = service.parse_new_document(sid, body.title, body.text)
@@ -222,7 +279,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"rule_version_id": rule_id, **result.to_json()}
 
     @app.get("/api/v1/review", tags=["rules"])
-    def review_queue(status: str = "pending_review", scheme_id: str | None = None):
+    def review_queue(_user: ReviewerUser, status: str = "pending_review", scheme_id: str | None = None):
         return [
             {
                 "id": r.id,
@@ -239,8 +296,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             for r in service.repo.rule_versions(scheme_id=scheme_id, status=status)
         ]
 
-    @app.post("/api/v1/review/{rule_id}", tags=["rules"], dependencies=[Depends(require_admin)])
-    def review(rule_id: int, body: ReviewIn):
+    @app.post("/api/v1/review/{rule_id}", tags=["rules"])
+    def review(rule_id: int, body: ReviewIn, _user: ReviewerUser):
         try:
             rv = service.repo.review(rule_id, body.action == "approve", body.notes)
         except KeyError as exc:

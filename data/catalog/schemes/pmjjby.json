@@ -1,0 +1,54 @@
+{
+  "scheme_id": "pmjjby",
+  "name": "PMJJBY: Pradhan Mantri Jeevan Jyoti Bima Yojana",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": true,
+  "department": "Ministry of Finance",
+  "categories": [
+    "insurance"
+  ],
+  "summary": "Rs 2 lakh of life cover for Rs 436 a year.",
+  "benefits": [
+    "Rs 2 lakh is paid to the family on death from any cause, for a premium of Rs 436 a year."
+  ],
+  "eligibility": [
+    "Persons aged 18 to 50 years can join.",
+    "The person must have a savings account with a bank or post office."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "People who join before 50 can keep the cover until 55 by paying the premium."
+  ],
+  "documents": [
+    "aadhaar",
+    "bank_passbook"
+  ],
+  "steps": [
+    "Fill in the consent form at your bank or post office, or use net banking.",
+    "The premium is debited once a year."
+  ],
+  "portal": "https://www.jansuraksha.gov.in/",
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+      "url": "https://financialservices.gov.in/pradhan-mantri-jeevan-jyoti-bima-yojana-pmjjby",
+      "publisher": "Department of Financial Services",
+      "published_on": null,
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "PMJJBY",
+    "Jeevan Jyoti",
+    "जीवन ज्योति",
+    "জীবন জ্যোতি"
+  ]
+}

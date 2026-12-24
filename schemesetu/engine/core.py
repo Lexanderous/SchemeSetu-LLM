@@ -179,6 +179,11 @@ def issue_certificate(rules: SchemeRules, profile: dict[str, Any], result: Eligi
     return body
 
 
+def certificate_message(certificate: dict[str, Any]) -> str:
+    """What a server signs: the id already commits to scheme, rule version, facts and verdict."""
+    return f"certificate/{certificate.get('certificate_id')}"
+
+
 def verify_certificate(rules: SchemeRules, certificate: dict[str, Any]) -> tuple[bool, str]:
     body = {k: certificate.get(k) for k in ("scheme_id", "rule_digest", "facts", "verdict")}
     if hashlib.sha256(_canonical(body).encode()).hexdigest() != certificate.get("certificate_id"):

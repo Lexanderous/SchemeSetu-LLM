@@ -1,0 +1,76 @@
+{
+  "scheme_id": "annapurna_wb",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "citation": {
+          "section": "3.1",
+          "quote": "must be a woman"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "state",
+        "op": "eq",
+        "value": "west_bengal",
+        "citation": {
+          "section": "3.2",
+          "quote": "must be a resident of West Bengal"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 25,
+        "citation": {
+          "section": "3.3",
+          "quote": "aged between 25 and 60 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 60,
+        "citation": {
+          "section": "3.3",
+          "quote": "aged between 25 and 60 years"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_income_taxpayer",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.1",
+            "quote": "Women who pay income tax are not eligible"
+          }
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_govt_employee",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.2",
+            "quote": "Women in permanent government employment"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

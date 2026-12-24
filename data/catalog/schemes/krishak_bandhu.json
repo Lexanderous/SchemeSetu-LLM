@@ -1,0 +1,69 @@
+{
+  "scheme_id": "krishak_bandhu",
+  "name": "Krishak Bandhu (Natun) (West Bengal)",
+  "level": "state",
+  "state": "west_bengal",
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": true,
+  "department": "Department of Agriculture, Government of West Bengal",
+  "categories": [
+    "agriculture",
+    "financial"
+  ],
+  "summary": "Up to Rs 10,000 a year for farmers in West Bengal, with a minimum of Rs 4,000.",
+  "benefits": [
+    "Up to Rs 10,000 a year for 1 acre or more of cultivable land, and at least Rs 4,000 for less than 1 acre, in two instalments.",
+    "A one-time payment to the family if a farmer aged 18 to 60 dies."
+  ],
+  "eligibility": [
+    "The applicant must be a resident of West Bengal.",
+    "The applicant must be a farmer with cultivable land in the Record of Rights, or a recorded sharecropper (bhagchasi)."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "Recorded sharecroppers are named in the original order; the sources we could read for the revised scheme do not repeat it. Ask the Block Agriculture office.",
+    "Press reports describe a re-verification of beneficiaries in 2026."
+  ],
+  "documents": [
+    "land_record",
+    "voter_id",
+    "aadhaar",
+    "bank_passbook",
+    "mobile_number"
+  ],
+  "steps": [
+    "Fill in the application form and self-declaration.",
+    "Submit it at the Block Agriculture office or a government camp.",
+    "Check the status on the Krishak Bandhu portal."
+  ],
+  "portal": "https://krishakbandhu.wb.gov.in/",
+  "apply_url": "https://krishakbandhu.wb.gov.in/",
+  "sources": [
+    {
+      "title": "Krishak Bandhu (Natun)",
+      "url": "https://agriculture.wb.gov.in/krishak-bandhu-natun-",
+      "publisher": "Department of Agriculture, West Bengal",
+      "published_on": null,
+      "checked": "extract"
+    },
+    {
+      "title": "Revised SOP of Krishak Bandhu (Assured Income) Scheme",
+      "url": "https://krishakbandhu.wb.gov.in/download_notification9",
+      "publisher": "Department of Agriculture, West Bengal",
+      "published_on": null,
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "Krishak Bandhu",
+    "Krishakbandhu",
+    "কৃষক বন্ধু",
+    "কৃষকবন্ধু",
+    "कृषक बंधु"
+  ]
+}

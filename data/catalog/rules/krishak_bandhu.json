@@ -1,0 +1,45 @@
+{
+  "scheme_id": "krishak_bandhu",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "state",
+        "op": "eq",
+        "value": "west_bengal",
+        "citation": {
+          "section": "3.1",
+          "quote": "must be a resident of West Bengal"
+        }
+      },
+      {
+        "type": "any",
+        "children": [
+          {
+            "type": "condition",
+            "field": "land_holding_hectares",
+            "op": "gt",
+            "value": 0.0,
+            "citation": {
+              "section": "3.2",
+              "quote": "a farmer with cultivable land in the Record of Rights"
+            }
+          },
+          {
+            "type": "condition",
+            "field": "is_recorded_sharecropper",
+            "op": "eq",
+            "value": true,
+            "citation": {
+              "section": "3.2",
+              "quote": "a recorded sharecropper (bhagchasi)"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

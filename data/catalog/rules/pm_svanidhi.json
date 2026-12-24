@@ -1,0 +1,15 @@
+{
+  "scheme_id": "pm_svanidhi",
+  "rule": {
+    "type": "condition",
+    "field": "occupation",
+    "op": "eq",
+    "value": "street_vendor",
+    "citation": {
+      "section": "3.1",
+      "quote": "The applicant must be a street vendor"
+    }
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

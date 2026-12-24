@@ -1,0 +1,63 @@
+{
+  "scheme_id": "ignwps",
+  "name": "PM Vidhawa Pension: widow pension (earlier IGNWPS)",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Rural Development (National Social Assistance Programme)",
+  "categories": [
+    "pension",
+    "women"
+  ],
+  "summary": "A monthly pension for widows aged 40 to 79 from families below the poverty line.",
+  "benefits": [
+    "Central assistance of Rs 300 per month, plus any State top-up."
+  ],
+  "eligibility": [
+    "The applicant must be a widow.",
+    "The applicant must be aged between 40 and 79 years.",
+    "The applicant must belong to a household below the poverty line (BPL)."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "From the age of 80 the old age pension applies instead."
+  ],
+  "documents": [
+    "death_certificate_spouse",
+    "age_proof",
+    "ration_card",
+    "aadhaar",
+    "bank_passbook"
+  ],
+  "steps": [
+    "Apply to the Gram Panchayat or municipality with your husband's death certificate, or through the UMANG app.",
+    "The application is verified locally.",
+    "The pension is paid into your bank or post office account."
+  ],
+  "portal": "https://nsap.nic.in/",
+  "apply_url": "https://web.umang.gov.in/",
+  "sources": [
+    {
+      "title": "Cabinet approves continuation of the National Social Assistance Programme, 2026-27 to 2030-31",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2323264",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-10-14",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "IGNWPS",
+    "widow pension",
+    "Vidhawa Pension",
+    "विधवा पेंशन",
+    "বিধবা ভাতা",
+    "விதவை ஓய்வூதியம்",
+    "వితంతు పెన్షన్"
+  ]
+}

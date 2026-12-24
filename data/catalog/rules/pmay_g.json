@@ -1,0 +1,72 @@
+{
+  "scheme_id": "pmay_g",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "residence",
+        "op": "eq",
+        "value": "rural",
+        "citation": {
+          "section": "3.1",
+          "quote": "The household must live in a rural area"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "has_pucca_house",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.1",
+            "quote": "already live in a pucca house are not eligible"
+          }
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_income_taxpayer",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.2",
+            "quote": "any member paying income tax are excluded"
+          }
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_govt_employee",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.3",
+            "quote": "any member who is a government employee are excluded"
+          }
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "land_holding_hectares",
+          "op": "gte",
+          "value": 2.02,
+          "citation": {
+            "section": "4.4",
+            "quote": "owning 5 acres (about 2.02 hectares) or more of land are excluded"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

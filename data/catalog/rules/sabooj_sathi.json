@@ -1,0 +1,40 @@
+{
+  "scheme_id": "sabooj_sathi",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "state",
+        "op": "eq",
+        "value": "west_bengal",
+        "citation": {
+          "section": "3.1",
+          "quote": "must be a resident of West Bengal"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "school_class",
+        "op": "eq",
+        "value": 9,
+        "citation": {
+          "section": "3.2",
+          "quote": "must be studying in Class 9"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "attends_govt_school",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "3.3",
+          "quote": "a government-run or government-aided school or madrasah"
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

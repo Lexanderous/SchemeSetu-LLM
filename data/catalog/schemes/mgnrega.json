@@ -1,0 +1,48 @@
+{
+  "scheme_id": "mgnrega",
+  "name": "MGNREGA: Mahatma Gandhi National Rural Employment Guarantee Act",
+  "level": "central",
+  "state": null,
+  "status": "superseded",
+  "superseded_by": "vbgramg",
+  "status_note": "Repealed from 1 July 2026 and replaced by VB-G RAM G, which guarantees 125 days instead of 100.",
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Rural Development",
+  "categories": [
+    "employment"
+  ],
+  "summary": "The earlier rural employment guarantee of 100 days a year.",
+  "benefits": [
+    "Until 30 June 2026: 100 days of wage employment a year for rural households."
+  ],
+  "eligibility": [],
+  "exclusions": [],
+  "cautions": [],
+  "documents": [],
+  "steps": [
+    "Job cards with e-KYC remain valid under the new scheme."
+  ],
+  "portal": null,
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "Historic commencement of Viksit Bharat - Guarantee for Rozgar and Ajeevika Mission (Gramin)",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259703",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-05-11",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "MGNREGA",
+    "NREGA",
+    "100 days work",
+    "मनरेगा",
+    "নরেগা",
+    "মনরেগা",
+    "100 দিনের কাজ"
+  ]
+}

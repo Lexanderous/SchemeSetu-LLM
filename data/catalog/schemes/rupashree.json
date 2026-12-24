@@ -1,0 +1,73 @@
+{
+  "scheme_id": "rupashree",
+  "name": "Rupashree Prakalpa (West Bengal)",
+  "level": "state",
+  "state": "west_bengal",
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": true,
+  "department": "Women and Child Development and Social Welfare Department, Government of West Bengal",
+  "categories": [
+    "women",
+    "financial"
+  ],
+  "summary": "A one-time grant of Rs 25,000 towards a daughter's first marriage.",
+  "benefits": [
+    "A one-time grant of Rs 25,000 at the time of marriage."
+  ],
+  "eligibility": [
+    "The applicant must be a woman of 18 years or above.",
+    "The applicant must be a resident of West Bengal: born there, living there for the last 5 years, or with parents who are permanent residents.",
+    "The applicant must be unmarried, and the proposed marriage must be her first.",
+    "The applicant must have a marriage fixed; the groom must be 21 years or older.",
+    "Annual family income must not exceed Rs 1.5 lakh."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "We found no official statement on this scheme since the change of State government in May 2026. Confirm that it is open before planning around it.",
+    "Apply between 30 and 60 days before the wedding."
+  ],
+  "documents": [
+    "age_proof",
+    "unmarried_declaration",
+    "income_certificate",
+    "address_proof",
+    "bank_passbook",
+    "marriage_proof",
+    "groom_age_proof",
+    "photo"
+  ],
+  "steps": [
+    "Collect the free form from the BDO office (rural), SDO office (municipal) or municipal commissioner (corporation), or download it.",
+    "Submit it 30 to 60 days before the wedding with proof of the marriage.",
+    "The grant is paid to the applicant's bank account after verification."
+  ],
+  "portal": "https://wbrupashree.gov.in/",
+  "apply_url": "https://wbrupashree.gov.in/",
+  "sources": [
+    {
+      "title": "FAQ: Rupashree Prakalpa",
+      "url": "https://wbrupashree.gov.in/admin/searchapplicant_public/User_manual/faq_eng",
+      "publisher": "Government of West Bengal",
+      "published_on": null,
+      "checked": "extract"
+    },
+    {
+      "title": "Rupashree Prakalpa",
+      "url": "https://coochbehar.gov.in/rupashree/",
+      "publisher": "District Administration, Cooch Behar",
+      "published_on": null,
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "Rupashree",
+    "Rupasree",
+    "রূপশ্রী",
+    "रूपश्री"
+  ]
+}

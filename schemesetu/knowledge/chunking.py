@@ -87,9 +87,7 @@ def chunk_document(doc: ParsedDocument, title: str | None = None) -> list[ChunkD
             flush()
             for part in _split_long(block.text[m.end() :]):
                 drafts.append(
-                    ChunkDraft(
-                        part, section=m.group(1), heading=heading, role=section_role(heading), page=block.page
-                    )
+                    ChunkDraft(part, section=m.group(1), heading=heading, role=section_role(heading), page=block.page)
                 )
             continue
         if buffer and sum(len(b.split()) for b in buffer) + len(block.text.split()) > TARGET_WORDS:

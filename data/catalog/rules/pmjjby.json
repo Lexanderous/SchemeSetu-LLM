@@ -1,0 +1,40 @@
+{
+  "scheme_id": "pmjjby",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "3.1",
+          "quote": "Persons aged 18 to 50 years can join"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 50,
+        "citation": {
+          "section": "3.1",
+          "quote": "Persons aged 18 to 50 years can join"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "has_bank_account",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "3.2",
+          "quote": "must have a savings account with a bank or post office"
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

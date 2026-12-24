@@ -1,0 +1,74 @@
+{
+  "scheme_id": "pmmvy",
+  "name": "PMMVY: Pradhan Mantri Matru Vandana Yojana",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": true,
+  "department": "Ministry of Women and Child Development",
+  "categories": [
+    "women",
+    "health",
+    "financial"
+  ],
+  "summary": "Rs 5,000 for a first child, and Rs 6,000 for a second child who is a girl.",
+  "benefits": [
+    "Rs 5,000 in two instalments for the first child, and Rs 6,000 for the second child if she is a girl."
+  ],
+  "eligibility": [
+    "The beneficiary must be a pregnant woman.",
+    "The beneficiary must be an adult; the exact limit is 18 years and 7 months at childbirth, so she must be at least 18 years old.",
+    "The benefit covers the first living child, and a second child if that child is a girl, so she may have at most one living child.",
+    "She must belong to a listed group: family income below Rs 8 lakh a year, a BPL ration card, Scheduled Caste or Scheduled Tribe, or a disability of 40 percent or more."
+  ],
+  "exclusions": [
+    "Women employed by the Central or a State Government or a public sector undertaking are not eligible."
+  ],
+  "cautions": [
+    "For a second child the benefit is paid only if the child is a girl.",
+    "Holders of an e-Shram card, MGNREGA job card, PM-JAY card or NFSA ration card and women PM-KISAN farmers also qualify.",
+    "Mothers can still register within 270 days after the birth."
+  ],
+  "documents": [
+    "aadhaar",
+    "pregnancy_record",
+    "bank_passbook",
+    "income_certificate"
+  ],
+  "steps": [
+    "Register the pregnancy at an Anganwadi Centre or health facility.",
+    "Apply through the Anganwadi worker, ASHA or the PMMVY portal.",
+    "Instalments follow the antenatal check-up, birth registration and first vaccinations."
+  ],
+  "portal": "https://pmmvy.wcd.gov.in/",
+  "apply_url": "https://pmmvy.wcd.gov.in/",
+  "sources": [
+    {
+      "title": "PMMVY: frequently asked questions",
+      "url": "https://pmmvy.wcd.gov.in/Home/FrequentlyAskedQuestions",
+      "publisher": "Ministry of Women and Child Development",
+      "published_on": null,
+      "checked": "extract"
+    },
+    {
+      "title": "PMMVY Scheme Implementation Guidelines",
+      "url": "https://wcd.gov.in/images/uploaded/1710109969_IuPuOPPEYF.pdf",
+      "publisher": "Ministry of Women and Child Development",
+      "published_on": null,
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "PMMVY",
+    "Matru Vandana",
+    "मातृ वंदना",
+    "মাতৃ বন্দনা",
+    "மாத்ரு வந்தனா",
+    "మాతృ వందన"
+  ]
+}

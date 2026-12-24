@@ -15,7 +15,10 @@ DATA_DIR = Path(os.environ.get("SCHEMESETU_DATA_DIR", Path(__file__).resolve().p
 CORPORA = {
     "dev": (DATA_DIR / "guidelines", DATA_DIR / "rules" / "gold"),
     "heldout": (DATA_DIR / "guidelines_heldout", DATA_DIR / "rules" / "gold_heldout"),
+    # The live catalogue, written from current official sources. "dev" and "heldout" are the frozen v1 benchmark.
+    "catalog": (DATA_DIR / "catalog" / "guidelines", DATA_DIR / "catalog" / "rules"),
 }
+CATALOG_DIR = DATA_DIR / "catalog" / "schemes"
 GUIDELINE_DIR, GOLD_DIR = CORPORA["dev"]
 
 _EXCLUSION_KEYS = ("exclu", "ineligib", "not covered", "who cannot", "not eligible")
@@ -110,7 +113,7 @@ def parse_guideline(scheme_id: str, raw: str) -> Guideline:
 @cache
 def load_guideline(scheme_id: str, corpus: str = "dev") -> Guideline:
     path = CORPORA[corpus][0] / f"{scheme_id}.md"
-    return parse_guideline(scheme_id, path.read_text())
+    return parse_guideline(scheme_id, path.read_text(encoding="utf-8"))
 
 
 def scheme_ids(corpus: str = "dev") -> list[str]:
@@ -124,7 +127,7 @@ def load_all_guidelines(corpus: str = "dev") -> dict[str, Guideline]:
 def load_rules_dir(directory: Path) -> dict[str, SchemeRules]:
     rules: dict[str, SchemeRules] = {}
     for path in sorted(Path(directory).glob("*.json")):
-        rules[path.stem] = SchemeRules.model_validate(json.loads(path.read_text()))
+        rules[path.stem] = SchemeRules.model_validate(json.loads(path.read_text(encoding="utf-8")))
     return rules
 
 

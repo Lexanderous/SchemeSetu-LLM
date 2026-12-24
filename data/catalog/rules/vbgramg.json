@@ -1,0 +1,30 @@
+{
+  "scheme_id": "vbgramg",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "residence",
+        "op": "eq",
+        "value": "rural",
+        "citation": {
+          "section": "3.1",
+          "quote": "The household must live in a rural area"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "3.2",
+          "quote": "persons 18 years of age or above"
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

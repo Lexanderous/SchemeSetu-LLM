@@ -1,0 +1,69 @@
+{
+  "scheme_id": "pm_kisan",
+  "name": "PM-KISAN: Pradhan Mantri Kisan Samman Nidhi",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Agriculture and Farmers Welfare",
+  "categories": [
+    "agriculture",
+    "financial"
+  ],
+  "summary": "Rs 6,000 a year, in three instalments, for families that own cultivable land.",
+  "benefits": [
+    "Rs 6,000 per year, paid in three equal instalments of Rs 2,000 directly into the bank account."
+  ],
+  "eligibility": [
+    "The family must own cultivable land recorded in its name in State land records."
+  ],
+  "exclusions": [
+    "Families in which any member paid income tax in the last assessment year are not eligible.",
+    "Families of serving or retired government employees are not eligible."
+  ],
+  "cautions": [
+    "Class IV, Group D and multi-tasking government staff are exempt from the government-employee exclusion.",
+    "Pensioners receiving Rs 10,000 or more a month, institutional landholders and registered professionals are also excluded."
+  ],
+  "documents": [
+    "aadhaar",
+    "land_record",
+    "bank_passbook"
+  ],
+  "steps": [
+    "Register on the PM-KISAN portal, or at a Common Service Centre.",
+    "Complete e-KYC.",
+    "Link the bank account to Aadhaar so instalments can be paid."
+  ],
+  "portal": "https://pmkisan.gov.in/",
+  "apply_url": "https://pmkisan.gov.in/",
+  "sources": [
+    {
+      "title": "Cabinet approves continuation of the PM-KISAN Scheme from 2026-27 to 2030-31",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2292437",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-07-31",
+      "checked": "full"
+    },
+    {
+      "title": "PM-KISAN: frequently asked questions",
+      "url": "https://pmkisan.gov.in/Documents/FAQPMKISAN.pdf",
+      "publisher": "PM-KISAN portal",
+      "published_on": null,
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "PM-KISAN",
+    "PM Kisan",
+    "Kisan Samman Nidhi",
+    "पीएम किसान",
+    "किसान सम्मान निधि",
+    "পিএম কিষাণ"
+  ]
+}

@@ -7,12 +7,28 @@ from pathlib import Path
 
 FILES = {
     "bge-m3": {
-        "tokenizer.json": ("Xenova/bge-m3", "tokenizer.json", "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"),
-        "sentence_transformers_int8.onnx": ("Xenova/bge-m3", "onnx/sentence_transformers_int8.onnx", "e5b42096865cef734247dd8c7a44e35d305b70ba0c3736758065e1cad50f6453"),
+        "tokenizer.json": (
+            "Xenova/bge-m3",
+            "tokenizer.json",
+            "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790",
+        ),
+        "sentence_transformers_int8.onnx": (
+            "Xenova/bge-m3",
+            "onnx/sentence_transformers_int8.onnx",
+            "e5b42096865cef734247dd8c7a44e35d305b70ba0c3736758065e1cad50f6453",
+        ),
     },
     "bge-reranker-v2-m3": {
-        "tokenizer.json": ("onnx-community/bge-reranker-v2-m3-ONNX", "tokenizer.json", "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"),
-        "model_int8.onnx": ("onnx-community/bge-reranker-v2-m3-ONNX", "onnx/model_int8.onnx", "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"),
+        "tokenizer.json": (
+            "onnx-community/bge-reranker-v2-m3-ONNX",
+            "tokenizer.json",
+            "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3",
+        ),
+        "model_int8.onnx": (
+            "onnx-community/bge-reranker-v2-m3-ONNX",
+            "onnx/model_int8.onnx",
+            "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+        ),
     },
 }
 

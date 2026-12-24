@@ -12,7 +12,7 @@ from __future__ import annotations
 import random
 from typing import Any
 
-from schemesetu.ontology import ASKABLE_FIELDS, normalise_profile
+from schemesetu.ontology import STATES, V1_FIELDS, normalise_profile
 
 ARCHETYPES: list[tuple[str, float]] = [
     ("general", 0.12),
@@ -143,9 +143,35 @@ def sample_profile(rng: random.Random) -> dict[str, Any]:
     return p
 
 
-def generate_population(n: int, seed: int = 0) -> list[dict[str, Any]]:
-    rng = random.Random(seed)
-    return [normalise_profile(sample_profile(rng)) for _ in range(n)]
+def add_v2_fields(p: dict[str, Any], rng: random.Random) -> dict[str, Any]:
+    """Fields the live catalogue needs. Drawn from a separate stream so v1 populations stay bit-identical."""
+    p["state"] = "west_bengal" if rng.random() < 0.55 else rng.choice([s for s in STATES if s != "west_bengal"])
+    age = p["age"]
+    if p["occupation"] == "student" or age < 18:
+        p["school_class"] = min(13, max(6, age - 5)) if age <= 18 else 13
+    else:
+        p["school_class"] = 0
+    p["attends_govt_school"] = 0 < p["school_class"] <= 12 and rng.random() < 0.8
+    p["is_getting_married"] = p["marital_status"] == "single" and 18 <= age <= 35 and rng.random() < 0.3
+    p["is_recorded_sharecropper"] = p["occupation"] == "farmer" and rng.random() < (
+        0.5 if p["land_holding_hectares"] == 0 else 0.05
+    )
+    return p
+
+
+def generate_population(n: int, seed: int = 0, extended: bool = False) -> list[dict[str, Any]]:
+    """`extended` adds the fields used by the live catalogue, including some younger students."""
+    rng, extra = random.Random(seed), random.Random(seed + 10_007)
+    out = []
+    for _ in range(n):
+        p = sample_profile(rng)
+        if extended:
+            if p["occupation"] == "student" and extra.random() < 0.6:
+                p.update(age=extra.randint(12, 18), education_level="school", marital_status="single", num_children=0)
+                p.update(is_pregnant=False, has_girl_child_under_10=False)
+            add_v2_fields(p, extra)
+        out.append(normalise_profile(p))
+    return out
 
 
 def mask_profiles(
@@ -153,11 +179,12 @@ def mask_profiles(
 ) -> list[dict[str, Any]]:
     """Hide a few answers in a share of profiles to exercise the needs-more-information path."""
     rng = random.Random(seed)
+    maskable = [f.name for f in V1_FIELDS if not f.is_derived]
     out = []
     for prof in profiles:
         prof = dict(prof)
         if rng.random() < p_mask:
-            for field in rng.sample(list(ASKABLE_FIELDS), rng.randint(1, max_masked)):
+            for field in rng.sample(maskable, rng.randint(1, max_masked)):
                 prof.pop(field, None)
                 if field == "annual_income":
                     prof.pop("monthly_income", None)

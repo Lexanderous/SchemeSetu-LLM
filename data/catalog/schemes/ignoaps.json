@@ -1,0 +1,60 @@
+{
+  "scheme_id": "ignoaps",
+  "name": "PM Vridhavastha Pension: old age pension (earlier IGNOAPS)",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Rural Development (National Social Assistance Programme)",
+  "categories": [
+    "pension"
+  ],
+  "summary": "A monthly pension for people aged 60 or above from families below the poverty line.",
+  "benefits": [
+    "Central assistance of Rs 200 per month from 60 to 79 years and Rs 500 per month from 80 years. States add their own top-up."
+  ],
+  "eligibility": [
+    "The applicant must be 60 years of age or above.",
+    "The applicant must belong to a household below the poverty line (BPL)."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "The amount you receive depends on your State's top-up. West Bengal announced Rs 1,500 a month in total from August 2026."
+  ],
+  "documents": [
+    "age_proof",
+    "ration_card",
+    "aadhaar",
+    "bank_passbook"
+  ],
+  "steps": [
+    "Apply to the Gram Panchayat or municipality, or through the UMANG app.",
+    "The application is verified locally.",
+    "The pension is paid into your bank or post office account."
+  ],
+  "portal": "https://nsap.nic.in/",
+  "apply_url": "https://web.umang.gov.in/",
+  "sources": [
+    {
+      "title": "Cabinet approves continuation of the National Social Assistance Programme, 2026-27 to 2030-31",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2323264",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-10-14",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "IGNOAPS",
+    "old age pension",
+    "Vridhavastha Pension",
+    "वृद्धावस्था पेंशन",
+    "বার্ধক্য ভাতা",
+    "முதியோர் ஓய்வூதியம்",
+    "వృద్ధాప్య పెన్షన్"
+  ]
+}

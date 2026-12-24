@@ -29,7 +29,7 @@ from schemesetu.dsl.model import Condition, Op, signed_conditions
 from schemesetu.evaluation.metrics import canonical_literals
 from schemesetu.extraction.numbers import numbers_in
 from schemesetu.extraction.verifier import FEATURE_NAMES, check_condition, feature_vector
-from schemesetu.ontology import FIELD_MAP, FIELDS, FieldType
+from schemesetu.ontology import FIELD_MAP, V1_FIELDS, FieldType
 
 
 @dataclass
@@ -84,7 +84,7 @@ def perturb(cond: Condition, negated: bool, doc: Guideline, rng: random.Random) 
     if cond.op in _FLIP and (c := _copy(cond, op=_FLIP[cond.op].value)):
         out.append(("operator_flip", c, negated))
     out.append(("polarity_flip", cond, not negated))
-    same_type = [f for f in FIELDS if f.type is spec.type and f.name != cond.field and not f.is_derived]
+    same_type = [f for f in V1_FIELDS if f.type is spec.type and f.name != cond.field and not f.is_derived]
     if same_type:
         other = rng.choice(same_type)
         value = cond.value

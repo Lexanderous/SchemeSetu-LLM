@@ -1,0 +1,70 @@
+{
+  "scheme_id": "pm_ujjwala",
+  "name": "PMUY: Pradhan Mantri Ujjwala Yojana",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Petroleum and Natural Gas",
+  "categories": [
+    "energy",
+    "women"
+  ],
+  "summary": "A deposit-free LPG connection for adult women from poor households without one.",
+  "benefits": [
+    "A deposit-free LPG connection with the cylinder, regulator and hose."
+  ],
+  "eligibility": [
+    "The applicant must be a woman.",
+    "The applicant must be 18 years of age or above.",
+    "The household must be poor (on the BPL or deprivation list), or belong to a Scheduled Caste or Scheduled Tribe."
+  ],
+  "exclusions": [
+    "There must be no existing LPG connection in the name of any family member."
+  ],
+  "cautions": [
+    "Other groups also qualify, including PMAY-Gramin and Antyodaya beneficiaries, forest dwellers, tea-garden workers and other poor households who sign the 14-point declaration."
+  ],
+  "documents": [
+    "aadhaar",
+    "ration_card",
+    "address_proof",
+    "bank_passbook"
+  ],
+  "steps": [
+    "Fill in the KYC form at an LPG distributor or through the PMUY portal.",
+    "Migrant families may give a self-declaration instead of address proof and ration card.",
+    "The distributor checks for an existing connection, then installs the new one."
+  ],
+  "portal": "https://www.pmuy.gov.in/",
+  "apply_url": "https://www.pmuy.gov.in/ujjwala2.html",
+  "sources": [
+    {
+      "title": "Distribution of LPG connections to eligible beneficiaries",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082375",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2024-12-09",
+      "checked": "full"
+    },
+    {
+      "title": "New Ujjwala 2.0 connection",
+      "url": "https://www.pmuy.gov.in/ujjwala2.html",
+      "publisher": "Ministry of Petroleum and Natural Gas",
+      "published_on": null,
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "PMUY",
+    "Ujjwala",
+    "उज्ज्वला",
+    "উজ্জ্বলা",
+    "உஜ்வாலா",
+    "ఉజ్వల"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "scheme_id": "pmay_g",
+  "name": "PMAY-G: Pradhan Mantri Awaas Yojana - Gramin",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Rural Development",
+  "categories": [
+    "housing"
+  ],
+  "summary": "Help to build a pucca house for rural families living in kutcha houses.",
+  "benefits": [
+    "Assistance of Rs 1.20 lakh in plain areas and Rs 1.30 lakh in hilly and difficult areas to build a pucca house."
+  ],
+  "eligibility": [
+    "The household must live in a rural area."
+  ],
+  "exclusions": [
+    "Households that already live in a pucca house are not eligible.",
+    "Households with any member paying income tax are excluded.",
+    "Households with any member who is a government employee are excluded.",
+    "Households owning 5 acres (about 2.02 hectares) or more of land are excluded; for irrigated land the limit is 2.5 acres."
+  ],
+  "cautions": [
+    "Other automatic exclusions apply: a member earning over Rs 15,000 a month, a motorised three or four wheeler, a Kisan Credit Card limit of Rs 50,000 or more, professional tax, or a registered non-farm business.",
+    "Selection is made from the Awaas+ survey list verified by the Gram Sabha."
+  ],
+  "documents": [
+    "aadhaar",
+    "bank_passbook",
+    "job_card"
+  ],
+  "steps": [
+    "Ask the Gram Panchayat whether your household is on the Awaas+ list.",
+    "The list is verified by the Gram Sabha.",
+    "Approved families receive assistance in instalments as the house is built."
+  ],
+  "portal": "https://pmayg.dord.gov.in/",
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "Automatic exclusion criteria for PMAY-Gramin beneficiaries",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2080091",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2024-12-03",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "PMAY-G",
+    "PMAY Gramin",
+    "Awaas Yojana Gramin",
+    "Gramin Awaas",
+    "ग्रामीण आवास",
+    "আবাস যোজনা গ্রামীণ"
+  ]
+}

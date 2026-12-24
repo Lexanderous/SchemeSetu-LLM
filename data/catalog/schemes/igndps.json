@@ -1,0 +1,61 @@
+{
+  "scheme_id": "igndps",
+  "name": "PM Divyangjan Pension: disability pension (earlier IGNDPS)",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Rural Development (National Social Assistance Programme)",
+  "categories": [
+    "pension",
+    "disability"
+  ],
+  "summary": "A monthly pension for people with a disability of 40% or more from families below the poverty line.",
+  "benefits": [
+    "Central assistance of Rs 375 per month up to 79 years and Rs 625 per month from 80 years, plus any State top-up."
+  ],
+  "eligibility": [
+    "The applicant must have a certified disability of 40 percent or more.",
+    "The applicant must belong to a household below the poverty line (BPL). There is no minimum age."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "The 40% threshold, removal of the minimum age and higher rates were approved on 14 October 2026, with guidelines due within three months. Until your State applies them, the older rule (80% and age 18 or above) may still be used."
+  ],
+  "documents": [
+    "disability_certificate",
+    "age_proof",
+    "ration_card",
+    "aadhaar",
+    "bank_passbook"
+  ],
+  "steps": [
+    "Get a disability certificate from the medical authority.",
+    "Apply to the Gram Panchayat or municipality, or through the UMANG app.",
+    "The pension is paid into your bank or post office account."
+  ],
+  "portal": "https://nsap.nic.in/",
+  "apply_url": "https://web.umang.gov.in/",
+  "sources": [
+    {
+      "title": "Cabinet approves continuation of the National Social Assistance Programme, 2026-27 to 2030-31",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2323264",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-10-14",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "IGNDPS",
+    "disability pension",
+    "Divyangjan Pension",
+    "दिव्यांग पेंशन",
+    "विकलांग पेंशन",
+    "প্রতিবন্ধী ভাতা"
+  ]
+}

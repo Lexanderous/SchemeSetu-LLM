@@ -350,9 +350,7 @@ class ChecklistItem(Base):
     doc_kind: Mapped[str] = mapped_column(String(40))
     label: Mapped[str] = mapped_column(String(200))
     done: Mapped[bool] = mapped_column(Boolean, default=False)
-    document_id: Mapped[str | None] = mapped_column(
-        ForeignKey("user_documents.id", ondelete="SET NULL"), nullable=True
-    )
+    document_id: Mapped[str | None] = mapped_column(ForeignKey("user_documents.id", ondelete="SET NULL"), nullable=True)
 
 
 class Reminder(Base):
@@ -360,9 +358,7 @@ class Reminder(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    application_id: Mapped[str | None] = mapped_column(
-        ForeignKey("applications.id", ondelete="CASCADE"), nullable=True
-    )
+    application_id: Mapped[str | None] = mapped_column(ForeignKey("applications.id", ondelete="CASCADE"), nullable=True)
     title: Mapped[str] = mapped_column(EncryptedJSON)
     due_on: Mapped[date] = mapped_column(Date, index=True)
     done: Mapped[bool] = mapped_column(Boolean, default=False)

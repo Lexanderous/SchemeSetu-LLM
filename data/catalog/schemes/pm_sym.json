@@ -1,0 +1,63 @@
+{
+  "scheme_id": "pm_sym",
+  "name": "PM-SYM: Pradhan Mantri Shram Yogi Maan-dhan",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Labour and Employment",
+  "categories": [
+    "pension",
+    "employment"
+  ],
+  "summary": "A Rs 3,000 monthly pension after 60 for unorganised workers, with matching contributions.",
+  "benefits": [
+    "An assured pension of Rs 3,000 per month after the age of 60. The government matches your contribution of Rs 55 to Rs 200 a month."
+  ],
+  "eligibility": [
+    "The applicant must be an unorganised worker, for example a street vendor, domestic worker, construction worker or farm labourer.",
+    "The age at joining must be between 18 and 40 years.",
+    "Monthly income must be Rs 15,000 or less."
+  ],
+  "exclusions": [
+    "Members of EPFO, ESIC or NPS are not eligible.",
+    "Income tax payers are not eligible."
+  ],
+  "cautions": [
+    "The limit applies to your own income; we use household income, so check if several people in the house earn."
+  ],
+  "documents": [
+    "aadhaar",
+    "bank_passbook",
+    "mobile_number"
+  ],
+  "steps": [
+    "Visit a Common Service Centre with Aadhaar and your savings account, or enrol yourself on the Maandhan portal.",
+    "Pay the first contribution.",
+    "Later contributions are debited automatically."
+  ],
+  "portal": "https://maandhan.in/",
+  "apply_url": "https://maandhan.in/",
+  "sources": [
+    {
+      "title": "Over 54 lakh beneficiaries enrolled under PM-SYM across the country",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2293891",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-08-03",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "PM-SYM",
+    "Shram Yogi",
+    "Maandhan",
+    "Maan-dhan",
+    "श्रम योगी",
+    "শ্রমযোগী"
+  ]
+}

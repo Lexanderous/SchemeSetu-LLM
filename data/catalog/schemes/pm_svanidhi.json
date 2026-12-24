@@ -1,0 +1,60 @@
+{
+  "scheme_id": "pm_svanidhi",
+  "name": "PM SVANidhi: PM Street Vendor's AtmaNirbhar Nidhi",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Housing and Urban Affairs",
+  "categories": [
+    "livelihood",
+    "financial"
+  ],
+  "summary": "Collateral-free loans for street vendors, starting at Rs 15,000.",
+  "benefits": [
+    "Collateral-free loans of up to Rs 15,000, then Rs 25,000, then Rs 50,000 as each is repaid. Lending continues until 31 March 2030."
+  ],
+  "eligibility": [
+    "The applicant must be a street vendor."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "You need a certificate of vending, a vendor identity card, or a letter of recommendation from the urban local body.",
+    "Coverage is being extended in phases from towns to census towns and peri-urban areas."
+  ],
+  "documents": [
+    "vending_certificate",
+    "aadhaar",
+    "bank_passbook",
+    "mobile_number"
+  ],
+  "steps": [
+    "Get a vending certificate, identity card or letter of recommendation from the urban local body.",
+    "Apply on the PM SVANidhi portal or at a Common Service Centre.",
+    "Repay on time to qualify for the next, larger loan."
+  ],
+  "portal": "https://pmsvanidhi.mohua.gov.in/",
+  "apply_url": "https://pmsvanidhi.mohua.gov.in/",
+  "sources": [
+    {
+      "title": "SVANidhi: Empowering Street Vendors",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206995",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2025-12-20",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "SVANidhi",
+    "PM SVANidhi",
+    "स्वनिधि",
+    "স্বনিধি",
+    "ஸ்வநிதி",
+    "స్వనిధి"
+  ]
+}

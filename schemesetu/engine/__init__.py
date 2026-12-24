@@ -3,6 +3,7 @@ from schemesetu.engine.core import (
     TraceNode,
     Tri,
     Verdict,
+    certificate_message,
     evaluate,
     evaluate_node,
     issue_certificate,
@@ -16,6 +17,7 @@ __all__ = [
     "TraceNode",
     "evaluate",
     "evaluate_node",
+    "certificate_message",
     "issue_certificate",
     "verify_certificate",
 ]

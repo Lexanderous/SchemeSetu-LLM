@@ -1,0 +1,69 @@
+{
+  "scheme_id": "atal_pension",
+  "name": "APY: Atal Pension Yojana",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": true,
+  "department": "Ministry of Finance (PFRDA)",
+  "categories": [
+    "pension",
+    "financial"
+  ],
+  "summary": "A guaranteed pension of Rs 1,000 to Rs 5,000 a month from age 60, in return for small contributions.",
+  "benefits": [
+    "A guaranteed minimum pension of Rs 1,000 to Rs 5,000 per month from the age of 60, depending on contributions."
+  ],
+  "eligibility": [
+    "Any citizen between 18 and 40 years of age can join.",
+    "The subscriber must have a savings account with a bank or post office."
+  ],
+  "exclusions": [
+    "Anyone who is or has been an income tax payer cannot join, with effect from 1 October 2022."
+  ],
+  "cautions": [
+    "The exclusion covers people who paid income tax in the past, not only last year.",
+    "You can join until the day before your 40th birthday."
+  ],
+  "documents": [
+    "aadhaar",
+    "bank_passbook",
+    "mobile_number"
+  ],
+  "steps": [
+    "Ask your bank or post office for the APY registration form, or use its net banking.",
+    "Choose the pension amount.",
+    "Contributions are debited automatically."
+  ],
+  "portal": "https://npstrust.org.in/",
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "Atal Pension Yojana: Securing Retirement for India's Unorganised Sector",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc202558551701.pdf",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2025-05-08",
+      "checked": "extract"
+    },
+    {
+      "title": "Frequently Asked Questions - Atal Pension Yojana",
+      "url": "https://npstrust.org.in/sites/default/files/inline-images/01-APY_FAQ.pdf",
+      "publisher": "NPS Trust",
+      "published_on": null,
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "APY",
+    "Atal Pension",
+    "अटल पेंशन",
+    "অটল পেনশন",
+    "அடல் பென்ஷன்",
+    "అటల్ పెన్షన్"
+  ]
+}

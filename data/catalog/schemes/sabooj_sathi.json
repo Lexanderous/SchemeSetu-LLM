@@ -1,0 +1,63 @@
+{
+  "scheme_id": "sabooj_sathi",
+  "name": "Sabooj Sathi / SARATHI (West Bengal)",
+  "level": "state",
+  "state": "west_bengal",
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": true,
+  "department": "Backward Classes Welfare Department, Government of West Bengal",
+  "categories": [
+    "education"
+  ],
+  "summary": "A free bicycle for Class 9 students in government and government-aided schools.",
+  "benefits": [
+    "A free bicycle."
+  ],
+  "eligibility": [
+    "The student must be a resident of West Bengal.",
+    "The student must be studying in Class 9 in the current session.",
+    "The student must be enrolled in a government-run or government-aided school or madrasah."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "The original scheme covered Classes 9 to 12; recent sources describe distribution to Class 9 only, under the name SARATHI.",
+    "There is no individual application. The school prepares the list."
+  ],
+  "documents": [
+    "enrolment_certificate"
+  ],
+  "steps": [
+    "The school enters eligible students on the State portal.",
+    "Bicycles are handed out at the school or a distribution camp."
+  ],
+  "portal": "https://wbsaboojsathi.gov.in/",
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "Sabooj Sathi scheme",
+      "url": "https://wb.gov.in/government-schemes-details-saboojsathi.aspx",
+      "publisher": "Government of West Bengal",
+      "published_on": null,
+      "checked": "extract"
+    },
+    {
+      "title": "Sarathi Scheme of West Bengal",
+      "url": "https://schemes.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-west-bengal/sarathi-scheme-of-west-bengal?lgn=en",
+      "publisher": "Vikaspedia, Government of India",
+      "published_on": null,
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "Sabooj Sathi",
+    "Sabuj Sathi",
+    "Sarathi scheme",
+    "সবুজ সাথী",
+    "सबुज साथी"
+  ]
+}

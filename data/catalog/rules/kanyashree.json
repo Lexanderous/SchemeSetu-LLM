@@ -1,0 +1,95 @@
+{
+  "scheme_id": "kanyashree",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "citation": {
+          "section": "3.1",
+          "quote": "must be a girl"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "state",
+        "op": "eq",
+        "value": "west_bengal",
+        "citation": {
+          "section": "3.2",
+          "quote": "must be a resident of West Bengal"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 13,
+        "citation": {
+          "section": "3.3",
+          "quote": "between 13 and 18 completed years of age"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 18,
+        "citation": {
+          "section": "3.3",
+          "quote": "between 13 and 18 completed years of age"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "marital_status",
+        "op": "eq",
+        "value": "single",
+        "citation": {
+          "section": "3.4",
+          "quote": "must be unmarried"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "school_class",
+        "op": "gte",
+        "value": 8,
+        "citation": {
+          "section": "3.5",
+          "quote": "enrolled in Class 8 or above"
+        }
+      },
+      {
+        "type": "any",
+        "children": [
+          {
+            "type": "condition",
+            "field": "annual_income",
+            "op": "lte",
+            "value": 120000,
+            "citation": {
+              "section": "3.6",
+              "quote": "Annual family income must not exceed Rs 1,20,000"
+            }
+          },
+          {
+            "type": "condition",
+            "field": "disability_percent",
+            "op": "gte",
+            "value": 40,
+            "citation": {
+              "section": "3.6",
+              "quote": "waived for girls with a disability of 40 percent or more"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

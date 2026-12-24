@@ -1,0 +1,75 @@
+{
+  "scheme_id": "kanyashree",
+  "name": "Kanyashree Prakalpa / Kanyaratna (West Bengal)",
+  "level": "state",
+  "state": "west_bengal",
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": true,
+  "department": "Women and Child Development and Social Welfare Department, Government of West Bengal",
+  "categories": [
+    "education",
+    "women",
+    "financial"
+  ],
+  "summary": "A yearly scholarship for unmarried schoolgirls aged 13 to 18, and Rs 25,000 for those still studying at 18.",
+  "benefits": [
+    "An annual scholarship of Rs 1,000 for girls aged 13 to 18, and a one-time grant of Rs 25,000 after turning 18 if still studying and unmarried."
+  ],
+  "eligibility": [
+    "The applicant must be a girl.",
+    "The applicant must be a resident of West Bengal.",
+    "The applicant must be between 13 and 18 completed years of age.",
+    "The applicant must be unmarried.",
+    "The applicant must be enrolled in Class 8 or above in a recognised school, madrasah, open school or vocational course.",
+    "Annual family income must not exceed Rs 1,20,000. The limit is waived for girls with a disability of 40 percent or more and for girls who have lost both parents."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "Sources conflict on the income limit: the official FAQ gives Rs 1,20,000, while several listings say it has been relaxed. If your family earns more, ask the school before ruling this out.",
+    "The Chief Minister announced in August 2026 that the scheme will be called Kanyaratna and the annual amount will rise to Rs 2,000 from 2027."
+  ],
+  "documents": [
+    "birth_certificate",
+    "unmarried_declaration",
+    "enrolment_certificate",
+    "income_certificate",
+    "bank_passbook",
+    "photo"
+  ],
+  "steps": [
+    "Ask the school or college for the Kanyashree form.",
+    "Return it to the institution with the documents.",
+    "The institution uploads the application and the money is paid into the girl's own account."
+  ],
+  "portal": "https://kanyashree.wb.gov.in/",
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "FAQ: Kanyashree Prakalpa",
+      "url": "https://www.wbkanyashree.gov.in/readwrite/notice_publications/FAQ%20KP.pdf",
+      "publisher": "Government of West Bengal",
+      "published_on": null,
+      "checked": "extract"
+    },
+    {
+      "title": "Kanyashree Prakalpa",
+      "url": "https://web.umang.gov.in/landing/scheme/detail/kanyashree-prakalpa_wbkanyashree.html",
+      "publisher": "UMANG, Government of India",
+      "published_on": null,
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "Kanyashree",
+    "Kanyaratna",
+    "Kanya Ratna",
+    "কন্যাশ্রী",
+    "কন্যারত্ন",
+    "कन्याश्री"
+  ]
+}

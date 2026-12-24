@@ -1,0 +1,111 @@
+{
+  "scheme_id": "pmmvy",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "citation": {
+          "section": "3.1",
+          "quote": "must be a pregnant woman"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_pregnant",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "3.1",
+          "quote": "must be a pregnant woman"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "3.2",
+          "quote": "must be at least 18 years old"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "num_children",
+        "op": "lte",
+        "value": 1,
+        "citation": {
+          "section": "3.3",
+          "quote": "may have at most one living child"
+        }
+      },
+      {
+        "type": "any",
+        "children": [
+          {
+            "type": "condition",
+            "field": "annual_income",
+            "op": "lt",
+            "value": 800000,
+            "citation": {
+              "section": "3.4",
+              "quote": "family income below Rs 8 lakh a year"
+            }
+          },
+          {
+            "type": "condition",
+            "field": "is_bpl",
+            "op": "eq",
+            "value": true,
+            "citation": {
+              "section": "3.4",
+              "quote": "a BPL ration card"
+            }
+          },
+          {
+            "type": "condition",
+            "field": "social_category",
+            "op": "in",
+            "value": [
+              "sc",
+              "st"
+            ],
+            "citation": {
+              "section": "3.4",
+              "quote": "Scheduled Caste or Scheduled Tribe"
+            }
+          },
+          {
+            "type": "condition",
+            "field": "disability_percent",
+            "op": "gte",
+            "value": 40,
+            "citation": {
+              "section": "3.4",
+              "quote": "a disability of 40 percent or more"
+            }
+          }
+        ]
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_govt_employee",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.1",
+            "quote": "employed by the Central or a State Government or a public sector undertaking are not eligible"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

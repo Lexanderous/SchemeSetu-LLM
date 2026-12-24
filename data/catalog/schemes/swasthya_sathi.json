@@ -1,0 +1,44 @@
+{
+  "scheme_id": "swasthya_sathi",
+  "name": "Swasthya Sathi (West Bengal)",
+  "level": "state",
+  "state": "west_bengal",
+  "status": "superseded",
+  "superseded_by": "pm_jay",
+  "status_note": "Members are being moved into Ayushman Bharat PM-JAY, which West Bengal joined on 8 June 2026. A separate State scheme is planned for those who do not qualify.",
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Department of Health and Family Welfare, Government of West Bengal",
+  "categories": [
+    "health"
+  ],
+  "summary": "The State health card, now being merged into Ayushman Bharat.",
+  "benefits": [
+    "Cover of up to Rs 5 lakh per family per year, being continued through Ayushman Bharat."
+  ],
+  "eligibility": [],
+  "exclusions": [],
+  "cautions": [],
+  "documents": [],
+  "steps": [
+    "If you hold a Swasthya Sathi card, ask at an empanelled hospital or your block office how to get an Ayushman card."
+  ],
+  "portal": "https://swasthyasathi.gov.in/",
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "West Bengal becomes 36th State/UT to implement Ayushman Bharat PM-JAY",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2270375",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-06-08",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "Swasthya Sathi",
+    "স্বাস্থ্য সাথী",
+    "स्वास्थ्य साथी"
+  ]
+}

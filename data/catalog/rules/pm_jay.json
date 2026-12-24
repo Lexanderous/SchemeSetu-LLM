@@ -1,0 +1,30 @@
+{
+  "scheme_id": "pm_jay",
+  "rule": {
+    "type": "any",
+    "children": [
+      {
+        "type": "condition",
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "3.1",
+          "quote": "Families on the deprivation or poverty (BPL) list"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 70,
+        "citation": {
+          "section": "3.2",
+          "quote": "All citizens aged 70 years and above are eligible"
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

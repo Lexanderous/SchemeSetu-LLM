@@ -1,0 +1,62 @@
+{
+  "scheme_id": "post_matric_sc",
+  "name": "PMS-SC: Post-Matric Scholarship for Scheduled Caste students",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Social Justice and Empowerment",
+  "categories": [
+    "education",
+    "financial"
+  ],
+  "summary": "Fees and an academic allowance for Scheduled Caste students after Class X.",
+  "benefits": [
+    "Reimbursement of compulsory fees and an academic allowance for studies after Class X."
+  ],
+  "eligibility": [
+    "The student must belong to a Scheduled Caste.",
+    "The student must be studying at post-matriculation level, that is, after Class X.",
+    "The annual income of the parents or guardians from all sources must not exceed Rs 2.5 lakh."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "States run the scheme and set their own application dates."
+  ],
+  "documents": [
+    "caste_certificate",
+    "income_certificate",
+    "enrolment_certificate",
+    "marksheet",
+    "aadhaar",
+    "bank_passbook"
+  ],
+  "steps": [
+    "Apply on the National Scholarship Portal or your State's scholarship portal while applications are open.",
+    "Your institution verifies the application.",
+    "The scholarship is paid into the student's bank account."
+  ],
+  "portal": "https://scholarships.gov.in/",
+  "apply_url": "https://scholarships.gov.in/",
+  "sources": [
+    {
+      "title": "Central Government strengthens access to higher education for SC students through the Post-Matric Scholarship Scheme",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2298357",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-08-12",
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "PMS-SC",
+    "post matric scholarship",
+    "post-matric scholarship",
+    "छात्रवृत्ति",
+    "স্কলারশিপ"
+  ]
+}

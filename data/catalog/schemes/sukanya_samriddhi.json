@@ -1,0 +1,59 @@
+{
+  "scheme_id": "sukanya_samriddhi",
+  "name": "SSY: Sukanya Samriddhi Yojana",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": true,
+  "department": "Ministry of Finance",
+  "categories": [
+    "savings",
+    "women"
+  ],
+  "summary": "A high-interest savings account for a girl child, opened before she turns 10.",
+  "benefits": [
+    "A small-savings account with a notified interest rate; deposits from Rs 250 to Rs 1.5 lakh in a financial year."
+  ],
+  "eligibility": [
+    "The account is opened by a parent or legal guardian for a girl child below 10 years of age."
+  ],
+  "exclusions": [],
+  "cautions": [
+    "A family can hold two accounts, one for each of two girls; there is an exception for twins or triplets."
+  ],
+  "documents": [
+    "birth_certificate_child",
+    "aadhaar",
+    "address_proof",
+    "photo"
+  ],
+  "steps": [
+    "Visit a post office or an authorised bank with the girl's birth certificate.",
+    "Fill in the account opening form.",
+    "Deposit at least Rs 250 to open the account."
+  ],
+  "portal": "https://www.indiapost.gov.in/",
+  "apply_url": null,
+  "sources": [
+    {
+      "title": "Investing in Her Future: Sukanya Samriddhi Yojana",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/jan/doc2025121487401.pdf",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2025-01-21",
+      "checked": "extract"
+    }
+  ],
+  "aliases": [
+    "Sukanya",
+    "Sukanya Samriddhi",
+    "सुकन्या",
+    "সুকন্যা",
+    "சுகன்யா",
+    "సుకన్య"
+  ]
+}

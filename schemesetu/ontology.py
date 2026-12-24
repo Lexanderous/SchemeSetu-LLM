@@ -33,6 +33,9 @@ class FieldSpec:
     # Buckets are used by the interviewer to discretise numeric answers when
     # estimating information gain. Values are upper bounds (inclusive).
     buckets: tuple[float, ...] = field(default_factory=tuple)
+    # Schema version that introduced the field. The v1 benchmark only uses version 1 fields, so its numbers stay
+    # comparable when the live catalogue needs new ones.
+    since: int = 1
 
     @property
     def is_derived(self) -> bool:
@@ -47,6 +50,14 @@ class FieldSpec:
             return {"type": "boolean"}
         return {"type": "string", "enum": list(self.values)}
 
+
+STATES: tuple[str, ...] = (
+    "andhra_pradesh", "arunachal_pradesh", "assam", "bihar", "chhattisgarh", "goa", "gujarat", "haryana",
+    "himachal_pradesh", "jharkhand", "karnataka", "kerala", "madhya_pradesh", "maharashtra", "manipur", "meghalaya",
+    "mizoram", "nagaland", "odisha", "punjab", "rajasthan", "sikkim", "tamil_nadu", "telangana", "tripura",
+    "uttar_pradesh", "uttarakhand", "west_bengal", "andaman_and_nicobar_islands", "chandigarh",
+    "dadra_and_nagar_haveli_and_daman_and_diu", "delhi", "jammu_and_kashmir", "ladakh", "lakshadweep", "puducherry",
+)  # fmt: skip
 
 FIELDS: tuple[FieldSpec, ...] = (
     FieldSpec(
@@ -230,10 +241,52 @@ FIELDS: tuple[FieldSpec, ...] = (
         "Applicant intends to set up a new enterprise in manufacturing, services, trading or agri-allied activity.",
         cues=("enterprise", "greenfield", "business", "entrepreneur"),
     ),
+    FieldSpec(
+        "state",
+        FieldType.ENUM,
+        "Which state or union territory do you live in?",
+        "State or union territory of residence.",
+        values=STATES,
+        cues=("resident", "state", "west bengal", "domicile"),
+        since=2,
+    ),
+    FieldSpec(
+        "school_class",
+        FieldType.INT,
+        "Which class are you studying in? (enter 13 for college or vocational study, zero if not studying)",
+        "Class of current enrolment; 13 stands for college or vocational study and 0 for not enrolled.",
+        cues=("class", "enrolled", "studying", "student"),
+        since=2,
+    ),
+    FieldSpec(
+        "attends_govt_school",
+        FieldType.BOOL,
+        "Is the school run or aided by the government?",
+        "Enrolled in a government-run or government-aided school or madrasah.",
+        cues=("government-run", "government-aided", "madrasah", "school"),
+        since=2,
+    ),
+    FieldSpec(
+        "is_getting_married",
+        FieldType.BOOL,
+        "Do you have a marriage planned in the coming months?",
+        "Applicant has a marriage fixed.",
+        cues=("marriage", "wedding", "groom"),
+        since=2,
+    ),
+    FieldSpec(
+        "is_recorded_sharecropper",
+        FieldType.BOOL,
+        "Are you a recorded sharecropper (bhagchasi or bargadar)?",
+        "Recorded as a sharecropper in the Record of Rights.",
+        cues=("sharecropper", "bhagchasi", "bargadar"),
+        since=2,
+    ),
 )
 
 FIELD_MAP: dict[str, FieldSpec] = {f.name: f for f in FIELDS}
 ASKABLE_FIELDS: tuple[str, ...] = tuple(f.name for f in FIELDS if not f.is_derived)
+V1_FIELDS: tuple[FieldSpec, ...] = tuple(f for f in FIELDS if f.since == 1)
 
 
 def coerce_value(field_name: str, value: Any) -> Any:

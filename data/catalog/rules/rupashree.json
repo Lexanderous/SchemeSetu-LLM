@@ -1,0 +1,70 @@
+{
+  "scheme_id": "rupashree",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "citation": {
+          "section": "3.1",
+          "quote": "must be a woman of 18 years or above"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "3.1",
+          "quote": "must be a woman of 18 years or above"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "state",
+        "op": "eq",
+        "value": "west_bengal",
+        "citation": {
+          "section": "3.2",
+          "quote": "must be a resident of West Bengal"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "marital_status",
+        "op": "eq",
+        "value": "single",
+        "citation": {
+          "section": "3.3",
+          "quote": "must be unmarried"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_getting_married",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "3.4",
+          "quote": "must have a marriage fixed"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "annual_income",
+        "op": "lte",
+        "value": 150000,
+        "citation": {
+          "section": "3.5",
+          "quote": "must not exceed Rs 1.5 lakh"
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

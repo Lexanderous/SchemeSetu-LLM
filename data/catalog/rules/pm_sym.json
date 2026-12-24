@@ -1,0 +1,79 @@
+{
+  "scheme_id": "pm_sym",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "occupation",
+        "op": "in",
+        "value": [
+          "street_vendor",
+          "unorganised_worker"
+        ],
+        "citation": {
+          "section": "3.1",
+          "quote": "must be an unorganised worker, for example a street vendor"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "citation": {
+          "section": "3.2",
+          "quote": "between 18 and 40 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "lte",
+        "value": 40,
+        "citation": {
+          "section": "3.2",
+          "quote": "between 18 and 40 years"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "monthly_income",
+        "op": "lte",
+        "value": 15000,
+        "citation": {
+          "section": "3.3",
+          "quote": "Monthly income must be Rs 15,000 or less"
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_epfo_member",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.1",
+            "quote": "Members of EPFO, ESIC or NPS are not eligible"
+          }
+        }
+      },
+      {
+        "type": "not",
+        "child": {
+          "type": "condition",
+          "field": "is_income_taxpayer",
+          "op": "eq",
+          "value": true,
+          "citation": {
+            "section": "4.2",
+            "quote": "Income tax payers are not eligible"
+          }
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

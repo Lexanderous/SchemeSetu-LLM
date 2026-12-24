@@ -1,0 +1,67 @@
+{
+  "scheme_id": "pmay_u",
+  "name": "PMAY-U 2.0: Pradhan Mantri Awas Yojana - Urban",
+  "level": "central",
+  "state": null,
+  "status": "active",
+  "superseded_by": null,
+  "status_note": null,
+  "added_on": "2026-12-24",
+  "launched_on": null,
+  "last_verified_on": "2026-12-24",
+  "needs_human_check": false,
+  "department": "Ministry of Housing and Urban Affairs",
+  "categories": [
+    "housing"
+  ],
+  "summary": "Support for urban families earning up to Rs 9 lakh a year to build, buy or rent a home.",
+  "benefits": [
+    "Central assistance or interest subsidy to build, buy or rent an affordable home, depending on the income group."
+  ],
+  "eligibility": [
+    "The family must live in an urban area.",
+    "Annual household income must not exceed Rs 9 lakh (EWS up to Rs 3 lakh, LIG up to Rs 6 lakh, MIG up to Rs 9 lakh)."
+  ],
+  "exclusions": [
+    "Families who own a pucca house anywhere in India, in any member's name, are not eligible."
+  ],
+  "cautions": [
+    "Which form of support applies depends on your income group and on projects open in your town."
+  ],
+  "documents": [
+    "aadhaar",
+    "income_certificate",
+    "bank_passbook",
+    "no_house_declaration"
+  ],
+  "steps": [
+    "Check which vertical fits you: own construction, affordable housing in partnership, rental housing or interest subsidy.",
+    "Apply on the PMAY-U portal or at your urban local body.",
+    "Keep the application number to track progress."
+  ],
+  "portal": "https://pmay-urban.gov.in/",
+  "apply_url": "https://pmay-urban.gov.in/",
+  "sources": [
+    {
+      "title": "PMAY-U: The Story of Housing, Inclusion and Empowerment",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/doc_9883_20260916_13045001.pdf",
+      "publisher": "Press Information Bureau, Government of India",
+      "published_on": "2026-09-16",
+      "checked": "extract"
+    },
+    {
+      "title": "PMAY-U portal",
+      "url": "https://pmay-urban.gov.in/",
+      "publisher": "Ministry of Housing and Urban Affairs",
+      "published_on": null,
+      "checked": "full"
+    }
+  ],
+  "aliases": [
+    "PMAY-U",
+    "PMAY Urban",
+    "Awas Yojana Urban",
+    "शहरी आवास",
+    "আবাস যোজনা শহর"
+  ]
+}

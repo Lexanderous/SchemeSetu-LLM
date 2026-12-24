@@ -1,0 +1,30 @@
+{
+  "scheme_id": "ignoaps",
+  "rule": {
+    "type": "all",
+    "children": [
+      {
+        "type": "condition",
+        "field": "age",
+        "op": "gte",
+        "value": 60,
+        "citation": {
+          "section": "3.1",
+          "quote": "must be 60 years of age or above"
+        }
+      },
+      {
+        "type": "condition",
+        "field": "is_bpl",
+        "op": "eq",
+        "value": true,
+        "citation": {
+          "section": "3.2",
+          "quote": "must belong to a household below the poverty line (BPL)"
+        }
+      }
+    ]
+  },
+  "extracted_by": "catalog",
+  "notes": null
+}

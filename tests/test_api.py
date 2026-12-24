@@ -79,7 +79,8 @@ def test_extract_and_review_workflow(client):
     r = client.post("/api/v1/extract", json={"scheme_id": "pmjjby", "extractor": "pattern"}, headers=headers).json()
     assert r["status"] == "auto_approved"
     rid = r["rule_version_id"]
-    queue = client.get("/api/v1/review").json()
+    assert client.get("/api/v1/review").status_code == 401  # unapproved rules are not public
+    queue = client.get("/api/v1/review", headers=headers).json()
     assert any(item["id"] == rid for item in queue)
     out = client.post(f"/api/v1/review/{rid}", json={"action": "approve"}, headers=headers).json()
     assert out["status"] == "approved"
