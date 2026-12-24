@@ -7,12 +7,14 @@ from datetime import UTC, datetime
 from typing import Any
 
 import numpy as np
-from sqlalchemy import create_engine, func, select, text
+from sqlalchemy import create_engine, event, func, select, text
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
 from schemesetu.config import Settings
 from schemesetu.corpus import chunk_guideline, load_all_guidelines, load_gold_rules
-from schemesetu.db.models import AuditRecord, Base, GuidelineChunk, InterviewSession, RuleVersion
+from schemesetu.db.migrate import upgrade
+from schemesetu.db.models import AuditRecord, GuidelineChunk, InterviewSession, RuleVersion
 from schemesetu.dsl import SchemeRules
 from schemesetu.retrieval import SearchHit, get_embedder
 
@@ -23,26 +25,27 @@ class Repository:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         kwargs: dict[str, Any] = {"pool_pre_ping": True}
-        if settings.database_url.startswith("sqlite"):
-            kwargs["connect_args"] = {"check_same_thread": False}
+        sqlite = settings.database_url.startswith("sqlite")
+        if sqlite:
+            kwargs["connect_args"] = {"check_same_thread": False, "timeout": 30}
+            if settings.database_url in ("sqlite://", "sqlite:///:memory:"):
+                kwargs["poolclass"] = StaticPool
         self.engine = create_engine(settings.sqlalchemy_url, **kwargs)
+        if sqlite:
+
+            @event.listens_for(self.engine, "connect")
+            def _pragmas(dbapi_connection: Any, _record: Any) -> None:
+                cur = dbapi_connection.cursor()
+                cur.execute("PRAGMA foreign_keys=ON")
+                cur.execute("PRAGMA journal_mode=WAL")
+                cur.close()
+
         self.Session = sessionmaker(self.engine, expire_on_commit=False)
         self.embedder = get_embedder()
 
     # ---- lifecycle -------------------------------------------------------------------------
     def init(self) -> None:
-        if self.engine.dialect.name == "postgresql":
-            with self.engine.begin() as conn:
-                conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
-        Base.metadata.create_all(self.engine)
-        if self.engine.dialect.name == "postgresql":
-            with self.engine.begin() as conn:
-                conn.execute(
-                    text(
-                        "CREATE INDEX IF NOT EXISTS ix_chunks_embedding_hnsw ON guideline_chunks "
-                        "USING hnsw (embedding vector_cosine_ops)"
-                    )
-                )
+        upgrade(self.engine)
         self.seed()
 
     def seed(self) -> None:
