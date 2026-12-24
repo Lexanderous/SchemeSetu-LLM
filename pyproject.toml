@@ -23,7 +23,7 @@ dependencies = [
 
 [project.optional-dependencies]
 llm = ["torch>=2.2", "transformers>=4.43", "accelerate>=0.30", "sentence-transformers>=3.0"]
-dev = ["pytest>=8", "ruff>=0.5"]
+dev = ["pytest>=8", "ruff>=0.5", "reportlab>=4"]
 
 [project.scripts]
 schemesetu = "schemesetu.cli:main"

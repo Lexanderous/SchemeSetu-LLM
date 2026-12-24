@@ -157,14 +157,14 @@ class Assistant:
             return f"{self._name(pinned)}: {question}", [pinned]
         previous = next((m["meta"] for m in reversed(history) if m["role"] == "assistant" and m["meta"]), {})
         topic = previous.get("scheme_ids") or []
-        refers_back = len(question.split()) <= 9 or re.search(
-            r"\b(it|its|this|that|they|them|these|same)\b", question.lower()
-        )
+        pronoun = re.search(r"\b(it|its|this|that|they|them|these|same)\b", question.lower())
+        # without a pronoun, only a short question about eligibility, papers, money or applying is a follow-up
+        refers_back = pronoun or (len(question.split()) <= 9 and detect_intent(plan, question))
         if len(topic) != 1 or not refers_back:
             return question, []
         # A short question that brings its own subject ("pension for widows") starts a new topic.
         subject = [c for c in plan.concepts if not any(c in cs for cs in INTENTS.values())]
-        if subject and not re.search(r"\b(it|its|this|that)\b", question.lower()):
+        if subject and not pronoun:
             return question, []
         return f"{self._name(topic[0])}: {question}", topic
 
@@ -184,14 +184,26 @@ class Assistant:
             )
             wanted = INTENT_HEADINGS.get(intent or "", ())
             first = [h for h in own.hits if h.heading.lower() in wanted]
+            best = own.hits[0].score if own.hits else 0
+            # a passage that matches the wording far better than the section does is the real answer
+            if first and best - max(h.score for h in first) > 0.25:
+                first = []
+                turn_intent_wins = False
+            else:
+                turn_intent_wins = bool(first)
             if first:
                 first.sort(key=lambda h: (h.source["id"], [int(x) if x.isdigit() else 0 for x in h.section.split(".")]))
             rest = [h for h in own.hits if h not in first]
             own.hits = (first + rest)[: max(6, min(12, len(first) + 2))]
             own.supported = bool(own.hits)
             result = own
+            if not turn_intent_wins:
+                intent = None
         else:
+            if intent != "documents":  # a checklist entry is not evidence about the document itself
+                result.hits = [h for h in result.hits if h.heading != "Documents needed"]
             top = result.hits[0].score if result.hits else 0
+            result.supported = result.supported and top >= result.threshold
             result.hits = [h for h in result.hits if h.score >= 0.35 * top][:6]
         ids = scheme_ids or list(dict.fromkeys(h.scheme_id for h in result.hits[:4] if h.scheme_id))
         turn = Turn(question, rewritten, ids if result.supported else [], result)

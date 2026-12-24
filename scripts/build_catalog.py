@@ -84,7 +84,7 @@ scheme(
     name="PM-KISAN: Pradhan Mantri Kisan Samman Nidhi",
     department="Ministry of Agriculture and Farmers Welfare",
     categories=["agriculture", "financial"],
-    summary="Rs 6,000 a year, in three instalments, for families that own cultivable land.",
+    summary="Rs 6,000 a year, in three instalments, for farmer families that own cultivable land.",
     benefits=["Rs 6,000 per year, paid in three equal instalments of Rs 2,000 directly into the bank account."],
     eligibility=["The family must own cultivable land recorded in its name in State land records."],
     exclusions=[

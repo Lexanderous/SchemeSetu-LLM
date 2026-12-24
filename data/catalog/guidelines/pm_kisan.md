@@ -3,7 +3,7 @@ Ministry: Ministry of Agriculture and Farmers Welfare
 Category: agriculture
 
 ## 1. About
-1.1 Rs 6,000 a year, in three instalments, for families that own cultivable land.
+1.1 Rs 6,000 a year, in three instalments, for farmer families that own cultivable land.
 
 ## 2. Benefits
 2.1 Rs 6,000 per year, paid in three equal instalments of Rs 2,000 directly into the bank account.

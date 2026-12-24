@@ -76,6 +76,7 @@ class RetrievalResult:
     plan: QueryPlan
     supported: bool  # is any evidence strong enough to answer from?
     engine: dict[str, str]
+    threshold: float = 0.0  # score a passage must reach to count as evidence
     timings_ms: dict[str, float] = field(default_factory=dict)
 
 
@@ -260,13 +261,14 @@ class HybridRetriever:
                     source=source_dict(snap.sources[c.source_id]),
                 )
             )
-        supported = bool(hits) and (not cfg.rerank or max(h.score for h in hits) >= reranker.threshold)
+        threshold = reranker.threshold if cfg.rerank else 0.0
+        supported = bool(hits) and max(h.score for h in hits) >= threshold
         engine = {
             "embedder": self.kb.embedder.name if dense else "none",
             "sparse": "postgres-fts" if self.kb.postgres else "bm25",
             "reranker": reranker.name if cfg.rerank else "none",
         }
-        return RetrievalResult(hits, plan, supported, engine, timings)
+        return RetrievalResult(hits, plan, supported, engine, threshold, timings)
 
 
 def chunk_scheme_named(chunk: KBChunk, plan: QueryPlan) -> bool:

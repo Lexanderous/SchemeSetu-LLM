@@ -59,9 +59,11 @@ def list_schemes(request: Request, q: str | None = None):
     matched: dict[str, str] = {}
     if q and q.strip():
         result = service.retriever.search(q[:200], Filters(), RetrievalConfig(k=40, candidates=60, rerank_depth=30))
-        if result.supported:
-            best = max(h.score for h in result.hits)
-            for h in result.hits:
+        # "passport" should not find every scheme that asks for passport-size photographs
+        hits = [h for h in result.hits if h.heading != "Documents needed"]
+        best = max((h.score for h in hits), default=0.0)
+        if result.supported and best >= result.threshold:
+            for h in hits:
                 if h.scheme_id in entries and h.score >= 0.3 * best:
                     matched.setdefault(h.scheme_id, h.text)
         order = [*result.plan.scheme_ids, *(s for s in matched if s not in result.plan.scheme_ids)]

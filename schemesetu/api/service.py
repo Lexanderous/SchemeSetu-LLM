@@ -172,7 +172,7 @@ class SchemeSetuService:
                     "reliability": "summary",
                     "last_verified_on": _as_date(e["last_verified_on"]) if e else None,
                 },
-                chunk_corpus_guideline(doc),
+                chunk_corpus_guideline(doc, e["aliases"] if e else None),
             )
 
     # ---- eligibility -------------------------------------------------------------------------------------

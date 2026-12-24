@@ -108,9 +108,13 @@ def chunk_document(doc: ParsedDocument, title: str | None = None) -> list[ChunkD
     return out
 
 
-def chunk_corpus_guideline(doc: Guideline) -> list[ChunkDraft]:
-    """The repository's own guideline summaries already have one clause per line."""
-    return [
+def chunk_corpus_guideline(doc: Guideline, aliases: list[str] | None = None) -> list[ChunkDraft]:
+    """The repository's own guideline summaries already have one clause per line.
+
+    `aliases` (other names, including those in Indian languages) are added to the search context of the opening
+    clause, so a scheme can be found by any name people use for it.
+    """
+    drafts = [
         ChunkDraft(
             c.text,
             section=c.section,
@@ -120,3 +124,6 @@ def chunk_corpus_guideline(doc: Guideline) -> list[ChunkDraft]:
         )
         for c in doc.clauses
     ]
+    if drafts and aliases:
+        drafts[0].context = f"{drafts[0].context} ({', '.join(aliases)})"[:400]
+    return drafts
