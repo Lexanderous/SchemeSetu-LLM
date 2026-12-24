@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Lexanderous/schemesetu-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/Lexanderous/schemesetu-llm/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Lexanderous/schemesetu-llm)](https://github.com/Lexanderous/schemesetu-llm/releases/latest) [![Demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-blue)](https://lexanderous-schemesetu.hf.space) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 
-**Try it:** [lexanderous.github.io/schemesetu-llm](https://lexanderous.github.io/schemesetu-llm/) or the [Hugging Face Space](https://lexanderous-schemesetu.hf.space). The demo runs the complete application inside your browser tab, so the first visit takes up to a minute to load and nothing you enter leaves the tab.
+**Try it:** [lexanderous.github.io/SchemeSetu-LLM](https://lexanderous.github.io/SchemeSetu-LLM/) or the [Hugging Face Space](https://lexanderous-schemesetu.hf.space). The demo runs the complete application inside your browser tab, so the first visit takes up to a minute to load and nothing you enter leaves the tab.
 
 ![Landing page](docs/images/landing.png)
 
