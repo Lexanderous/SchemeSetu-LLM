@@ -240,9 +240,9 @@ class SchemeSetuService:
         return ok, reason, ours
 
     # ---- interview ---------------------------------------------------------------------------------------
-    def next_question(self, facts: dict[str, Any]) -> Question | None:
+    def next_question(self, facts: dict[str, Any], skip: frozenset[str] = frozenset()) -> Question | None:
         assert self.interviewer is not None
-        step = self.interviewer.next_question(facts)
+        step = self.interviewer.next_question(facts, skip)
         if step is None:
             return None
         spec = FIELD_MAP[step.field]
@@ -288,16 +288,26 @@ class SchemeSetuService:
             r["certificate"] = self.sign(r["certificate"])
         return out
 
-    def chat_verdicts(self, user_id: str) -> Callable[[list[str] | None], list[dict[str, Any]]]:
-        """Eligibility cards for the assistant: the saved profile, run through the engine."""
+    def chat_verdicts(self, user_id: str) -> Callable[[list[str] | None, dict[str, Any]], list[dict[str, Any]]]:
+        """Eligibility cards for the assistant: the saved profile, plus facts stated in the question itself."""
 
-        def cards(scheme_ids: list[str] | None) -> list[dict[str, Any]]:
-            facts, _ = self.accounts.profile(user_id)
+        def cards(scheme_ids: list[str] | None, said: dict[str, Any]) -> list[dict[str, Any]]:
+            facts = {**self.accounts.profile(user_id)[0], **said}
             results = self.recommend(facts, user_id)["results"]
             if scheme_ids:
                 results = [r for r in results if r["scheme_id"] in scheme_ids]
+            elif facts:
+                # Open questions are normal here, so also show schemes where something specific already fits.
+                likely = [
+                    r
+                    for r in results
+                    if r["group"] == "needs_info"
+                    and any(c["outcome"] == "passed" and c["needed"] for c in r["conditions"])
+                ]
+                likely.sort(key=lambda r: (-r["factors"]["relevance"], len(r["missing_fields"]), -r["score"]))
+                results = ([r for r in results if r["group"] == "eligible"][:4] + likely)[:5]
             else:
-                results = [r for r in results if r["group"] == "eligible"][:5]
+                results = []
             keys = "scheme_id name group summary missing_fields conditions".split()
             return [{k: r[k] for k in keys} for r in results]
 

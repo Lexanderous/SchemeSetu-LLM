@@ -115,6 +115,22 @@ def asks_about_self(text: str) -> bool:
     )
 
 
+def asks_what_is_available(text: str) -> bool:
+    """'What help can I get' names no scheme, so it is a question for the recommender and not for document search."""
+    return bool(
+        re.search(
+            r"\b(what|which|any)\b[^.?]{0,30}\b(help|support|schemes?|benefits?|assistance|pensions?|yojanas?)\b"
+            r"[^.?]{0,25}\b(i|me|my|we|us)\b"
+            r"|\bwhat (can|could|do|am) i (get|claim|qualify|eligible|entitled)|\bwhat am i (eligible|entitled)"
+            r"|मुझे .{0,20}(मदद|सहायता|योजना|लाभ)|मेरे लिए .{0,20}योजना|मैं .{0,20}(कौन|किन|क्या).{0,20}(योजना|लाभ)"
+            r"|আমি .{0,25}(কী|কি|কোন).{0,20}(সাহায্য|প্রকল্প|সুবিধা)|আমার জন্য .{0,20}(প্রকল্প|সাহায্য)"
+            r"|எனக்கு .{0,25}(உதவி|திட்ட)|நான் .{0,25}(திட்ட|உதவி)|నాకు .{0,25}(సహాయ|పథక)|నేను .{0,25}(పథక|సహాయ)",
+            text,
+            re.I,
+        )
+    )
+
+
 def find_conflicts(hits: list[Hit]) -> list[dict[str, Any]]:
     """Same scheme, same field, same comparison, different value, from two different sources."""
     seen: dict[tuple[str, str, str], tuple[Any, Hit]] = {}
@@ -271,18 +287,22 @@ class Assistant:
         spoken = turn.result.plan.language
         language = spoken if spoken != "en" else (language or "en")
         citations = [self._citation(n, h) for n, h in enumerate(turn.result.hits, start=1)]
-        for_self = asks_about_self(question)
-        cards = (
-            verdicts(turn.scheme_ids if turn.result.plan.scheme_ids or pinned else None)
-            if for_self and verdicts
-            else []
-        )
-        supported = turn.result.supported or bool(cards)
+        named = bool(turn.result.plan.scheme_ids or pinned)
+        said = mentioned_facts(question)
+        discovery = bool(verdicts) and not named and asks_what_is_available(question)
+        cards: list[dict[str, Any]] = []
+        if discovery:
+            # The engine sees what was just said for this one answer. It is saved only if the person agrees.
+            cards = verdicts(None, said)
+            citations, turn.scheme_ids, turn.result.hits, turn.result.supported = [], [], [], False
+        elif verdicts and asks_about_self(question):
+            cards = verdicts(turn.scheme_ids if named else None, {})
+        supported = turn.result.supported or bool(cards) or discovery
         yield {"event": "sources", "citations": citations if turn.result.supported else [], "supported": supported}
 
         provenance, model, removed, cited = "retrieved", None, [], []
         if not turn.result.supported:
-            text = "" if cards else UNSUPPORTED[language]
+            text = "" if cards or discovery else UNSUPPORTED[language]
             provenance = "none"
         elif self.llm is not None:
             try:
@@ -321,12 +341,13 @@ class Assistant:
             "scheme_ids": schemes,
             "intent": turn.meta["intent"],
             "verdicts": cards,
+            "discovery": discovery,
             "citations": [c for c in citations if c["n"] in cited],
             "conflicts": find_conflicts(turn.result.hits),
             "status_notes": notes,
             "removed_sentences": len(removed),
             "follow_ups": self._follow_ups(schemes, turn.meta["intent"], history),
-            "proposed_facts": mentioned_facts(question),
+            "proposed_facts": said,
             "technical": {
                 "query": turn.rewritten,
                 "query_language": spoken,

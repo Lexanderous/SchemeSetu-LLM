@@ -75,6 +75,8 @@ def interests(profile: dict[str, Any]) -> dict[str, str]:
         out["health"] = "is_pregnant"
     if (profile.get("disability_percent") or 0) >= 40:
         out["disability"] = "disability_percent"
+    if profile.get("marital_status") == "widowed":
+        out["pension"] = "marital_status"
     if (profile.get("age") or 0) >= 55:
         out["pension"] = "age"
     if profile.get("has_pucca_house") is False:

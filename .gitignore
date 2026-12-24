@@ -10,3 +10,6 @@ dist/
 .env
 reports/extracted/
 data/eval/
+
+# built from web/ by `make web`, the Docker build and CI
+schemesetu/api/static/

@@ -116,6 +116,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return dict(Counter(r.verdict for r in results))
 
     # ---- UI and ops -----------------------------------------------------------------------
+    @app.get("/favicon.svg", include_in_schema=False)
+    def favicon():
+        return FileResponse(STATIC / "favicon.svg", headers={"Cache-Control": "public, max-age=86400"})
+
     if (STATIC / "assets").exists():
         app.mount("/assets", StaticFiles(directory=STATIC / "assets"), name="assets")
 

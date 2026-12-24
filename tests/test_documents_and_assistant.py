@@ -178,7 +178,7 @@ def test_guard():
 
 def test_facts_in_chat_are_only_proposed():
     assert mentioned_facts("I'm a 64 year old widow in West Bengal with a BPL card") == {
-        "marital_status": "widowed", "is_bpl": True, "age": 64, "state": "west_bengal",
+        "marital_status": "widowed", "gender": "female", "is_bpl": True, "age": 64, "state": "west_bengal",
     }  # fmt: skip
     assert mentioned_facts("I earn Rs 12,000 a month") == {"annual_income": 144000}
     assert mentioned_facts("My mother is 70 and a widow") == {}
@@ -260,3 +260,41 @@ def test_streaming(session):
     )
     assert r.headers["content-type"].startswith("text/event-stream")
     assert r.text.index("event: sources") < r.text.index("event: final")
+
+
+def test_asking_what_is_available_uses_the_rule_engine_and_saves_nothing(session):
+    c = session()
+    cid = c.post("/api/v1/conversations", json={}).json()["id"]
+
+    def ask(text):
+        return c.post(f"/api/v1/conversations/{cid}/messages", json={"text": text}).json()
+
+    reply = ask("I am a 63 year old widow with a BPL card. What help can I get?")
+    cards = {v["scheme_id"]: v["group"] for v in reply["meta"]["verdicts"]}
+    assert cards["ignwps"] == cards["ignoaps"] == "eligible"
+    assert reply["meta"]["discovery"] and reply["meta"]["supported"] and not reply["meta"]["citations"]
+    assert reply["meta"]["proposed_facts"] == {
+        "marital_status": "widowed",
+        "gender": "female",
+        "is_bpl": True,
+        "age": 63,
+    }
+    assert c.get("/api/v1/profile").json()["facts"] == {}  # used for the answer only
+
+    blank = ask("Which schemes can I get?")["meta"]
+    assert blank["discovery"] and blank["verdicts"] == []  # nothing known, so nothing is claimed
+
+    # a question that names what it is about is still answered from the guidelines
+    wedding = ask("What help can I get for my daughter's marriage?")["meta"]
+    assert "rupashree" in wedding["scheme_ids"] or wedding["discovery"]
+
+
+def test_skipped_questions_are_not_asked_again(session):
+    c = session()
+    first = c.get("/api/v1/profile").json()["next_question"]["field"]
+    second = c.get(f"/api/v1/profile?skip={first}").json()["next_question"]["field"]
+    assert second != first
+    out = c.put(f"/api/v1/profile?skip={first},nonsense", json={"facts": {second: 40 if second == "age" else True}})
+    assert out.status_code in (200, 422)
+    if out.status_code == 200:
+        assert out.json()["next_question"]["field"] not in (first, second)

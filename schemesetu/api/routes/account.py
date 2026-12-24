@@ -152,10 +152,10 @@ def delete_me(request: Request, response: Response, user: CurrentUser):
 
 
 # ---- profile -------------------------------------------------------------------------------------------------
-def _profile(service: Any, user_id: str) -> dict[str, Any]:
+def _profile(service: Any, user_id: str, skip: str = "") -> dict[str, Any]:
     facts, provenance = service.accounts.profile(user_id)
     known = sum(f in facts for f in PROFILE_CORE)
-    question = service.next_question(facts)
+    question = service.next_question(facts, frozenset(skip.split(",")) & set(ASKABLE_FIELDS))
     return {
         "facts": facts,
         "provenance": provenance,
@@ -169,12 +169,13 @@ def _profile(service: Any, user_id: str) -> dict[str, Any]:
 
 
 @router.get("/profile", tags=["profile"])
-def get_profile(request: Request, user: CurrentUser):
-    return _profile(get_service(request), user.id)
+def get_profile(request: Request, user: CurrentUser, skip: str = ""):
+    """Saved facts and the next question worth asking. `skip` is a comma-separated list of fields to leave out."""
+    return _profile(get_service(request), user.id, skip[:600])
 
 
 @router.put("/profile", tags=["profile"])
-def put_profile(request: Request, user: CurrentUser, body: FactsIn):
+def put_profile(request: Request, user: CurrentUser, body: FactsIn, skip: str = ""):
     """Save facts the person has stated. A null clears a field."""
     service = get_service(request)
     if unknown := set(body.facts) - set(ASKABLE_FIELDS):
@@ -183,7 +184,7 @@ def put_profile(request: Request, user: CurrentUser, body: FactsIn):
         service.accounts.update_profile(user.id, body.facts, body.source)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    return _profile(service, user.id)
+    return _profile(service, user.id, skip[:600])
 
 
 # ---- recommendations and dashboard ---------------------------------------------------------------------------
@@ -226,6 +227,7 @@ def dashboard(request: Request, user: CurrentUser):
                     "document_id": d["id"],
                     "application_id": None,
                     "title": d["file_name"],
+                    "doc_type": d["doc_type"],
                     "due_on": d["expiry"]["on"],
                     "done": False,
                     "urgency": due_status(d["expiry"]["on"], date.today()),

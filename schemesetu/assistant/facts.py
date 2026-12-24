@@ -36,6 +36,8 @@ def mentioned_facts(text: str) -> dict[str, Any]:
     for pattern, name, value in _FLAGS:
         if re.search(pattern, low):
             facts[name] = value
+    if facts.get("marital_status") == "widowed" and re.search(r"\bwidow\b|विधवा|বিধবা", low):
+        facts["gender"] = "female"  # a widow is a woman; a man would be a widower
     if re.search(rf"\b{_I} unmarried\b|\b{_I} (?:a )?single\b", low):
         facts["marital_status"] = "single"
     m = re.search(

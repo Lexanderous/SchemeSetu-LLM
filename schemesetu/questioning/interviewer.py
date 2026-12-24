@@ -133,9 +133,11 @@ class Interviewer:
         p = (w @ self.V[:, cols] + self.alpha) / (W + 2 * self.alpha)
         return float(_hb(p).sum())
 
-    def next_question(self, known: dict[str, Any]) -> Step | None:
+    def next_question(self, known: dict[str, Any], exclude: frozenset[str] = frozenset()) -> Step | None:
+        """The most useful question given the answers so far. `exclude` lists fields the person chose to skip."""
         known = normalise_profile(known)
         undecided, candidates = self.status(known)
+        candidates -= exclude
         if not undecided or not candidates:
             return None
         order = [f for f in ASKABLE_FIELDS if f in candidates]
