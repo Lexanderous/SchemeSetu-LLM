@@ -1,0 +1,98 @@
+{
+ "title": "Rule compiler",
+ "generated_on": "2026-12-24",
+ "dataset": "18 guideline documents that neither the pattern compiler nor the prompt was tuned on. Compiled rules are compared with hand-written ones, then both decide the same 300 synthetic people.",
+ "environment": "Python 3.13.18, 4 CPU cores, no GPU",
+ "tables": [
+  {
+   "title": "Compiled rules against hand-written rules",
+   "columns": [
+    "Compiler",
+    "Usable rules",
+    "Exactly right",
+    "Precision",
+    "Recall",
+    "F1",
+    "Verdict accuracy",
+    "False positive rate"
+   ],
+   "rows": [
+    [
+     "Pattern compiler",
+     "13 of 18",
+     "0 of 18",
+     0.9524,
+     0.3279,
+     0.4878,
+     0.527,
+     0.2311
+    ],
+    [
+     "Qwen2.5-7B-Instruct, as it ran",
+     "15 of 18",
+     "10 of 18",
+     0.8936,
+     0.6885,
+     0.7778,
+     0.8207,
+     0.014
+    ],
+    [
+     "Qwen2.5-7B-Instruct, brackets repaired",
+     "17 of 18",
+     "12 of 18",
+     0.9091,
+     0.8197,
+     0.8621,
+     0.9278,
+     0.014
+    ]
+   ],
+   "note": "Precision, recall and F1 count single conditions. A scheme without usable rules answers 'more information needed' and loses recall on all its conditions.",
+   "chart": {
+    "label": 0,
+    "value": 5,
+    "max": 1
+   }
+  },
+  {
+   "title": "With a person reviewing what the checks do not approve",
+   "columns": [
+    "Compiler",
+    "Approved without review",
+    "Of those, exactly right",
+    "Verdict accuracy",
+    "False positive rate"
+   ],
+   "rows": [
+    [
+     "Pattern compiler",
+     "0 of 18",
+     "0 of 0",
+     1.0,
+     0.0
+    ],
+    [
+     "Qwen2.5-7B-Instruct, as it ran",
+     "11 of 18",
+     "9 of 11",
+     0.9857,
+     0.0105
+    ],
+    [
+     "Qwen2.5-7B-Instruct, brackets repaired",
+     "13 of 18",
+     "11 of 13",
+     0.9857,
+     0.0105
+    ]
+   ],
+   "note": "This assumes the reviewer corrects every rule set they are given."
+  }
+ ],
+ "limitations": [
+  "Qwen ran as 4-bit weights on a CPU, one greedy sample per document and at most one repair round. The median document took 105 seconds. Self-consistency over several samples was not measured.",
+  "In the run, 3 documents failed because the model left out closing brackets. The parser now repairs that. The repaired row was computed later from the same saved output, after seeing those failures, so treat it as an estimate and the row above it as the measured result.",
+  "The documents are summaries written for this project, shorter and cleaner than real government PDFs."
+ ]
+}

@@ -40,6 +40,11 @@ jobs:
         if: steps.cfg.outputs.enabled == 'true'
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.enabled == 'true'
+        with: { node-version: "22", cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: cd web && npm ci --no-audit --no-fund && npm run build
+        if: steps.cfg.outputs.enabled == 'true'
       - name: Assemble, create Space and upload
         id: deploy
         if: steps.cfg.outputs.enabled == 'true'
@@ -53,7 +58,8 @@ jobs:
             echo "space sdk: ${HF_SPACE_SDK}"
             if [ "$HF_SPACE_SDK" = "docker" ]; then
               mkdir space
-              cp -r Dockerfile .dockerignore pyproject.toml LICENSE schemesetu data space/
+              rm -rf web/node_modules
+              cp -r Dockerfile .dockerignore pyproject.toml LICENSE schemesetu data web reports space/
               cp deploy/huggingface/README.md space/README.md
             else
               python scripts/build_static_demo.py --out space

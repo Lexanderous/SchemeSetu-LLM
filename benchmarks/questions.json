@@ -1,0 +1,925 @@
+[
+ {
+  "id": "q01",
+  "language": "en",
+  "question": "How much money does Annapurna Yojana pay every month?",
+  "scheme_id": "annapurna_wb",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "3,000"
+ },
+ {
+  "id": "q02",
+  "language": "en",
+  "question": "Up to what age can a woman receive the Annapurna payment?",
+  "scheme_id": "annapurna_wb",
+  "sections": [
+   "3.3",
+   "1.1"
+  ],
+  "must_contain": "60"
+ },
+ {
+  "id": "q03",
+  "language": "en",
+  "question": "My wife pays income tax. Can she still get Annapurna Yojana?",
+  "scheme_id": "annapurna_wb",
+  "sections": [
+   "4.1"
+  ],
+  "must_contain": "income tax"
+ },
+ {
+  "id": "q04",
+  "language": "en",
+  "question": "Where do I hand in the Annapurna form?",
+  "scheme_id": "annapurna_wb",
+  "sections": [
+   "6.2"
+  ],
+  "must_contain": "BDO"
+ },
+ {
+  "id": "q05",
+  "language": "en",
+  "question": "What is the maximum age to join Atal Pension Yojana?",
+  "scheme_id": "atal_pension",
+  "sections": [
+   "3.1",
+   "5.2"
+  ],
+  "must_contain": "40"
+ },
+ {
+  "id": "q06",
+  "language": "en",
+  "question": "I paid income tax years ago. Can I join APY now?",
+  "scheme_id": "atal_pension",
+  "sections": [
+   "4.1",
+   "5.1"
+  ],
+  "must_contain": "income tax"
+ },
+ {
+  "id": "q07",
+  "language": "en",
+  "question": "What percentage of disability is needed for the disability pension?",
+  "scheme_id": "igndps",
+  "sections": [
+   "3.1",
+   "1.1",
+   "5.1"
+  ],
+  "must_contain": "40"
+ },
+ {
+  "id": "q08",
+  "language": "en",
+  "question": "How much is the disability pension after 80 years of age?",
+  "scheme_id": "igndps",
+  "sections": [
+   "2.1"
+  ],
+  "must_contain": "625"
+ },
+ {
+  "id": "q09",
+  "language": "en",
+  "question": "From what age can poor people get the old age pension?",
+  "scheme_id": "ignoaps",
+  "sections": [
+   "3.1",
+   "1.1"
+  ],
+  "must_contain": "60"
+ },
+ {
+  "id": "q10",
+  "language": "en",
+  "question": "What will West Bengal pay in total for the old age pension?",
+  "scheme_id": "ignoaps",
+  "sections": [
+   "5.1"
+  ],
+  "must_contain": "1,500"
+ },
+ {
+  "id": "q11",
+  "language": "en",
+  "question": "Which papers do I need for the widow pension?",
+  "scheme_id": "ignwps",
+  "sections": [
+   "7.1",
+   "7.2",
+   "7.3",
+   "7.4",
+   "7.5"
+  ],
+  "must_contain": "Death certificate"
+ },
+ {
+  "id": "q12",
+  "language": "en",
+  "question": "What happens to the widow pension when I turn 80?",
+  "scheme_id": "ignwps",
+  "sections": [
+   "5.1"
+  ],
+  "must_contain": "old age pension"
+ },
+ {
+  "id": "q13",
+  "language": "en",
+  "question": "What is the family income limit for Kanyashree?",
+  "scheme_id": "kanyashree",
+  "sections": [
+   "3.6",
+   "5.1"
+  ],
+  "must_contain": "1,20,000"
+ },
+ {
+  "id": "q14",
+  "language": "en",
+  "question": "What new name was announced for Kanyashree?",
+  "scheme_id": "kanyashree",
+  "sections": [
+   "5.2"
+  ],
+  "must_contain": "Kanyaratna"
+ },
+ {
+  "id": "q15",
+  "language": "en",
+  "question": "How much does a girl get from Kanyashree after turning 18?",
+  "scheme_id": "kanyashree",
+  "sections": [
+   "2.1",
+   "1.1"
+  ],
+  "must_contain": "25,000"
+ },
+ {
+  "id": "q16",
+  "language": "en",
+  "question": "How much money do small farmers with less than one acre get from Krishak Bandhu?",
+  "scheme_id": "krishak_bandhu",
+  "sections": [
+   "2.1",
+   "1.1"
+  ],
+  "must_contain": "4,000"
+ },
+ {
+  "id": "q17",
+  "language": "en",
+  "question": "Can a sharecropper get Krishak Bandhu?",
+  "scheme_id": "krishak_bandhu",
+  "sections": [
+   "3.2",
+   "5.1"
+  ],
+  "must_contain": "sharecropper"
+ },
+ {
+  "id": "q18",
+  "language": "en",
+  "question": "Is Lakshmir Bhandar still open for new applications?",
+  "scheme_id": "lakshmir_bhandar",
+  "sections": [
+   "1.1",
+   "1.2",
+   "2.1",
+   "6.1"
+  ],
+  "must_contain": "Annapurna"
+ },
+ {
+  "id": "q19",
+  "language": "en",
+  "question": "Is MGNREGA still running?",
+  "scheme_id": "mgnrega",
+  "sections": [
+   "1.1",
+   "1.2",
+   "2.1",
+   "6.1"
+  ],
+  "must_contain": "VB-G RAM G"
+ },
+ {
+  "id": "q20",
+  "language": "en",
+  "question": "How large is the hospital cover under Ayushman Bharat?",
+  "scheme_id": "pm_jay",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "5 lakh"
+ },
+ {
+  "id": "q21",
+  "language": "en",
+  "question": "My father is 74 and not poor. Can he get free hospital treatment?",
+  "scheme_id": "pm_jay",
+  "sections": [
+   "3.2",
+   "1.1"
+  ],
+  "must_contain": "70"
+ },
+ {
+  "id": "q22",
+  "language": "en",
+  "question": "In how many instalments is the PM-KISAN money paid?",
+  "scheme_id": "pm_kisan",
+  "sections": [
+   "2.1",
+   "1.1"
+  ],
+  "must_contain": "three"
+ },
+ {
+  "id": "q23",
+  "language": "en",
+  "question": "Do retired government employees get PM-KISAN?",
+  "scheme_id": "pm_kisan",
+  "sections": [
+   "4.2",
+   "5.1"
+  ],
+  "must_contain": "government employees"
+ },
+ {
+  "id": "q24",
+  "language": "en",
+  "question": "What is the first loan amount for street vendors?",
+  "scheme_id": "pm_svanidhi",
+  "sections": [
+   "2.1",
+   "1.1"
+  ],
+  "must_contain": "15,000"
+ },
+ {
+  "id": "q25",
+  "language": "en",
+  "question": "What proof does a hawker need to get a loan without collateral?",
+  "scheme_id": "pm_svanidhi",
+  "sections": [
+   "5.1",
+   "6.1",
+   "7.1"
+  ],
+  "must_contain": "vending"
+ },
+ {
+  "id": "q26",
+  "language": "en",
+  "question": "How much does an unorganised worker pay each month for the Shram Yogi pension?",
+  "scheme_id": "pm_sym",
+  "sections": [
+   "2.1"
+  ],
+  "must_contain": "55"
+ },
+ {
+  "id": "q27",
+  "language": "en",
+  "question": "Can an EPFO member join PM-SYM?",
+  "scheme_id": "pm_sym",
+  "sections": [
+   "4.1"
+  ],
+  "must_contain": "EPFO"
+ },
+ {
+  "id": "q28",
+  "language": "en",
+  "question": "How do I get a free gas cylinder connection?",
+  "scheme_id": "pm_ujjwala",
+  "sections": [
+   "2.1",
+   "1.1",
+   "6.1",
+   "6.3"
+  ],
+  "must_contain": "LPG"
+ },
+ {
+  "id": "q29",
+  "language": "en",
+  "question": "We already have a gas connection in my husband's name. Can I apply for Ujjwala?",
+  "scheme_id": "pm_ujjwala",
+  "sections": [
+   "4.1",
+   "6.3"
+  ],
+  "must_contain": "existing"
+ },
+ {
+  "id": "q30",
+  "language": "en",
+  "question": "How much help is given to build a house in a village?",
+  "scheme_id": "pmay_g",
+  "sections": [
+   "2.1"
+  ],
+  "must_contain": "1.20 lakh"
+ },
+ {
+  "id": "q31",
+  "language": "en",
+  "question": "How are families chosen for the rural housing scheme?",
+  "scheme_id": "pmay_g",
+  "sections": [
+   "5.2",
+   "6.1",
+   "6.2"
+  ],
+  "must_contain": "Awaas+"
+ },
+ {
+  "id": "q32",
+  "language": "en",
+  "question": "What is the income limit for the urban housing scheme?",
+  "scheme_id": "pmay_u",
+  "sections": [
+   "3.2",
+   "1.1"
+  ],
+  "must_contain": "9 lakh"
+ },
+ {
+  "id": "q33",
+  "language": "en",
+  "question": "What does the bank life insurance for 436 rupees cover?",
+  "scheme_id": "pmjjby",
+  "sections": [
+   "2.1",
+   "1.1"
+  ],
+  "must_contain": "2 lakh"
+ },
+ {
+  "id": "q34",
+  "language": "en",
+  "question": "Which insurance costs only 20 rupees a year?",
+  "scheme_id": "pmsby",
+  "sections": [
+   "2.1",
+   "1.1"
+  ],
+  "must_contain": "accident"
+ },
+ {
+  "id": "q35",
+  "language": "en",
+  "question": "How much is paid for a second baby if it is a girl?",
+  "scheme_id": "pmmvy",
+  "sections": [
+   "2.1",
+   "1.1",
+   "5.1"
+  ],
+  "must_contain": "6,000"
+ },
+ {
+  "id": "q36",
+  "language": "en",
+  "question": "Until when can I register for the maternity benefit after giving birth?",
+  "scheme_id": "pmmvy",
+  "sections": [
+   "5.3"
+  ],
+  "must_contain": "270"
+ },
+ {
+  "id": "q37",
+  "language": "en",
+  "question": "What income limit applies to the Scheduled Caste post-matric scholarship?",
+  "scheme_id": "post_matric_sc",
+  "sections": [
+   "3.3"
+  ],
+  "must_contain": "2.5 lakh"
+ },
+ {
+  "id": "q38",
+  "language": "en",
+  "question": "How long before the wedding must I submit the Rupashree form?",
+  "scheme_id": "rupashree",
+  "sections": [
+   "5.2",
+   "6.2"
+  ],
+  "must_contain": "30"
+ },
+ {
+  "id": "q39",
+  "language": "en",
+  "question": "What are the age and residence rules for the marriage grant in West Bengal?",
+  "scheme_id": "rupashree",
+  "sections": [
+   "3.1",
+   "3.2"
+  ],
+  "must_contain": "18"
+ },
+ {
+  "id": "q40",
+  "language": "en",
+  "question": "Which class must a student be in to get a free cycle in West Bengal?",
+  "scheme_id": "sabooj_sathi",
+  "sections": [
+   "3.1",
+   "3.2",
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "9"
+ },
+ {
+  "id": "q41",
+  "language": "hi",
+  "question": "विधवा पेंशन के लिए न्यूनतम उम्र क्या है?",
+  "scheme_id": "ignwps",
+  "sections": [
+   "3.2",
+   "1.1"
+  ],
+  "must_contain": "40"
+ },
+ {
+  "id": "q42",
+  "language": "hi",
+  "question": "वृद्धावस्था पेंशन में कितना पैसा मिलता है?",
+  "scheme_id": "ignoaps",
+  "sections": [
+   "2.1",
+   "5.1"
+  ],
+  "must_contain": "200"
+ },
+ {
+  "id": "q43",
+  "language": "hi",
+  "question": "आयुष्मान भारत में इलाज के लिए कितना बीमा मिलता है?",
+  "scheme_id": "pm_jay",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "5 lakh"
+ },
+ {
+  "id": "q44",
+  "language": "hi",
+  "question": "पीएम किसान में साल में कितने रुपये मिलते हैं?",
+  "scheme_id": "pm_kisan",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "6,000"
+ },
+ {
+  "id": "q45",
+  "language": "hi",
+  "question": "मुफ्त गैस कनेक्शन के लिए कौन से कागज़ात चाहिए?",
+  "scheme_id": "pm_ujjwala",
+  "sections": [
+   "7.1",
+   "7.2",
+   "7.3",
+   "7.4"
+  ],
+  "must_contain": "Ration card"
+ },
+ {
+  "id": "q46",
+  "language": "hi",
+  "question": "रेहड़ी पटरी वालों को पहला लोन कितना मिलता है?",
+  "scheme_id": "pm_svanidhi",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "15,000"
+ },
+ {
+  "id": "q47",
+  "language": "hi",
+  "question": "गांव में पक्का घर बनाने के लिए कितनी मदद मिलती है?",
+  "scheme_id": "pmay_g",
+  "sections": [
+   "2.1"
+  ],
+  "must_contain": "1.20 lakh"
+ },
+ {
+  "id": "q48",
+  "language": "hi",
+  "question": "गर्भवती महिला को पहले बच्चे पर कितने रुपये मिलते हैं?",
+  "scheme_id": "pmmvy",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "5,000"
+ },
+ {
+  "id": "q49",
+  "language": "bn",
+  "question": "অন্নপূর্ণা যোজনায় মাসে কত টাকা পাওয়া যায়?",
+  "scheme_id": "annapurna_wb",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "3,000"
+ },
+ {
+  "id": "q50",
+  "language": "bn",
+  "question": "কন্যাশ্রীর জন্য কী কী কাগজ লাগে?",
+  "scheme_id": "kanyashree",
+  "sections": [
+   "7.1",
+   "7.2",
+   "7.3",
+   "7.4",
+   "7.5",
+   "7.6"
+  ],
+  "must_contain": "Birth certificate"
+ },
+ {
+  "id": "q51",
+  "language": "bn",
+  "question": "কৃষক বন্ধু প্রকল্পে বছরে কত টাকা দেয়?",
+  "scheme_id": "krishak_bandhu",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "10,000"
+ },
+ {
+  "id": "q52",
+  "language": "bn",
+  "question": "রূপশ্রী প্রকল্পে পরিবারের আয়ের সীমা কত?",
+  "scheme_id": "rupashree",
+  "sections": [
+   "3.5"
+  ],
+  "must_contain": "1.5 lakh"
+ },
+ {
+  "id": "q53",
+  "language": "bn",
+  "question": "বিধবা ভাতার জন্য কোথায় আবেদন করব?",
+  "scheme_id": "ignwps",
+  "sections": [
+   "6.1"
+  ],
+  "must_contain": "Gram Panchayat"
+ },
+ {
+  "id": "q54",
+  "language": "bn",
+  "question": "বিনামূল্যে সাইকেল কোন ক্লাসে পাওয়া যায়?",
+  "scheme_id": "sabooj_sathi",
+  "sections": [
+   "3.1",
+   "3.2",
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "9"
+ },
+ {
+  "id": "q55",
+  "language": "bn",
+  "question": "প্রতিবন্ধী ভাতার জন্য কত শতাংশ প্রতিবন্ধকতা লাগে?",
+  "scheme_id": "igndps",
+  "sections": [
+   "3.1",
+   "1.1",
+   "5.1"
+  ],
+  "must_contain": "40"
+ },
+ {
+  "id": "q56",
+  "language": "bn",
+  "question": "লক্ষ্মীর ভাণ্ডার কি এখনও চালু আছে?",
+  "scheme_id": "lakshmir_bhandar",
+  "sections": [
+   "1.1",
+   "1.2",
+   "2.1",
+   "6.1"
+  ],
+  "must_contain": "Annapurna"
+ },
+ {
+  "id": "q57",
+  "language": "ta",
+  "question": "விதவை ஓய்வூதியத்திற்கு என்ன ஆவணங்கள் தேவை?",
+  "scheme_id": "ignwps",
+  "sections": [
+   "7.1",
+   "7.2",
+   "7.3",
+   "7.4",
+   "7.5"
+  ],
+  "must_contain": "Death certificate"
+ },
+ {
+  "id": "q58",
+  "language": "ta",
+  "question": "முதியோர் ஓய்வூதியம் எந்த வயதில் கிடைக்கும்?",
+  "scheme_id": "ignoaps",
+  "sections": [
+   "3.1",
+   "1.1"
+  ],
+  "must_contain": "60"
+ },
+ {
+  "id": "q59",
+  "language": "ta",
+  "question": "பிஎம் கிசான் திட்டத்தில் ஆண்டுக்கு எவ்வளவு பணம்?",
+  "scheme_id": "pm_kisan",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "6,000"
+ },
+ {
+  "id": "q60",
+  "language": "ta",
+  "question": "இலவச எரிவாயு இணைப்பு யாருக்குக் கிடைக்கும்?",
+  "scheme_id": "pm_ujjwala",
+  "sections": [
+   "3.1",
+   "3.2",
+   "3.3",
+   "1.1"
+  ],
+  "must_contain": "woman"
+ },
+ {
+  "id": "q61",
+  "language": "ta",
+  "question": "கிராமத்தில் வீடு கட்ட எவ்வளவு உதவி?",
+  "scheme_id": "pmay_g",
+  "sections": [
+   "2.1"
+  ],
+  "must_contain": "1.20 lakh"
+ },
+ {
+  "id": "q62",
+  "language": "ta",
+  "question": "கர்ப்பிணிப் பெண்களுக்கு எவ்வளவு உதவித்தொகை?",
+  "scheme_id": "pmmvy",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "5,000"
+ },
+ {
+  "id": "q63",
+  "language": "ta",
+  "question": "மாற்றுத்திறனாளி ஓய்வூதியத்திற்கு எத்தனை சதவீதம் தேவை?",
+  "scheme_id": "igndps",
+  "sections": [
+   "3.1",
+   "1.1",
+   "5.1"
+  ],
+  "must_contain": "40"
+ },
+ {
+  "id": "q64",
+  "language": "ta",
+  "question": "தெரு வியாபாரிகளுக்கு கடன் எவ்வளவு?",
+  "scheme_id": "pm_svanidhi",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "15,000"
+ },
+ {
+  "id": "q65",
+  "language": "te",
+  "question": "వితంతు పెన్షన్ కోసం వయస్సు ఎంత ఉండాలి?",
+  "scheme_id": "ignwps",
+  "sections": [
+   "3.2",
+   "1.1"
+  ],
+  "must_contain": "40"
+ },
+ {
+  "id": "q66",
+  "language": "te",
+  "question": "వృద్ధాప్య పెన్షన్ ఎంత వస్తుంది?",
+  "scheme_id": "ignoaps",
+  "sections": [
+   "2.1",
+   "5.1"
+  ],
+  "must_contain": "200"
+ },
+ {
+  "id": "q67",
+  "language": "te",
+  "question": "పీఎం కిసాన్ లో సంవత్సరానికి ఎంత డబ్బు?",
+  "scheme_id": "pm_kisan",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "6,000"
+ },
+ {
+  "id": "q68",
+  "language": "te",
+  "question": "ఉచిత గ్యాస్ కనెక్షన్ కు ఏ పత్రాలు కావాలి?",
+  "scheme_id": "pm_ujjwala",
+  "sections": [
+   "7.1",
+   "7.2",
+   "7.3",
+   "7.4"
+  ],
+  "must_contain": "Ration card"
+ },
+ {
+  "id": "q69",
+  "language": "te",
+  "question": "గ్రామంలో ఇల్లు కట్టుకోవడానికి ఎంత సహాయం?",
+  "scheme_id": "pmay_g",
+  "sections": [
+   "2.1"
+  ],
+  "must_contain": "1.20 lakh"
+ },
+ {
+  "id": "q70",
+  "language": "te",
+  "question": "గర్భిణీ స్త్రీలకు ఎంత డబ్బు ఇస్తారు?",
+  "scheme_id": "pmmvy",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "5,000"
+ },
+ {
+  "id": "q71",
+  "language": "te",
+  "question": "దివ్యాంగుల పెన్షన్ కు ఎంత శాతం వైకల్యం కావాలి?",
+  "scheme_id": "igndps",
+  "sections": [
+   "3.1",
+   "1.1",
+   "5.1"
+  ],
+  "must_contain": "40"
+ },
+ {
+  "id": "q72",
+  "language": "te",
+  "question": "వీధి వ్యాపారులకు మొదటి రుణం ఎంత?",
+  "scheme_id": "pm_svanidhi",
+  "sections": [
+   "1.1",
+   "2.1"
+  ],
+  "must_contain": "15,000"
+ },
+ {
+  "id": "n01",
+  "language": "en",
+  "question": "How do I renew my passport?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n02",
+  "language": "en",
+  "question": "What is the interest rate on a home loan from a private bank?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n03",
+  "language": "en",
+  "question": "How do I file my income tax return?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n04",
+  "language": "en",
+  "question": "Who won the last cricket world cup?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n05",
+  "language": "en",
+  "question": "How can I get a driving licence for a two-wheeler?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n06",
+  "language": "en",
+  "question": "Is there a scheme that pays for foreign holidays?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n07",
+  "language": "en",
+  "question": "What is the salary of a school teacher in Kerala?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n08",
+  "language": "en",
+  "question": "How do I open a demat account?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n09",
+  "language": "hi",
+  "question": "मेरा बिजली का बिल ज़्यादा क्यों आया?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n10",
+  "language": "hi",
+  "question": "ट्रेन का टिकट कैसे बुक करें?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n11",
+  "language": "bn",
+  "question": "আজকের আবহাওয়া কেমন থাকবে?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n12",
+  "language": "bn",
+  "question": "মোবাইল রিচার্জ কীভাবে করব?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n13",
+  "language": "ta",
+  "question": "சென்னையில் இன்று மழை பெய்யுமா?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ },
+ {
+  "id": "n14",
+  "language": "te",
+  "question": "సినిమా టికెట్లు ఎలా బుక్ చేయాలి?",
+  "scheme_id": null,
+  "sections": [],
+  "must_contain": null
+ }
+]

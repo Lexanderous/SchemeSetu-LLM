@@ -13,3 +13,7 @@ data/eval/
 
 # built from web/ by `make web`, the Docker build and CI
 schemesetu/api/static/
+
+node_modules/
+storage/
+models/

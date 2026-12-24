@@ -4,6 +4,7 @@ about a second a page, and ships as a system package, so documents never leave t
 from __future__ import annotations
 
 import io
+import os
 import shutil
 from dataclasses import dataclass, field
 
@@ -11,6 +12,8 @@ from PIL import Image, ImageFilter, ImageOps, UnidentifiedImageError
 
 Image.MAX_IMAGE_PIXELS = 40_000_000  # decompression bombs raise instead of exhausting memory
 TARGET_WIDTH = 1800
+# Tesseract's own threads speed up one page a little on an idle machine and stall it on a busy one
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 
 
 @dataclass
@@ -70,13 +73,16 @@ class TesseractOCR:
         self.name = f"tesseract-{str(pytesseract.get_tesseract_version()).split()[0]}[{self.languages}]"
 
     def read(self, image: Image.Image, languages: str | None = None) -> OCRResult:
-        data = self._tesseract.image_to_data(
-            preprocess(image),
-            lang=languages or self.languages,
-            config="--psm 6",
-            output_type=self._tesseract.Output.DICT,
-            timeout=60,
-        )
+        try:
+            data = self._tesseract.image_to_data(
+                preprocess(image),
+                lang=languages or self.languages,
+                config="--psm 6",
+                output_type=self._tesseract.Output.DICT,
+                timeout=60,
+            )
+        except RuntimeError as exc:  # how pytesseract reports a timeout
+            raise OCRError("reading this page took too long") from exc
         words, lines = [], {}
         for i, raw in enumerate(data["text"]):
             token = raw.strip()

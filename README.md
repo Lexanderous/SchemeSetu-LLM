@@ -1,221 +1,122 @@
 # SchemeSetu
 
-**A neuro-symbolic LLM assistant for verifiable welfare-scheme eligibility.**
+**Find the Indian welfare schemes you can claim, and see the rule behind every answer.**
 
-[![CI](https://github.com/Lexanderous/schemesetu-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/Lexanderous/schemesetu-llm/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Lexanderous/schemesetu-llm)](https://github.com/Lexanderous/schemesetu-llm/releases/latest) [![Hugging Face Space](https://img.shields.io/badge/demo-Hugging%20Face%20Space-blue)](https://lexanderous-schemesetu.hf.space) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
+[![CI](https://github.com/Lexanderous/schemesetu-llm/actions/workflows/ci.yml/badge.svg)](https://github.com/Lexanderous/schemesetu-llm/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Lexanderous/schemesetu-llm)](https://github.com/Lexanderous/schemesetu-llm/releases/latest) [![Demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-blue)](https://lexanderous-schemesetu.hf.space) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 
-**Live demo:** https://lexanderous-schemesetu.hf.space (Hugging Face Space) and https://lexanderous.github.io/schemesetu-llm/ (GitHub Pages). Both run the engine entirely in your browser; the first load takes 10 to 20 seconds. **Releases:** [latest](https://github.com/Lexanderous/schemesetu-llm/releases/latest)
+**Try it:** [lexanderous.github.io/schemesetu-llm](https://lexanderous.github.io/schemesetu-llm/) or the [Hugging Face Space](https://lexanderous-schemesetu.hf.space). The demo runs the complete application inside your browser tab, so the first visit takes up to a minute to load and nothing you enter leaves the tab.
 
-SchemeSetu turns the eligibility guidelines of 18 Indian welfare schemes (PM-KISAN, Ayushman Bharat PM-JAY, PMAY-G/U, Ujjwala, Atal Pension, NSAP pensions, Stand-Up India, MGNREGA and more) into typed, source-cited rules. A deterministic engine evaluates those rules and returns **eligible**, **not eligible** or **needs more information**. Every verdict comes with a proof tree whose leaves quote the guideline clause they rest on, and with a certificate that anyone can re-verify.
+![Landing page](docs/images/landing.png)
 
-The LLM never decides eligibility. It compiles text into rules, and every rule it writes is checked symbolically, scored by a confidence model and, when in doubt, sent to a human reviewer before it can affect a verdict.
+A person answers a few questions once. SchemeSetu checks 23 open central and West Bengal schemes, says which ones they may qualify for, what is still missing, which papers to collect and where to apply. It works in English, Hindi, Bengali, Tamil and Telugu.
 
-![Adaptive interview](docs/screenshot-interview.png)
+The language model never decides eligibility. Every verdict comes from typed rules and a deterministic three-valued engine that answers **may qualify**, **does not qualify** or **more information needed**, with a proof whose every step quotes the clause it rests on.
 
-## Why neuro-symbolic
+## What it does
 
-Asking an LLM "am I eligible?" directly is fluent but unaccountable. It can invent thresholds, mix up schemes, and say "eligible" when a required fact was never given. SchemeSetu splits the problem:
+| | |
+|---|---|
+| **Matches** | Ranks schemes by verdict, benefit and the person's situation, and says why each one is shown |
+| **Asks well** | Picks the question that settles the most schemes next: about 12 questions instead of a 21-field form |
+| **Answers questions** | Finds the clause with hybrid search, cites it, points out conflicts and says so when it does not know |
+| **Reads certificates** | Reads income, caste, disability, birth and other certificates in English, Hindi and Bengali. The person confirms every value before it is used |
+| **Explains** | Draws each verdict as a bridge: solid spans are met conditions, hatched spans are not met, hollow spans are unknown |
+| **Helps apply** | Steps, document checklist, reminders and a private application tracker. It is not connected to any government system |
+| **Keeps the catalogue honest** | Every entry has its sources and a check date. Changes go through draft, review and approval |
 
-| Stage | Component | Neural or symbolic |
-|---|---|---|
-| Read guidelines | Rule compiler: Qwen2.5-7B-Instruct with JSON-schema constrained decoding, repair loop, self-consistency | LLM |
-| Check the compiler | Verifier: verbatim-citation check, number grounding (lakh/crore aware), range direction, polarity, ontology types, clause coverage; plus an LLM auditor pass | Symbolic + LLM |
-| Decide what needs a human | Confidence model: logistic regression on verifier features, calibrated for 95% auto-accept precision | Statistical |
-| Decide eligibility | Three-valued (Kleene) rule engine with proof traces and certificates | Symbolic |
-| Ask the user | Adaptive interviewer: particle posterior plus expected-information-gain lookahead | Probabilistic |
-| Explain | Template explanations from the proof, optional LLM paraphrase, checked by a faithfulness checker | Symbolic + LLM |
+![A verdict drawn as a bridge, with the clause behind each condition](docs/images/proof.png)
+
+| Assistant with citations | Checking what was read from a certificate |
+|---|---|
+| ![Assistant](docs/images/assistant.png) | ![Document review](docs/images/document.png) |
+
+| Dashboard | On a phone, in Bengali |
+|---|---|
+| ![Dashboard](docs/images/dashboard.png) | ![Phone](docs/images/phone.png) |
+
+## How it fits together
 
 ```mermaid
 flowchart LR
-    G[Guideline text] --> C[LLM rule compiler<br/>schema-constrained]
-    C --> V[Symbolic verifier<br/>+ LLM auditor]
-    V --> M[Confidence model]
-    M -->|high confidence, full coverage| A[(Approved rules<br/>PostgreSQL)]
-    M -->|low confidence or gaps| R[Human review queue] --> A
-    U[User] <--> I[Info-gain interviewer]
-    I --> E[Kleene rule engine]
-    A --> E
-    E --> P[Verdict + proof + certificate]
-    P --> X[Explanation + faithfulness check]
-    G --> S[(pgvector chunk index)] --> Q[Semantic search / RAG baseline]
+    P[Person] --> UI[React interface]
+    UI --> API[FastAPI]
+    API --> E[Rule engine<br/>verdict, proof, certificate]
+    API --> A[Assistant]
+    A --> R[Hybrid search<br/>dense + keyword + reranking]
+    A -.optional.-> L[Qwen2.5-7B-Instruct]
+    A -->|asks for verdicts| E
+    API --> D[Document reader<br/>Tesseract, encrypted storage]
+    D -->|confirmed values only| E
+    R --> DB[(PostgreSQL + pgvector<br/>or SQLite)]
+    API --> DB
 ```
 
-## Results
+More in [Architecture](docs/ARCHITECTURE.md), [the eligibility engine](docs/ENGINE.md), [Security and privacy](docs/SECURITY.md) and [API](docs/API.md).
 
-Every number below is produced by `schemesetu evaluate` and written to [`reports/EVALUATION.md`](reports/EVALUATION.md). The committed report is an **offline run** (no GPU), so the LLM compiler and the LLM baselines are not included in it. See [Running the LLM evaluation](#running-the-llm-evaluation).
+## Measured results
 
-**Rule compilation and end-to-end verdicts** (300 held-out synthetic profiles x 18 schemes = 5,400 decisions; about 35% of profiles have 1 to 3 answers withheld to exercise "needs more information"):
+All numbers come from `schemesetu benchmark`. The full tables, datasets and limits are in [reports/BENCHMARKS.md](reports/BENCHMARKS.md) and in the admin console of the demo.
 
-| Compiler | Guideline wording | Rule F1 | Verdict accuracy (raw) | False-eligible (raw) | Accuracy with triage | False-eligible with triage |
-|---|---|---|---|---|---|---|
-| Pattern (non-neural baseline) | dev (wording it was written for) | 0.968 | 99.0% | 0.0% | 99.0% | 0.0% |
-| Pattern (non-neural baseline) | **held-out paraphrase** | 0.488 | 52.7% | 23.1% | 100.0% | 0.0% |
-
-The held-out corpus rewrites all 18 guidelines with different wording, headings and structure. The symbolic compiler collapses on it (recall 0.33), which is the motivation for the LLM compiler. Triage catches every broken rule set: the coverage check flags requirements that were silently dropped, the confidence model flags wrong ones, and the false-eligible rate returns to zero once flagged sets are reviewed.
-
-**Confidence model** (leave-one-scheme-out cross-validation, 896 conditions from synthetic error injection: shifted thresholds, flipped operators, swapped fields, flipped polarity, benefit-section citations, fabricated quotes): AUROC **0.983**; at the calibrated threshold it auto-accepts conditions with **95.2%** precision and catches **99.2%** of injected errors.
-
-**Adaptive interview** (200 simulated applicants, questions until every scheme is decided):
-
-| Strategy | Mean questions |
+| Question | Result |
 |---|---|
-| Static form (every field any rule uses) | 21 |
-| Fixed order with early stopping | 12.5 |
-| Entropy reduction only | 13.3 |
-| **Expected information gain with engine lookahead** | **12.0** |
-| Oracle that knows the answers (reference) | 11.5 |
+| Do verdicts match the guidelines, even with answers missing? | 34,500 decisions on 1,500 synthetic people all agree with a second implementation, written separately from the clauses by the same author. Treating a missing answer as "no", as a plain form does, gets 6% of the incomplete cases wrong |
+| Does the assistant find the right answer? | 86% of 72 questions with bge-m3, 67% with the search that needs no download. It declined 14 of 14 and 12 of 14 off-topic questions |
+| Does a language model answer better? | On 21 questions Qwen2.5-7B-Instruct and plain quoting with bge-m3 were both right 20 times. The model is more to the point: 86% of its citations are relevant, against 64% |
+| Can Qwen turn guidelines into rules? | On 18 unseen documents, F1 0.78 against 0.49 for the pattern compiler. 9 of the 11 rule sets that passed the automatic checks were exactly right, so a person should still look |
+| How much must be corrected after reading a certificate? | 2% of fields on clean scans and 2% on simulated phone photos, from 10 rendered specimens. Real certificates with stamps and handwriting will be harder |
+| Are recommendations in a sensible order? | NDCG 0.99 on 16 described people, against 0.45 for alphabetical order. The same author wrote the ranking and the expected answers, so read this as a consistency check |
 
-That is **43% fewer questions than a static intake form**. Against a fixed-order intake that already stops early the gain is small (4%), because the oracle shows little headroom left: it closes about half of the remaining gap. Final verdicts always equal those computed from the full profile.
+**Search, step by step** (NDCG@5 on the 72 questions, higher is better):
 
-**Explanation faithfulness:** template explanations generated from the proof are 100% faithful by the checker (n = 5,400). The checker flags a stated verdict that contradicts the engine, citations to clauses outside the deciding rule, and numbers that are neither rule thresholds, profile facts nor cited figures. It scores LLM paraphrases and baseline outputs the same way.
+| Pipeline | English | Hindi | Bengali | Tamil | Telugu | All | Median time |
+|---|---|---|---|---|---|---|---|
+| Version 1 search | 0.68 | 0.15 | 0.35 | 0.32 | 0.21 | 0.49 | 4 ms |
+| Default: hybrid, query expansion, lexical reranking | 0.71 | 0.40 | 0.47 | 0.52 | 0.22 | 0.57 | 4 ms |
+| bge-m3 vectors only | 0.87 | 0.81 | 0.90 | 0.87 | 0.84 | 0.86 | 25 ms |
+| bge-m3, hybrid, without reranking | 0.82 | 0.60 | 0.80 | 0.75 | 0.57 | 0.76 | 28 ms |
+| bge-m3, hybrid, with reranking | 0.89 | 0.83 | 0.91 | 0.83 | 0.75 | 0.87 | 898 ms |
 
-## Quick start
+With bge-m3, keyword search hurts the ranking and the reranker only makes up for it. The reranker still earns its time by telling answerable from unanswerable questions, which vectors alone cannot do here.
+
+## Run it
+
+With Docker:
 
 ```bash
-pip install -e ".[dev]"
+docker run -p 7860:7860 -v schemesetu:/data ghcr.io/lexanderous/schemesetu-llm:latest
+```
+
+Then open http://localhost:7860. From source, with Python 3.11+, Node.js 22 and Tesseract:
+
+```bash
+make install web
 ```
 
 ```bash
 schemesetu serve --port 8000
 ```
 
-Open http://localhost:8000 for the UI and http://localhost:8000/docs for the OpenAPI docs. With no `DATABASE_URL` it uses SQLite; set `DATABASE_URL=postgresql://...` to use PostgreSQL with pgvector.
+[Installing and deploying](docs/DEPLOYMENT.md) covers PostgreSQL, the search models, language models, all settings and the browser demo. Useful commands:
 
-Full stack with PostgreSQL + pgvector:
-
-```bash
-docker compose up --build
-```
-
-With a GPU, also serve Qwen2.5-7B-Instruct through vLLM and enable the LLM compiler:
-
-```bash
-SCHEMESETU_LLM_BACKEND=openai docker compose --profile gpu up --build
-```
-
-Command line:
-
-```bash
-echo '{"age": 67, "gender": "female", "marital_status": "widowed", "is_bpl": true}' | schemesetu check -
-```
-
-```bash
-schemesetu extract --extractor pattern --corpus heldout
-```
-
-```bash
-schemesetu evaluate --out reports
-```
-
-## API
-
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/api/v1/eligibility` | Verdicts, explanations, proof traces and certificates for a (partial) profile |
-| POST | `/api/v1/certificates/verify` | Re-check a certificate against the current rule version |
-| POST | `/api/v1/interview` | Start an adaptive interview session |
-| POST | `/api/v1/interview/{id}/answer` | Answer the current question; returns the next one plus live verdicts |
-| GET | `/api/v1/search?q=` | Semantic search over guideline clauses (pgvector HNSW on PostgreSQL) |
-| POST | `/api/v1/extract` | Compile a scheme (or new guideline text) into a candidate rule set (admin) |
-| GET / POST | `/api/v1/review`, `/api/v1/review/{id}` | Human review queue; approving hot-swaps the active rules (admin) |
-| GET | `/healthz`, `/readyz`, `/metrics` | Liveness, readiness, Prometheus metrics |
-
-Example certificate:
-
-```json
-{
-  "scheme_id": "ignoaps",
-  "rule_digest": "214e6bd994c97411",
-  "facts": {"age": 64, "is_bpl": true},
-  "verdict": "eligible",
-  "certificate_id": "de9fc9bec23f6bcceee8c5c8f4135ab25f3c0f051a6698de6e0155b41452e276"
-}
-```
-
-The certificate binds the verdict to the exact rule version and to only the facts the rule depends on. A changed fact, a forged verdict or a rule update all make verification fail.
-
-![Proof and certificate](docs/screenshot-proof.png)
-
-## LLM backends
-
-Set `SCHEMESETU_LLM_BACKEND`:
-
-| Value | What it does |
+| Command | Purpose |
 |---|---|
-| `none` (default) | Fully offline; pattern compiler only |
-| `openai` | Any OpenAI-compatible server: vLLM / TGI serving `Qwen/Qwen2.5-7B-Instruct` (uses `response_format` JSON-schema guided decoding), or the Hugging Face router (`SCHEMESETU_LLM_BASE_URL=https://router.huggingface.co/v1`, `HF_TOKEN`) |
-| `transformers` | Loads the model locally with Hugging Face Transformers (`pip install -e ".[llm]"`, optional `SCHEMESETU_LLM_4BIT=1`) |
+| `schemesetu serve` | Run the application |
+| `schemesetu create-admin <email>` | Make an administrator |
+| `schemesetu models pull` | Download bge-m3 and its reranker |
+| `schemesetu benchmark [name]` | Reproduce the results above |
+| `echo '{"age": 67, "is_bpl": true}' \| schemesetu check -` | Check a profile on the command line |
+| `make test test-web lint` | Tests and style checks |
 
-The compiler prompt carries the ontology and two few-shot rule sets, and never shows the target scheme's own gold rules. Invalid JSON, unknown fields, type errors and non-verbatim quotes are fed back for up to two repair rounds. Three samples (one greedy, two at T = 0.7) give per-condition agreement, and an auditor pass asks the model whether each quote supports its condition. Both become confidence features.
+## Known limits
 
-## Running the LLM evaluation
+[What 2.0 does, and what it does not](docs/FEATURES.md) lists every feature with its status. The most important limits:
 
-On a machine with a GPU (24 GB is enough for Qwen2.5-7B-Instruct in bf16):
-
-```bash
-docker compose --profile gpu up -d vllm
-```
-
-```bash
-SCHEMESETU_LLM_BACKEND=openai SCHEMESETU_LLM_BASE_URL=http://localhost:8000/v1 schemesetu evaluate --llm --out reports
-```
-
-This adds the LLM compiler on both corpora, the confidence model refit on its real outputs, LLM-paraphrased explanation faithfulness, and the **plain-RAG** and **long-context** baselines (verdict accuracy, false-eligible rate and explanation faithfulness on the same profiles).
-
-## Project layout
-
-```
-schemesetu/
-  ontology.py          21 typed profile fields (+ derived monthly income), questions, lexical cues
-  dsl/                 rule DSL: condition / all / any / not with citations; JSON schema for decoding
-  engine/              Kleene evaluator, proof traces, certificates
-  corpus.py            guideline parsing, section roles, chunking
-  extraction/          pattern compiler, LLM compiler, prompts, verifier, confidence model, pipeline
-  questioning/         information-gain interviewer
-  explain/             proof-based explanations and faithfulness checker
-  retrieval/           LSA embeddings (or sentence-transformers) and vector search
-  baselines/           plain-RAG and long-context LLM baselines
-  synth/               synthetic applicant population (11 archetypes, correlated attributes)
-  evaluation/          metrics and the evaluation harness
-  db/                  SQLAlchemy models, pgvector store, rule versioning, audit log
-  api/                 FastAPI app, service layer, static web UI
-data/
-  guidelines/          18 guideline documents (development wording)
-  guidelines_heldout/  the same 18 schemes reworded, used only for testing
-  rules/gold*/         hand-authored gold rules; every quote is checked to be verbatim
-```
-
-## Deployment
-
-**Hugging Face Spaces (live demo).** The `Deploy to Hugging Face Spaces` workflow runs on every push to `main`. By default it publishes a free **static Space** in which the whole app runs in the visitor's browser with [Pyodide](https://pyodide.org): the rule engine, adaptive interview, explanations, certificates, semantic search and the pattern compiler, with no server and no data leaving the page. Build it locally with `python scripts/build_static_demo.py --out dist/static-demo`, then serve that folder with any static file server.
-
-One-time setup in GitHub (Settings, Secrets and variables, Actions):
-
-1. Add the secret `HF_TOKEN`: a Hugging Face access token with write permission.
-2. Optional variables: `HF_SPACE` (default `<token owner>/schemesetu`) and `HF_SPACE_SDK`. Set `HF_SPACE_SDK=docker` to deploy the full FastAPI server instead; Hugging Face requires a PRO subscription for Docker Spaces on cpu-basic.
-
-The workflow creates the Space if it is missing, uploads the build and waits until it is running. Its log is also pushed to the `deploy-status` branch for troubleshooting. Optional Docker Space settings are listed in [`deploy/huggingface/README.md`](deploy/huggingface/README.md).
-
-**GitHub Pages.** The `Deploy demo to GitHub Pages` workflow publishes the same in-browser demo on every push to `main` once Pages is enabled (Settings, Pages, Source: GitHub Actions). Until then it skips itself.
-
-**GitHub Container Registry.** The `Publish Docker image` workflow builds the image on every push to `main` and on version tags, and publishes it as `ghcr.io/lexanderous/schemesetu-llm:latest` (plus `sha-<commit>` and `vX.Y.Z` tags). Run it anywhere:
-
-```bash
-docker run -p 7860:7860 ghcr.io/lexanderous/schemesetu-llm:latest
-```
-
-**Docker / compose.** Multi-stage image, non-root user, healthcheck, SQLite by default and PostgreSQL via `DATABASE_URL`. `docker compose up --build` runs the API with PostgreSQL + pgvector.
-
-**Releases.** To publish a release, bump `version` in `pyproject.toml`, add notes at `docs/releases/v<version>.md` and push to `main`. The `Release` workflow runs the tests and a fresh evaluation, creates the tag and GitHub Release (source bundle and evaluation report attached) and publishes `ghcr.io/lexanderous/schemesetu-llm:v<version>`.
-
-**CI.** Lint, tests on SQLite and on PostgreSQL + pgvector, gold-rule reproducibility, a full evaluation run uploaded as an artifact, and a Docker build with smoke test.
-
-## Limitations
-
-- The guideline texts are simplified paraphrases of public scheme rules written for this project, not official legal text. Real schemes have more conditions (state rules, documents, SECC lists). Always confirm eligibility with the official authority.
-- Profiles are synthetic. Accuracy here measures how faithfully compiled rules reproduce the gold rules, not real-world eligibility.
-- The symbolic verifier's lexicon is tuned on the dev wording. On the held-out wording it sends 6 of 18 *correct* gold rule sets to review (false alarms). The LLM auditor and self-consistency signals exist to reduce this.
-- The pattern compiler and the verifier lexicon were developed on the dev corpus. The held-out corpus was not used to tune the pattern compiler, but the ontology cue lexicon was revised once after inspecting confidence-model errors on the injection set, which includes held-out gold.
+- **This is not an official service.** Entries are summaries written from official pages, press releases and, where those could not be read, reporting. Eleven are marked for a human check. Always confirm with the department before relying on a result.
+- **West Bengal is the only State covered** besides the central schemes.
+- **Translations have not been reviewed by native speakers**, and scheme texts are in English in every language.
+- **The benchmarks are small and written by the project's author.** No real applicant or welfare officer has tested it yet.
+- **A cited answer can still be wrong.** In one recorded case the language model used a clause of one scheme to answer about another. The automatic check looks for invented figures and citations, and cannot see that.
+- **Without the model downloads, questions in Indian languages find the right clause much less often.** The browser demo is in this mode.
 
 ## License
 

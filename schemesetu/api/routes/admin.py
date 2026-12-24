@@ -329,9 +329,9 @@ def retrieval_test(request: Request, _user: ReviewerUser, body: RetrievalTest):
 # ---- benchmarks ----------------------------------------------------------------------------------------------
 @router.get("/benchmarks")
 def benchmarks(_user: ReviewerUser):
-    """Results written by the evaluation commands. A benchmark that has not been run is simply absent."""
+    """Results written by `schemesetu benchmark`. A benchmark that has not been run is simply absent."""
     out: dict[str, Any] = {}
-    for name in ("evaluation", "retrieval", "assistant", "eligibility", "ocr", "recommendation", "llm"):
+    for name in ("eligibility", "retrieval", "assistant", "recommendation", "ocr", "compiler", "core"):
         path = REPORTS / f"{name}.json"
         if path.exists():
             out[name] = json.loads(path.read_text(encoding="utf-8"))

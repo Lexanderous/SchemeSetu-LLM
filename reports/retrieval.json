@@ -1,0 +1,212 @@
+{
+ "title": "Retrieval",
+ "generated_on": "2026-12-24",
+ "dataset": "72 answerable questions in five languages, each labelled with the clauses that answer it, and 14 questions the catalogue cannot answer (benchmarks/questions.json). The index holds the whole catalogue, including replaced schemes.",
+ "environment": "Python 3.13.18, 4 CPU cores, no GPU",
+ "tables": [
+  {
+   "title": "Finding the right clause",
+   "columns": [
+    "Pipeline",
+    "P@1",
+    "P@3",
+    "Recall@5",
+    "MRR",
+    "NDCG@5",
+    "Median ms",
+    "95th pct. ms"
+   ],
+   "rows": [
+    [
+     "LSA: Dense only (v1 search)",
+     0.375,
+     0.3009,
+     0.5933,
+     0.4972,
+     0.4914,
+     3.6,
+     5.0
+    ],
+    [
+     "LSA: Keyword only (BM25)",
+     0.4722,
+     0.2778,
+     0.4843,
+     0.5109,
+     0.461,
+     0.6,
+     1.0
+    ],
+    [
+     "LSA: Hybrid",
+     0.4861,
+     0.338,
+     0.5889,
+     0.5764,
+     0.5309,
+     3.8,
+     4.8
+    ],
+    [
+     "LSA: Hybrid + query expansion",
+     0.5,
+     0.3426,
+     0.6231,
+     0.5981,
+     0.5513,
+     3.7,
+     4.2
+    ],
+    [
+     "LSA: Hybrid + expansion + reranking",
+     0.4583,
+     0.3796,
+     0.6549,
+     0.59,
+     0.5738,
+     4.0,
+     4.6
+    ],
+    [
+     "bge-m3: Dense only",
+     0.8333,
+     0.5648,
+     0.8961,
+     0.8866,
+     0.8623,
+     25.2,
+     27.6
+    ],
+    [
+     "bge-m3: Hybrid + query expansion",
+     0.7083,
+     0.4907,
+     0.8074,
+     0.7759,
+     0.7555,
+     27.6,
+     30.3
+    ],
+    [
+     "bge-m3: Hybrid + expansion + reranking",
+     0.875,
+     0.5648,
+     0.8729,
+     0.8924,
+     0.8653,
+     898.4,
+     1193.7
+    ]
+   ],
+   "note": "Recall counts at most five relevant clauses, since five passages are returned.",
+   "chart": {
+    "label": 0,
+    "value": 5,
+    "max": 1
+   }
+  },
+  {
+   "title": "NDCG@5 by language",
+   "columns": [
+    "Pipeline",
+    "English",
+    "Hindi",
+    "Bengali",
+    "Tamil",
+    "Telugu"
+   ],
+   "rows": [
+    [
+     "LSA: Dense only (v1 search)",
+     0.6794,
+     0.1493,
+     0.351,
+     0.319,
+     0.2059
+    ],
+    [
+     "LSA: Keyword only (BM25)",
+     0.701,
+     0.2299,
+     0.2607,
+     0.0766,
+     0.0766
+    ],
+    [
+     "LSA: Hybrid",
+     0.7006,
+     0.2683,
+     0.5177,
+     0.2906,
+     0.1983
+    ],
+    [
+     "LSA: Hybrid + query expansion",
+     0.7121,
+     0.2683,
+     0.4798,
+     0.3963,
+     0.2569
+    ],
+    [
+     "LSA: Hybrid + expansion + reranking",
+     0.7106,
+     0.4033,
+     0.4668,
+     0.5183,
+     0.2224
+    ],
+    [
+     "bge-m3: Dense only",
+     0.8703,
+     0.8079,
+     0.8958,
+     0.8691,
+     0.8367
+    ],
+    [
+     "bge-m3: Hybrid + query expansion",
+     0.8164,
+     0.6018,
+     0.7976,
+     0.7525,
+     0.5656
+    ],
+    [
+     "bge-m3: Hybrid + expansion + reranking",
+     0.8944,
+     0.8266,
+     0.9078,
+     0.8318,
+     0.75
+    ]
+   ]
+  },
+  {
+   "title": "Knowing when there is no answer",
+   "columns": [
+    "Pipeline",
+    "Off-topic questions declined",
+    "Answerable questions kept"
+   ],
+   "rows": [
+    [
+     "LSA: Hybrid + expansion + reranking",
+     "11 of 14",
+     "65 of 72"
+    ],
+    [
+     "bge-m3: Hybrid + expansion + reranking",
+     "14 of 14",
+     "67 of 72"
+    ]
+   ],
+   "note": "Without a reranker there is no calibrated score, so nothing can be declined."
+  }
+ ],
+ "limitations": [
+  "The questions and labels were written by the project's author from the catalogue text, not collected from citizens.",
+  "The glossary used for query expansion was written before these questions but by the same author, so it may suit them better than it would suit real users.",
+  "Hindi, Bengali, Tamil and Telugu have 8 answerable questions each. Differences of a few points between them mean little."
+ ]
+}

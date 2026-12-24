@@ -1,12 +1,13 @@
 # Local stack: API + PostgreSQL/pgvector. Optional GPU profile serves Qwen2.5-7B-Instruct with vLLM.
 #   docker compose up --build                 # API on http://localhost:8000
-#   docker compose --profile gpu up --build   # adds the vLLM server and enables the LLM compiler
+#   docker compose --profile gpu up --build   # adds the vLLM server; set SCHEMESETU_LLM_BACKEND=openai in .env
+# Settings come from .env (see .env.example).
 services:
   db:
     image: pgvector/pgvector:pg16
     environment:
       POSTGRES_USER: schemesetu
-      POSTGRES_PASSWORD: schemesetu
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-schemesetu}
       POSTGRES_DB: schemesetu
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -19,11 +20,20 @@ services:
   api:
     build: .
     environment:
-      DATABASE_URL: postgresql://schemesetu:schemesetu@db:5432/schemesetu
-      SCHEMESETU_ADMIN_TOKEN: ${SCHEMESETU_ADMIN_TOKEN:-change-me}
+      DATABASE_URL: postgresql://schemesetu:${POSTGRES_PASSWORD:-schemesetu}@db:5432/schemesetu
+      # without a key here, one is created in the appdata volume on first start
+      SCHEMESETU_SECRET_KEY: ${SCHEMESETU_SECRET_KEY:-}
+      SCHEMESETU_ADMIN_EMAIL: ${SCHEMESETU_ADMIN_EMAIL:-}
+      SCHEMESETU_ADMIN_PASSWORD: ${SCHEMESETU_ADMIN_PASSWORD:-}
+      SCHEMESETU_ADMIN_TOKEN: ${SCHEMESETU_ADMIN_TOKEN:-}
+      SCHEMESETU_EMBEDDER: ${SCHEMESETU_EMBEDDER:-lsa}
+      SCHEMESETU_RERANKER: ${SCHEMESETU_RERANKER:-lexical}
       SCHEMESETU_LLM_BACKEND: ${SCHEMESETU_LLM_BACKEND:-none}
       SCHEMESETU_LLM_BASE_URL: ${SCHEMESETU_LLM_BASE_URL:-http://vllm:8000/v1}
       SCHEMESETU_LLM_MODEL: ${SCHEMESETU_LLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}
+      SCHEMESETU_LLM_API_KEY: ${SCHEMESETU_LLM_API_KEY:-}
+    volumes:
+      - appdata:/data
     ports:
       - "8000:7860"
     depends_on:
@@ -48,4 +58,5 @@ services:
 
 volumes:
   pgdata:
+  appdata:
   hfcache:

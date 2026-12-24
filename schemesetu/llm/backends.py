@@ -51,6 +51,23 @@ class LLMBackend(Protocol):
 _FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL)
 
 
+def _close(text: str) -> str:
+    """Add the brackets a model left off at the very end. Small models drop the last one surprisingly often."""
+    stack: list[str] = []
+    in_str = esc = False
+    for ch in text:
+        if in_str:
+            in_str, esc = (True, not esc) if ch == "\\" else (ch != '"' or esc, False)
+        elif ch == '"':
+            in_str = True
+        elif ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]":
+            if not stack or stack.pop() != ch:
+                return text  # broken in the middle: not something to guess at
+    return text if in_str else text + "".join(reversed(stack))
+
+
 def extract_json(text: str) -> Any:
     """Parse the first JSON object or array in a model response (tolerates code fences and prose)."""
     candidates = [m.group(1) for m in _FENCE.finditer(text)] + [text]
@@ -60,6 +77,12 @@ def extract_json(text: str) -> Any:
             return json.loads(cand)
         except json.JSONDecodeError:
             pass
+        if cand[:1] in ("{", "["):
+            # before looking for a smaller complete object inside: that would silently be the wrong one
+            try:
+                return json.loads(_close(cand))
+            except json.JSONDecodeError:
+                pass
         for open_ch, close_ch in (("{", "}"), ("[", "]")):
             start = cand.find(open_ch)
             if start < 0:

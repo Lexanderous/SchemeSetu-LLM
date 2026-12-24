@@ -24,7 +24,9 @@ class Settings:
 
     database_url: str = field(default_factory=lambda: _env("DATABASE_URL", "sqlite:///./schemesetu.db"))
     admin_token: str | None = field(default_factory=lambda: _env("SCHEMESETU_ADMIN_TOKEN") or None)
-    population_size: int = field(default_factory=lambda: max(100, _int("SCHEMESETU_POPULATION", 2000)))  # question choice needs people
+    population_size: int = field(
+        default_factory=lambda: max(100, _int("SCHEMESETU_POPULATION", 2000))
+    )  # question choice needs people
     seed_corpus: str = field(default_factory=lambda: _env("SCHEMESETU_CORPUS", "catalog"))
     cors_origins: list[str] = field(
         default_factory=lambda: [o.strip() for o in _env("SCHEMESETU_CORS_ORIGINS").split(",") if o.strip()]

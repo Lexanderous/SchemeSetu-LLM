@@ -1,0 +1,89 @@
+{
+ "title": "Eligibility",
+ "generated_on": "2026-12-24",
+ "dataset": "1500 synthetic people checked against 23 open schemes, 34,500 decisions. A third have values placed exactly on or next to a limit. Half have one to three answers hidden. The reference verdict comes from a separate plain-Python implementation of the guideline clauses (schemesetu/benchmarks/eligibility.py).",
+ "environment": "Python 3.13.18, 4 CPU cores, no GPU",
+ "tables": [
+  {
+   "title": "Verdicts against the reference",
+   "columns": [
+    "Method",
+    "Decisions",
+    "Accuracy",
+    "Precision",
+    "Recall",
+    "F1",
+    "False positive rate",
+    "False negative rate"
+   ],
+   "rows": [
+    [
+     "Rule engine, every answer given",
+     17250,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     "Missing counts as no, every answer given",
+     17250,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     "Rule engine, some answers missing",
+     17250,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     "Missing counts as no, some answers missing",
+     17250,
+     0.9369275362318841,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "note": "Accuracy is over three outcomes: may qualify, does not qualify, more information needed. A false negative is a person told no who qualifies. Saying no where the answer is still open lowers accuracy only."
+  },
+  {
+   "title": "Three-valued consistency",
+   "columns": [
+    "Check",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Decisions where the engine asked for more information",
+     1088
+    ],
+    [
+     "Decisions given although a missing answer could still change them",
+     0
+    ],
+    [
+     "Schemes where engine and reference ever disagree",
+     "none"
+    ]
+   ]
+  }
+ ],
+ "limitations": [
+  "Rules and reference were written by the same author from the same clauses. Agreement shows the rules say what the clauses say. It does not show that the clauses are complete or up to date.",
+  "The people are synthetic. Their answers are plausible combinations, not a sample of applicants."
+ ]
+}

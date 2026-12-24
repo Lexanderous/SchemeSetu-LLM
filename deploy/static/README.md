@@ -6,14 +6,13 @@ sdk: static
 app_file: index.html
 pinned: false
 license: mit
-short_description: Verifiable welfare-scheme eligibility checks
+short_description: Find welfare schemes you can claim, and why
 ---
 
-# SchemeSetu (static demo)
+# SchemeSetu
 
-Neuro-symbolic eligibility checks for 18 Indian welfare schemes. The rule engine, adaptive interview,
-proof-based explanations, certificates, semantic search and the pattern rule compiler run entirely in the
-browser with Pyodide; nothing is sent to a server.
+Find the Indian welfare schemes you can claim, and see the rule behind every answer. The complete application, including
+its Python backend, runs in your browser with Pyodide. Nothing you enter leaves the tab, and it is gone when you close it.
+Reading photos of documents and language model answers need the full server.
 
-Source, the full FastAPI / PostgreSQL / LLM service and the evaluation report:
-https://github.com/Lexanderous/schemesetu-llm
+Source, documentation and benchmark results: https://github.com/Lexanderous/schemesetu-llm

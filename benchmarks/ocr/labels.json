@@ -1,0 +1,131 @@
+[
+ {
+  "id": "en-income",
+  "language": "en",
+  "doc_type": "income_certificate",
+  "fields": {
+   "name": "Anjali Mondal",
+   "annual_income": 84000,
+   "issued_on": "2026-08-14",
+   "valid_until": "2027-08-13",
+   "state": "west_bengal"
+  },
+  "text": "Government of West Bengal\nOffice of the Block Development Officer, Kalna II\nINCOME CERTIFICATE\nMemo No: 1182/INC/2026\nDated: 14/08/2026\nThis is to certify that Smt. Anjali Mondal, wife of Late Bikash Mondal, is a resident of village Baidyapur, Post Office Baidyapur, District Purba Bardhaman, West Bengal.\nHer annual family income from all sources is Rs. 84,000 (Rupees eighty four thousand only).\nThis certificate is valid until 13/08/2027.\nSPECIMEN FOR TESTING. NOT A REAL DOCUMENT."
+ },
+ {
+  "id": "en-caste",
+  "language": "en",
+  "doc_type": "caste_certificate",
+  "fields": {
+   "name": "Rakesh Kumar Paswan",
+   "category": "sc",
+   "issued_on": "2024-03-03",
+   "certificate_number": "BR/SC/2024/55731",
+   "state": "bihar"
+  },
+  "text": "Government of Bihar\nOffice of the Sub-Divisional Officer, Danapur\nCASTE CERTIFICATE\nCertificate No: BR/SC/2024/55731\nName of the Applicant: Rakesh Kumar Paswan\nFather's Name: Shri Mahesh Paswan\nAddress: Ward 7, Khagaul, District Patna, Bihar\nCategory: Scheduled Caste (SC)\nDate of Issue: 03 March 2024\nSPECIMEN FOR TESTING. NOT A REAL DOCUMENT."
+ },
+ {
+  "id": "en-disability",
+  "language": "en",
+  "doc_type": "disability_certificate",
+  "fields": {
+   "name": "Fathima Beevi",
+   "date_of_birth": "1991-05-21",
+   "gender": "female",
+   "disability_percent": 55,
+   "issued_on": "2025-11-09",
+   "certificate_number": "KL-DMB-20418",
+   "state": "kerala"
+  },
+  "text": "Government of Kerala\nDistrict Medical Board, Kozhikode\nDISABILITY CERTIFICATE\nCertificate Number: KL-DMB-20418\nName: Fathima Beevi\nDate of Birth: 21/05/1991\nSex: Female\nType of disability: Locomotor\nPercentage of Disability: 55%\nDate of issue: 09/11/2025\nSPECIMEN FOR TESTING. NOT A REAL DOCUMENT."
+ },
+ {
+  "id": "en-school",
+  "language": "en",
+  "doc_type": "enrolment_certificate",
+  "fields": {
+   "name": "Riya Biswas",
+   "class": 9,
+   "date_of_birth": "2012-02-12",
+   "issued_on": "2026-01-06",
+   "state": "west_bengal"
+  },
+  "text": "Shantipur Girls' High School (H.S.)\nDistrict Nadia, West Bengal\nBONAFIDE CERTIFICATE\nThis is to certify that Kumari Riya Biswas, daughter of Tapan Biswas, is a bonafide student of this school and is studying in Class IX in the session 2026.\nHer date of birth as per the admission register is 12/02/2012.\nIssued on 06/01/2026\nSPECIMEN FOR TESTING. NOT A REAL DOCUMENT."
+ },
+ {
+  "id": "hi-income",
+  "language": "hi",
+  "doc_type": "income_certificate",
+  "fields": {
+   "name": "सुनीता देवी",
+   "annual_income": 72000,
+   "issued_on": "2026-06-11",
+   "certificate_number": "20260417"
+  },
+  "text": "बिहार सरकार\nकार्यालय अंचल अधिकारी, फुलवारी\nआय प्रमाण पत्र\nप्रमाण पत्र संख्या: 20260417\nआवेदक का नाम: सुनीता देवी\nपता: ग्राम नवादा, जिला पटना\nवार्षिक आय: ₹ 72,000\nजारी करने की तिथि: 11/06/2026\nSPECIMEN FOR TESTING. NOT A REAL DOCUMENT."
+ },
+ {
+  "id": "hi-disability",
+  "language": "hi",
+  "doc_type": "disability_certificate",
+  "fields": {
+   "name": "मोहन लाल",
+   "date_of_birth": "1985-09-04",
+   "gender": "male",
+   "disability_percent": 45,
+   "issued_on": "2025-03-18"
+  },
+  "text": "उत्तर प्रदेश सरकार\nजिला अस्पताल, वाराणसी\nदिव्यांग प्रमाण पत्र\nनाम: मोहन लाल\nजन्म तिथि: 04/09/1985\nलिंग: पुरुष\nदिव्यांगता प्रतिशत: 45%\nजारी करने की तिथि: 18/03/2025\nSPECIMEN FOR TESTING. NOT A REAL DOCUMENT."
+ },
+ {
+  "id": "hi-caste",
+  "language": "hi",
+  "doc_type": "caste_certificate",
+  "fields": {
+   "name": "कमला मीणा",
+   "category": "st",
+   "issued_on": "2026-01-22",
+   "certificate_number": "88213"
+  },
+  "text": "राजस्थान सरकार\nकार्यालय तहसीलदार, उदयपुर\nजाति प्रमाण पत्र\nप्रमाण पत्र संख्या: 88213\nआवेदक का नाम: कमला मीणा\nश्रेणी: अनुसूचित जनजाति\nजिला: उदयपुर\nजारी करने की तिथि: 22/01/2026\nSPECIMEN FOR TESTING. NOT A REAL DOCUMENT."
+ },
+ {
+  "id": "bn-income",
+  "language": "bn",
+  "doc_type": "income_certificate",
+  "fields": {
+   "name": "মালতী দাস",
+   "annual_income": 60000,
+   "issued_on": "2026-07-05",
+   "certificate_number": "4512",
+   "state": "west_bengal"
+  },
+  "text": "পশ্চিমবঙ্গ সরকার\nব্লক উন্নয়ন আধিকারিকের কার্যালয়, আরামবাগ\nআয়ের শংসাপত্র\nশংসাপত্র নং: ৪৫১২\nআবেদনকারীর নাম: মালতী দাস\nঠিকানা: গ্রাম মায়াপুর, জেলা হুগলি\nবার্ষিক আয়: ৬০,০০০ টাকা\nপ্রদানের তারিখ: ০৫/০৭/২০২৬\nSPECIMEN FOR TESTING. NOT A REAL DOCUMENT."
+ },
+ {
+  "id": "bn-birth",
+  "language": "bn",
+  "doc_type": "birth_certificate",
+  "fields": {
+   "name": "সোহিনী পাল",
+   "date_of_birth": "2011-10-17",
+   "gender": "female",
+   "issued_on": "2011-11-02",
+   "state": "west_bengal"
+  },
+  "text": "পশ্চিমবঙ্গ সরকার\nস্বাস্থ্য ও পরিবার কল্যাণ বিভাগ\nজন্ম শংসাপত্র\nনাম: সোহিনী পাল\nজন্ম তারিখ: ১৭/১০/২০১১\nলিঙ্গ: মহিলা\nজেলা: বাঁকুড়া\nপ্রদানের তারিখ: ০২/১১/২০১১\nSPECIMEN FOR TESTING. NOT A REAL DOCUMENT."
+ },
+ {
+  "id": "bn-land",
+  "language": "bn",
+  "doc_type": "land_record",
+  "fields": {
+   "name": "গোপাল মাহাতো",
+   "land_area": 0.607,
+   "issued_on": "2025-02-28",
+   "state": "west_bengal"
+  },
+  "text": "পশ্চিমবঙ্গ সরকার\nভূমি ও ভূমি সংস্কার দপ্তর\nখতিয়ান\nনাম: গোপাল মাহাতো\nজেলা: পুরুলিয়া\nজমির পরিমাণ: ১.৫০ একর\nপ্রদানের তারিখ: ২৮/০২/২০২৫\nSPECIMEN FOR TESTING. NOT A REAL DOCUMENT."
+ }
+]

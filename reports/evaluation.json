@@ -430,5 +430,5 @@
     "n": 5400
   },
   "baselines": "skipped: set SCHEMESETU_LLM_BACKEND to run the plain-RAG and long-context baselines",
-  "runtime_s": 60.2
+  "runtime_s": 75.4
 }

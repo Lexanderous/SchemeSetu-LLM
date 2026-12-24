@@ -1,0 +1,227 @@
+{
+ "title": "Document reading",
+ "generated_on": "2026-12-24",
+ "dataset": "10 invented certificates in English, Hindi and Bengali, each as a clean scan and as a simulated phone photo (benchmarks/ocr, made by scripts/build_ocr_dataset.py). Read with tesseract-5.3.4[eng+hin+ben].",
+ "environment": "Python 3.13.18, 4 CPU cores, no GPU",
+ "tables": [
+  {
+   "title": "Text and fields",
+   "columns": [
+    "Documents",
+    "Files",
+    "CER",
+    "WER",
+    "Type recognised",
+    "Fields right",
+    "Fields wrong",
+    "Fields missing",
+    "Correction rate"
+   ],
+   "rows": [
+    [
+     "English, clean scan",
+     4,
+     0.0,
+     0.0,
+     "4 of 4",
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "Hindi, clean scan",
+     3,
+     0.0065,
+     0.0104,
+     "3 of 3",
+     0.9230769230769231,
+     0.0,
+     0.07692307692307693,
+     0.07692307692307687
+    ],
+    [
+     "Bengali, clean scan",
+     3,
+     0.0,
+     0.0,
+     "3 of 3",
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "All, clean scan",
+     10,
+     0.0019,
+     0.0031,
+     "10 of 10",
+     0.9795918367346939,
+     0.0,
+     0.02040816326530612,
+     0.020408163265306145
+    ],
+    [
+     "English, phone photo",
+     4,
+     0.1598,
+     0.283,
+     "4 of 4",
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "Hindi, phone photo",
+     3,
+     0.1362,
+     0.1483,
+     "3 of 3",
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "Bengali, phone photo",
+     3,
+     0.0877,
+     0.19,
+     "3 of 3",
+     0.9285714285714286,
+     0.0,
+     0.07142857142857142,
+     0.0714285714285714
+    ],
+    [
+     "All, phone photo",
+     10,
+     0.1311,
+     0.2147,
+     "10 of 10",
+     0.9795918367346939,
+     0.0,
+     0.02040816326530612,
+     0.020408163265306145
+    ]
+   ],
+   "note": "CER and WER are the share of characters and words read wrongly, lower is better. The correction rate is the share of fields a person has to fix or fill in on the confirmation screen."
+  },
+  {
+   "title": "By field",
+   "columns": [
+    "Field",
+    "Labelled",
+    "Right",
+    "Wrong",
+    "Missing"
+   ],
+   "rows": [
+    [
+     "annual income",
+     6,
+     5,
+     0,
+     1
+    ],
+    [
+     "category",
+     4,
+     4,
+     0,
+     0
+    ],
+    [
+     "certificate number",
+     10,
+     10,
+     0,
+     0
+    ],
+    [
+     "class",
+     2,
+     2,
+     0,
+     0
+    ],
+    [
+     "date of birth",
+     8,
+     7,
+     0,
+     1
+    ],
+    [
+     "disability percent",
+     4,
+     4,
+     0,
+     0
+    ],
+    [
+     "gender",
+     6,
+     6,
+     0,
+     0
+    ],
+    [
+     "issued on",
+     20,
+     20,
+     0,
+     0
+    ],
+    [
+     "land area",
+     2,
+     2,
+     0,
+     0
+    ],
+    [
+     "name",
+     20,
+     20,
+     0,
+     0
+    ],
+    [
+     "state",
+     14,
+     14,
+     0,
+     0
+    ],
+    [
+     "valid until",
+     2,
+     2,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Time per page",
+   "columns": [
+    "Median seconds",
+    "95th percentile seconds"
+   ],
+   "rows": [
+    [
+     0.6,
+     1.7
+    ]
+   ]
+  }
+ ],
+ "limitations": [
+  "The certificates are rendered from digital fonts. Real ones have stamps, handwriting, creases and seals, so real results will be worse.",
+  "Tamil and Telugu text can be read, but the field labels are only matched in English, Hindi and Bengali.",
+  "Ten documents is a small sample."
+ ]
+}

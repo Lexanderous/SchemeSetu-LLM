@@ -1,0 +1,116 @@
+{
+ "title": "Assistant",
+ "generated_on": "2026-12-24",
+ "dataset": "The same questions as the retrieval benchmark. Each has one fact a correct answer must contain. Language model answers cover a fixed sample of 21 questions.",
+ "environment": "Python 3.13.18, 4 CPU cores, no GPU",
+ "tables": [
+  {
+   "title": "All answerable questions",
+   "columns": [
+    "Answer method",
+    "Questions",
+    "Correct",
+    "95% interval",
+    "Cites a right clause",
+    "Citation precision",
+    "Sentences with an unsupported figure",
+    "Median ms"
+   ],
+   "rows": [
+    [
+     "Quoting, LSA search",
+     72,
+     0.6666666666666666,
+     "0.55 to 0.76",
+     0.6944444444444444,
+     0.3938,
+     0.00872093023255814,
+     7.8
+    ],
+    [
+     "Quoting, bge-m3 search",
+     72,
+     0.8611111111111112,
+     "0.76 to 0.92",
+     0.875,
+     0.6095,
+     0.0031446540880503146,
+     1150.3
+    ]
+   ],
+   "note": "Correct means the answer contains the required fact. Citation precision is the share of cited clauses that are labelled as answering the question."
+  },
+  {
+   "title": "Declining to answer",
+   "columns": [
+    "Answer method",
+    "Off-topic questions declined",
+    "Answerable questions declined"
+   ],
+   "rows": [
+    [
+     "Quoting, LSA search",
+     "12 of 14",
+     "7 of 72"
+    ],
+    [
+     "Quoting, bge-m3 search",
+     "14 of 14",
+     "5 of 72"
+    ]
+   ]
+  },
+  {
+   "title": "Language model compared with quoting, on the same questions",
+   "columns": [
+    "Answer method",
+    "Questions",
+    "Correct",
+    "95% interval",
+    "Cites a right clause",
+    "Citation precision",
+    "Sentences with an unsupported figure",
+    "Median ms"
+   ],
+   "rows": [
+    [
+     "Written by Qwen/Qwen2.5-7B-Instruct",
+     21,
+     0.9523809523809523,
+     "0.77 to 0.99",
+     0.9523809523809523,
+     0.8571,
+     0.0,
+     32300.0
+    ],
+    [
+     "Quoting, LSA search",
+     21,
+     0.6666666666666666,
+     "0.45 to 0.83",
+     0.6666666666666666,
+     0.4381,
+     0.0,
+     8.2
+    ],
+    [
+     "Quoting, bge-m3 search",
+     21,
+     0.9523809523809523,
+     "0.77 to 0.99",
+     0.9523809523809523,
+     0.6405,
+     0.0,
+     1528.5
+    ]
+   ],
+   "note": "The model's answers are kept in benchmarks/qwen_answers.jsonl. The answer check removed 0 of 25 sentences it wrote. Its time is for 4-bit weights on a shared CPU; a GPU is far faster."
+  }
+ ],
+ "limitations": [
+  "Checking for one required fact is stricter than it looks on lists and laxer than a human reader on wording. It does not judge tone or completeness.",
+  "The unsupported-figure check is automatic: it catches invented numbers and citations, not a wrong paraphrase that uses only numbers from the source.",
+  "That happened once in the recorded answers: asked how families are chosen for rural housing, the model used a clause of the health scheme, cited it correctly, and was wrong (question q31).",
+  "Questions for which search found no support never reach the model, so they are missing from its sample (1 of the 22 drawn)."
+ ]
+}

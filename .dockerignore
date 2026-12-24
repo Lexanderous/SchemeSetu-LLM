@@ -8,3 +8,11 @@
 reports/extracted
 tests
 .venv
+.env
+storage
+models
+dist
+benchmarks
+docs
+**/node_modules
+schemesetu/api/static

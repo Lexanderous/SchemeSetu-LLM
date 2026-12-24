@@ -15,7 +15,6 @@ from schemesetu.corpus import load_gold_rules
 from schemesetu.db.migrate import upgrade
 from schemesetu.db.models import AuditRecord, InterviewSession, RuleVersion
 from schemesetu.dsl import SchemeRules
-from schemesetu.knowledge.retrieval import Filters, RetrievalConfig
 from schemesetu.retrieval import SearchHit
 
 log = logging.getLogger(__name__)
@@ -128,6 +127,8 @@ class Repository:
     # ---- retrieval -------------------------------------------------------------------------
     def search(self, query: str, k: int = 5, scheme_id: str | None = None) -> list[SearchHit]:
         """v1 search contract, now answered by the hybrid retriever."""
+        from schemesetu.knowledge.retrieval import Filters, RetrievalConfig  # retrieval imports the models here
+
         result = self.search_backend.search(query, Filters(scheme_id=scheme_id), RetrievalConfig(k=k))
         return [
             SearchHit(f"{h.scheme_id}:{h.section}", h.scheme_id or "", h.section, h.heading, h.text, h.score)

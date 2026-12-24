@@ -1,0 +1,87 @@
+{
+ "title": "Recommendation",
+ "generated_on": "2026-12-24",
+ "dataset": "16 described people, each with their answers and the schemes an adviser should mention first (benchmarks/personas.json).",
+ "environment": "Python 3.13.18, 4 CPU cores, no GPU",
+ "tables": [
+  {
+   "title": "Ranking",
+   "columns": [
+    "Order",
+    "P@1",
+    "P@3",
+    "Recall@5",
+    "NDCG@5"
+   ],
+   "rows": [
+    [
+     "Recommendation engine",
+     1.0,
+     1.0,
+     0.9844,
+     0.9895
+    ],
+    [
+     "Alphabetical, same candidates",
+     0.375,
+     0.4062,
+     0.5365,
+     0.4521
+    ],
+    [
+     "Random order, same candidates",
+     0.1765,
+     0.2756,
+     0.4378,
+     0.3151
+    ],
+    [
+     "Text search on the description",
+     0.8125,
+     0.6771,
+     0.7396,
+     0.7307
+    ]
+   ],
+   "note": "P@3 is measured against the number of relevant schemes when there are fewer than three.",
+   "chart": {
+    "label": 0,
+    "value": 4,
+    "max": 1
+   }
+  },
+  {
+   "title": "Coverage and variety of the first five",
+   "columns": [
+    "Order",
+    "Share of open schemes ever shown",
+    "Pairs with a different purpose",
+    "Schemes shown that rule the person out"
+   ],
+   "rows": [
+    [
+     "Recommendation engine",
+     1.0,
+     0.7958,
+     0
+    ],
+    [
+     "Alphabetical, same candidates",
+     0.7391304347826086,
+     0.8771,
+     0
+    ],
+    [
+     "Text search on the description",
+     0.9565217391304348,
+     0.4756,
+     22
+    ]
+   ]
+  }
+ ],
+ "limitations": [
+  "The author of the ranking also chose the relevant schemes for each person, which flatters the result. Another adviser could reasonably choose differently.",
+  "Sixteen people is a small sample: one different first result moves P@1 by 0.06."
+ ]
+}

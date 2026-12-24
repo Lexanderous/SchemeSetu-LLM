@@ -1,0 +1,114 @@
+{
+ "title": "Core engine",
+ "generated_on": "2026-12-24",
+ "dataset": "18 frozen guideline documents and 300 synthetic people. This is the version 1 evaluation, kept unchanged so results stay comparable. Full detail in reports/EVALUATION.md.",
+ "environment": "Python 3.13.18, 4 CPU cores, no GPU",
+ "tables": [
+  {
+   "title": "Rule compiler without a language model",
+   "columns": [
+    "Documents",
+    "Precision",
+    "Recall",
+    "F1",
+    "Verdict accuracy",
+    "False positive rate"
+   ],
+   "rows": [
+    [
+     "Pattern compiler, tuned documents",
+     0.9385,
+     1.0,
+     0.9683,
+     0.9898,
+     0.0
+    ],
+    [
+     "Pattern compiler, unseen documents",
+     0.9524,
+     0.3279,
+     0.4878,
+     0.527,
+     0.2311
+    ]
+   ],
+   "note": "Verdicts come from the compiled rules with no human review."
+  },
+  {
+   "title": "Questions needed before every scheme is decided",
+   "columns": [
+    "Order of questions",
+    "Mean",
+    "Median",
+    "90th percentile"
+   ],
+   "rows": [
+    [
+     "Fixed order",
+     12.53,
+     12.0,
+     16.0
+    ],
+    [
+     "Random order",
+     15.535,
+     16.0,
+     18.0
+    ],
+    [
+     "Highest entropy",
+     13.26,
+     13.0,
+     16.0
+    ],
+    [
+     "Information gain (used)",
+     11.995,
+     12.0,
+     15.0
+    ],
+    [
+     "Greedy with perfect knowledge",
+     11.475,
+     11.0,
+     15.0
+    ]
+   ],
+   "note": "The complete form has 21 questions."
+  },
+  {
+   "title": "Confidence model on injected errors",
+   "columns": [
+    "Injected errors",
+    "AUROC",
+    "Errors sent to a reviewer",
+    "All conditions sent to a reviewer"
+   ],
+   "rows": [
+    [
+     128,
+     0.9833,
+     0.9922,
+     0.8605
+    ]
+   ]
+  },
+  {
+   "title": "Explanations",
+   "columns": [
+    "Explanations checked",
+    "Agree with the proof"
+   ],
+   "rows": [
+    [
+     5400,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "limitations": [
+  "The documents are summaries written for this project, not live scheme data.",
+  "Errors for the confidence model are injected artificially, and real errors can look different."
+ ]
+}

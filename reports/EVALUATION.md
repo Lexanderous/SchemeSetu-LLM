@@ -46,4 +46,4 @@ Information-gain intake asks 42.9% fewer questions than the static form and 4.3%
 
 Not run in this report (skipped: set SCHEMESETU_LLM_BACKEND to run the plain-RAG and long-context baselines).
 
-Runtime: 60.2 s
+Runtime: 75.4 s
